@@ -11,7 +11,7 @@ on:
         default: "index3.html"
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   W: /tmp/w
@@ -41,8 +41,13 @@ jobs:
         run: bash tools/fetch.sh "${{ inputs.code_zip }}"
       - name: 속도 측정
         run: MODE=${{ matrix.mode }} ROOT=$W PAGE="${{ inputs.page }}" node tools/bench.js "$W/${{ inputs.ts_dir }}" 2>&1 | tail -n 20
-      - uses: actions/upload-artifact@v4
-        with:
-          name: shots_${{ matrix.mode }}
-          path: shot_*.jpg
-          retention-days: 2
+      - name: 결과 화면을 bench-shots 브랜치에 저장
+        run: |
+          mkdir -p /tmp/out && cp shot_*.jpg /tmp/out/
+          git config user.name "bench-bot"; git config user.email "bench@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch origin bench-shots 2>/dev/null && git checkout -B bench-shots origin/bench-shots || git checkout --orphan bench-shots
+            git rm -rqf . 2>/dev/null || true; git checkout origin/bench-shots -- . 2>/dev/null || true
+            cp /tmp/out/*.jpg . && git add shot_*.jpg && git commit -qm "shots ${{ matrix.mode }}" && git push origin bench-shots && break
+            sleep 5
+          done
