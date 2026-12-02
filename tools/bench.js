@@ -16,5 +16,6 @@ const type=f=>f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html
  const T=[2,12,30,47,64];let rs=0,cs=0,n=0;
  for(const t of T)for(let k=0;k<3;k++){const r=await p.evaluate(t=>{const a=performance.now();renderFrame(t);const c=document.getElementById('ts');const gl=c.getContext('webgl2')||c.getContext('webgl');if(gl){const px=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);}const b=performance.now();const d=c.toDataURL('image/jpeg',0.9);return [b-a,performance.now()-b,d.length];},t+k/30);
   if(t>2||k>0){rs+=r[0];cs+=r[1];n++;}}
+ for(const t of [12,47]){const d=await p.evaluate(t=>{renderFrame(t);return document.getElementById('ts').toDataURL('image/jpeg',0.9)},t);fs.writeFileSync(`shot_${MODE}_${t}.jpg`,Buffer.from(d.split(',')[1],'base64'));}
  console.log(`RESULT ${MODE}: render ${(rs/n).toFixed(0)} ms/frame, capture ${(cs/n).toFixed(0)} ms/frame`);
  await br.close();})().catch(e=>{console.error('FAIL',MODE,e.message);process.exit(0);});
