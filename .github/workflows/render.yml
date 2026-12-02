@@ -28,8 +28,9 @@ permissions:
 
 env:
   W: /tmp/w
-  PARTS: 6
-  WORKERS: 3
+  PARTS: 12
+  WORKERS: 1
+  GLMODE: vulkan
   FPS: 30
 
 jobs:
@@ -39,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -47,7 +48,7 @@ jobs:
           node-version: 22
       - name: 도구 설치
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip mesa-vulkan-drivers
           npm i --no-save playwright@1.47.2
           npx playwright install --with-deps chromium
       - name: 자료 받기
@@ -56,16 +57,17 @@ jobs:
         run: bash tools/fetch.sh "${{ inputs.code_zip }}"
       - name: 프레임 렌더
         run: |
-          TOTAL=$((PARTS*WORKERS))
+          TOTAL=$((PARTS*WORKERS)); PIDS=""
           for w in $(seq 0 $((WORKERS-1))); do
             IDX=$(( ${{ matrix.part }} * WORKERS + w ))
             ROOT=$W PAGE="${{ inputs.page }}" LIMIT="${{ inputs.limit }}" \
               node tools/render.js "$W/${{ inputs.ts_dir }}" $IDX $TOTAL $FPS fr > log_$w.txt 2>&1 &
+            PIDS="$PIDS $!"
           done
-          wait
-          tail -n 3 log_*.txt
+          FAIL=0; for p in $PIDS; do wait $p || FAIL=1; done
+          tail -n 4 log_*.txt
           echo "frames: $(ls fr 2>/dev/null | wc -l)"
-          grep -q "Error" log_*.txt && exit 1 || true
+          exit $FAIL
       - name: 구간 인코딩
         run: |
           if [ -z "$(ls fr 2>/dev/null)" ]; then echo "no frames in this part"; exit 0; fi

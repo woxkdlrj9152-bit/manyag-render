@@ -5,7 +5,11 @@ const [tsDir,idx,total,fps,out]=[process.argv[2],+process.argv[3],+process.argv[
 const ROOT=process.env.ROOT||'/tmp/w';const PAGE=process.env.PAGE||'index3.html';const LIMIT=+(process.env.LIMIT||0);
 const type=f=>f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html':f.endsWith('.json')?'application/json':'application/octet-stream';
 (async()=>{fs.mkdirSync(out,{recursive:true});
- const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ // GLMODE=vulkan(기본, Mesa lavapipe: SwiftShader보다 약 2배 빠름) | swiftshader
+ const GLMODE=process.env.GLMODE||'vulkan';
+ const ARGS={swiftshader:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],
+  vulkan:['--use-gl=angle','--use-angle=vulkan','--enable-features=Vulkan','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']};
+ const br=await chromium.launch({args:ARGS[GLMODE]||ARGS.vulkan});
  const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('E:',e.message));
  await p.route('http://local/**',r=>{const u=decodeURIComponent(new URL(r.request().url()).pathname);
   const f=u.startsWith('/assets/')?path.join(ROOT,u):path.join(tsDir,u);
