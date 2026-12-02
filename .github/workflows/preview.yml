@@ -1,0 +1,36 @@
+name: 미리보기 확인용
+
+# 완성 영상(릴리스 'out')에서 검증용 프레임 3장과 480p 미리보기를 뽑아 같은 릴리스에 올립니다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 도구 설치
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: 완성 영상 받기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p src out
+          gh release download out -R "$GITHUB_REPOSITORY" -p EP02_CH3_KO_github.mp4 -D src
+          ls -la src
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -show_entries format=duration -of default=noprint_wrappers=1 src/EP02_CH3_KO_github.mp4
+      - name: 프레임 3장 + 480p 미리보기
+        run: |
+          ffmpeg -v error -y -ss 20 -i src/EP02_CH3_KO_github.mp4 -frames:v 1 -q:v 2 out/full_0_20.jpg
+          ffmpeg -v error -y -ss 40 -i src/EP02_CH3_KO_github.mp4 -frames:v 1 -q:v 2 out/full_0_40.jpg
+          ffmpeg -v error -y -ss 65 -i src/EP02_CH3_KO_github.mp4 -frames:v 1 -q:v 2 out/full_1_05.jpg
+          ffmpeg -v error -y -i src/EP02_CH3_KO_github.mp4 -vf scale=270:480 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -movflags +faststart out/preview_480.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/preview_480.mp4
+          ls -la out
+      - name: 릴리스에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload out -R "$GITHUB_REPOSITORY" out/full_0_20.jpg out/full_0_40.jpg out/full_1_05.jpg out/preview_480.mp4 --clobber
