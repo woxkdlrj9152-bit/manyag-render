@@ -1,0 +1,51 @@
+name: 마무리만 (영어판 등)
+
+on:
+  workflow_dispatch:
+    inputs:
+      code_zip:
+        default: "bk_ch3.zip"
+      finish:
+        description: "마무리 스크립트 (자료 루트 기준)"
+        default: "ep02/ch4/finish.sh"
+      lang:
+        default: "en"
+      ts_asset:
+        description: "out 릴리스에 있는 장면 영상 이름"
+        default: "ts_EP02_CH4_KO.mp4"
+      out_name:
+        default: "EP02_CH4_EN.mp4"
+
+permissions:
+  contents: write
+
+env:
+  W: /tmp/w
+
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 도구 설치
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip
+          for i in 1 2 3; do npm i --no-save playwright@1.47.2 && break; echo "npm 재시도 $i"; sleep 10; done
+          npx playwright install-deps chromium
+          pip install -q numpy scipy
+      - name: 자료 받기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash tools/fetch.sh "${{ inputs.code_zip }}"
+          gh release download out -p "${{ inputs.ts_asset }}" -D /tmp --clobber
+      - name: 마무리
+        run: bash "$W/${{ inputs.finish }}" "${{ inputs.lang }}" "/tmp/${{ inputs.ts_asset }}" "$GITHUB_WORKSPACE/${{ inputs.out_name }}"
+      - name: 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload out "${{ inputs.out_name }}" --clobber

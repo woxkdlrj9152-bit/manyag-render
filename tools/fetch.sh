@@ -4,6 +4,8 @@ set -e
 mkdir -p "$W" dl
 gh release download assets -p "bk_brand_assets.zip" -p "$1" -D dl --clobber
 for z in dl/*.zip; do unzip -q -o "$z" -d "$W"; done
+# 저장소의 최신 코드(src/)를 덮어씀
+[ -d src ] && cp -a src/. "$W"/
 
 # Higgsfield 작업 공간 경로(/home/user/...)로 된 링크를 $W 기준으로 다시 연결
 find "$W" -type l | while read -r l; do

@@ -15,6 +15,12 @@ on:
       page:
         description: "장면 HTML 파일"
         default: "index3.html"
+      finish:
+        description: "마무리 스크립트 (자료 루트 기준, 비우면 예전 방식)"
+        default: ""
+      lang:
+        description: "마무리 언어 (ko/en)"
+        default: "ko"
       out_name:
         description: "완성 파일 이름"
         default: "EP02_CH3_KO.mp4"
@@ -107,13 +113,28 @@ jobs:
         run: |
           ls segs
           for f in $(ls segs/seg_*.mp4 | sort -V); do echo "file '$PWD/$f'"; done > list.txt
+          mkdir -p "$W/${{ inputs.proj_dir }}/assets"
           ffmpeg -v error -f concat -safe 0 -i list.txt -c copy "$W/${{ inputs.proj_dir }}/assets/ts.mp4"
           ffprobe -v error -show_entries format=duration -of csv=p=0 "$W/${{ inputs.proj_dir }}/assets/ts.mp4"
-      - name: 자막·HUD·소리 합성 (HyperFrames)
+      - name: 장면 영상 보관 (영어판 재사용)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view out >/dev/null 2>&1 || gh release create out --title "완성 영상" --notes "렌더 결과물"
+          cp "$W/${{ inputs.proj_dir }}/assets/ts.mp4" "ts_${{ inputs.out_name }}"
+          gh release upload out "ts_${{ inputs.out_name }}" --clobber
+      - name: 마무리 (새 방식, 스크립트)
+        if: inputs.finish != ''
+        run: |
+          pip install -q numpy scipy
+          bash "$W/${{ inputs.finish }}" "${{ inputs.lang }}" "$W/${{ inputs.proj_dir }}/assets/ts.mp4" "$GITHUB_WORKSPACE/${{ inputs.out_name }}"
+      - name: 자막·HUD·소리 합성 (HyperFrames, 예전 방식)
+        if: inputs.finish == ''
         run: |
           cd "$W/${{ inputs.proj_dir }}"
           npx -y hyperframes@0.10.6 render . -o out.mp4
-      - name: 음량 맞추기 (-14 LUFS)
+      - name: 음량 맞추기 (-14 LUFS, 예전 방식)
+        if: inputs.finish == ''
         run: |
           cd "$W/${{ inputs.proj_dir }}"
           ffmpeg -v error -y -i out.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 \
