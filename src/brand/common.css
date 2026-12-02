@@ -1,0 +1,6 @@
+@font-face{font-family:P;src:url(Pretendard-Black.woff2);font-weight:900}
+@font-face{font-family:P;src:url(Pretendard-ExtraBold.woff2);font-weight:800}
+@font-face{font-family:P;src:url(Pretendard-SemiBold.woff2);font-weight:600}
+@font-face{font-family:M;src:url(ibm-plex-mono-latin-400-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#0b0f16;font-family:P;color:#fff;overflow:hidden}
+.red{color:#ff3b30}

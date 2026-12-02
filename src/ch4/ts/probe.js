@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+(async()=>{const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await br.newPage({viewport:{width:800,height:800}});p.on('pageerror',e=>console.log('E',e.message));
+await p.route('http://local/**',r=>{let u=decodeURIComponent(new URL(r.request().url()).pathname);const f=u.startsWith('/assets/')?path.join('/home/user',u):path.join(__dirname,u);if(!fs.existsSync(f))return r.fulfill({status:404});r.fulfill({status:200,body:fs.readFileSync(f),contentType:f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html':'application/octet-stream'});});
+await p.goto('http://local/probe.html');await p.waitForFunction(()=>window.DONE,null,{timeout:90000});
+await p.waitForTimeout(4000);await p.evaluate(()=>window.RENDER());console.log(JSON.stringify(await p.evaluate(()=>window.EYES([[245,632],[555,632],[245,590],[400,760],[245,650]]))));await (await p.$('#c')).screenshot({path:'/tmp/probe.png'});await br.close();})();

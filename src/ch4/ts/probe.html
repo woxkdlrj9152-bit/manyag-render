@@ -1,0 +1,23 @@
+<!doctype html><html><body style="margin:0;background:#888"><canvas id="c" width="800" height="800"></canvas>
+<script type="importmap">{"imports":{"three":"/assets/lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';import {FBXLoader} from '/assets/lib/jsm/loaders/FBXLoader.js';
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),preserveDrawingBuffer:true});r.setClearColor(0x888888);
+const s=new THREE.Scene();new FBXLoader().load('char/fbx/Idle.fbx',o=>{
+ o.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o);const sz=b.getSize(new THREE.Vector3());
+ s.add(new THREE.AmbientLight(0xffffff,3));o.traverse(k=>{if(k.isMesh){const m=Array.isArray(k.material)?k.material:[k.material];window.MI=m.map(x=>({t:x.type,map:!!x.map,vc:x.vertexColors,c:x.color&&x.color.getHexString()}));}});
+ s.add(o);const head=[];o.traverse(k=>{if(k.isBone)head.push(k.name)});
+ const H=o.getObjectByName('mixamorigHead')||o.getObjectByName('mixamorig:Head');
+ const hp=H.getWorldPosition(new THREE.Vector3());
+ // ortho front view of the head region
+ const top=b.max.y,hh=sz.y*0.42;const cy=top-hh/2;
+ const cam=new THREE.OrthographicCamera(-hh/2,hh/2,hh/2,-hh/2,-1000,1000);cam.position.set((b.min.x+b.max.x)/2,cy,(window.SIDE||1)*(b.max.z+100));cam.lookAt((b.min.x+b.max.x)/2,cy,0);
+ window.RENDER=()=>r.render(s,cam);
+ window.INFO={mi:window.MI,box:[b.min.toArray(),b.max.toArray()],head:H.name,hp:hp.toArray(),headQ:H.getWorldQuaternion(new THREE.Quaternion()).toArray(),cam:{cx:(b.min.x+b.max.x)/2,cy,hh},bones:head.slice(0,70)};
+ window.EYES=(pts)=>{const rc=new THREE.Raycaster();const out=[];o.updateMatrixWorld(true);
+  for(const [px,py] of pts){const x=window.INFO.cam.cx+(px-400)/800*hh, y=cy+(400-py)/800*hh;rc.set(new THREE.Vector3(x,y,5),new THREE.Vector3(0,0,-1));
+   const hit=rc.intersectObject(o,true)[0];if(!hit){out.push(null);continue;}const n=hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+   const lp=H.worldToLocal(hit.point.clone());const ln=n.clone();out.push({w:hit.point.toArray(),l:lp.toArray(),n:n.toArray()});}
+  const hs=H.getWorldScale(new THREE.Vector3());return {out,hs:hs.toArray(),hand:['mixamorigLeftHand','mixamorigRightHand'].map(nm=>{const b=o.getObjectByName(nm);return b.getWorldPosition(new THREE.Vector3()).toArray()}),idx:o.getObjectByName('mixamorigLeftHandIndex1').getWorldPosition(new THREE.Vector3()).toArray()};};
+ window.MODEL=o;window.H=H;window.THREE=THREE;window.DONE=1;});
+</script></body></html>

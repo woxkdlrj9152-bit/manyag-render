@@ -1,0 +1,13 @@
+<html><head><link rel=stylesheet href=common.css><style>
+@font-face{font-family:Mx;src:url(Montserrat-ExtraBold.ttf)}
+body{width:1280px;height:720px;position:relative;background:#000}
+.a{position:absolute;left:0;top:0;width:632px;height:720px;background:url(e2b.jpg) center 55%/cover}
+.b{position:absolute;right:0;top:0;width:632px;height:720px;background:url(e2c.jpg) center 35%/cover}
+.band{position:absolute;left:0;width:1280px;background:rgba(10,12,18,.76);display:flex;align-items:center;justify-content:center;font-weight:900;letter-spacing:-.02em;text-shadow:0 5px 16px rgba(0,0,0,.6);text-align:center}
+.r{color:#ff5a55}
+body.en .band{font-family:Mx;font-weight:800;letter-spacing:-.01em}
+</style></head><body><div class=a></div><div class=b></div>
+<div class=band style="top:0;height:170px"><div id=t1></div></div>
+<div class=band style="bottom:0;height:170px;color:#ff5a55"><div id=t2></div></div>
+<script>const q=new URLSearchParams(location.search);if(q.get('en'))document.body.className='en';for(const k of ['t1','t2']){const e=document.getElementById(k);e.innerHTML=q.get(k);e.style.fontSize=q.get('s'+k.slice(1))+'px';}</script>
+</body></html>

@@ -1,0 +1,12 @@
+<html><body style="margin:0;background:#000"><canvas id="c" width="1600" height="900"></canvas><script src="three.min.js"></script><script src="person2.js"></script><script>
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});r.setSize(1600,900,false);r.shadowMap.enabled=true;r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x30343f);
+sc.add(new THREE.HemisphereLight(0xcfe0ff,0x5a4a3a,.9));const d=new THREE.DirectionalLight(0xffe6c8,2.2);d.position.set(3,6,5);d.castShadow=true;sc.add(d);const rim=new THREE.DirectionalLight(0x9fc4ff,1.2);rim.position.set(-4,3,-5);sc.add(rim);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x8a6a4a,roughness:.7}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;sc.add(fl);
+const P=[];for(let k=0;k<4;k++){const p=makePerson2();p.position.x=(k-1.5)*1.6;sc.add(p);P.push(p);}
+P[1].rotation.y=-.7;P[2].rotation.y=-Math.PI/2;
+{const u=P[1].userData;u.legs[0].rotation.x=.45;u.legs[1].rotation.x=-.45;u.knees[1].rotation.x=.5;u.arms[0].rotation.x=-.4;u.arms[1].rotation.x=.4;u.elbows[0].rotation.x=-.4;u.elbows[1].rotation.x=-.3;}
+{const p=P[3];p.rotation.y=-.5;const u=p.userData;u.legs[0].rotation.x=-.1;u.legs[1].rotation.x=-.1;u.knees[0].rotation.x=1.6;u.knees[1].rotation.x=1.6;p.position.y=-.31;
+ u.arms[1].rotation.x=-1.5;u.arms[1].rotation.z=-.3;u.elbows[1].rotation.x=-1.6;u.arms[0].rotation.x=-.2;u.head.rotation.x=.1;}
+const cam=new THREE.PerspectiveCamera(30,16/9,.1,100);cam.position.set(0,2.2,9);cam.lookAt(0,1.2,0);r.render(sc,cam);
+</script></body></html>

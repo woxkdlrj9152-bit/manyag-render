@@ -1,0 +1,13 @@
+<!doctype html><html><body style="margin:0"><canvas id="c" width="900" height="900"></canvas>
+<script type="importmap">{"imports":{"three":"/assets/lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';import {FBXLoader} from '/assets/lib/jsm/loaders/FBXLoader.js';import {makeFace} from './face.js';
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;r.setClearColor(0x6b5a4a);
+const s=new THREE.Scene();s.add(new THREE.HemisphereLight(0xbcd2ff,0x5a4a3a,.8));const d=new THREE.DirectionalLight(0xffe2b8,2.2);d.position.set(2,3,4);s.add(d);s.add(new THREE.AmbientLight(0xffffff,.3));
+const L=new FBXLoader();L.load('char/fbx/Idle.fbx',o=>{o.traverse(m=>{if(m.isMesh){const ms=Array.isArray(m.material)?m.material:[m.material];ms.forEach(q=>{if('shininess'in q)q.shininess=8;});m.frustumCulled=false;}});
+ s.add(o);const F=makeFace(THREE,o);const MX=new THREE.AnimationMixer(o);const A={Idle:MX.clipAction(o.animations[0])};
+ L.load('char/fbx/Terrified.fbx',t=>{A.Terrified=MX.clipAction(t.animations[0]);
+ window.SHOT=(anim,tm,face,cam)=>{for(const k in A)A[k].stop();A[anim].play();A[anim].time=tm;MX.update(0);F.fixHands();if(face.solve)F.solveHands();F.set(face);o.updateMatrixWorld(true);
+  const hp=o.getObjectByName(cam[5]||'mixamorigHead').getWorldPosition(new THREE.Vector3());if(!cam[5])hp.y+=.12;const c=new THREE.PerspectiveCamera(cam[3]||30,1,.01,50);c.position.set(hp.x+cam[0],hp.y+cam[1],hp.z+cam[2]);c.lookAt(hp.x,hp.y+(cam[4]||0),hp.z);r.render(s,c);return document.getElementById('c').toDataURL('image/jpeg',.85)};
+ setTimeout(()=>window.DONE=1,3000);});});
+</script></body></html>

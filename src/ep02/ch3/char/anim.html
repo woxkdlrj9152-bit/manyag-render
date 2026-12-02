@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="c" width="1600" height="600"></canvas>
+<script type="importmap">{"imports":{"three":"/assets/lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';import {FBXLoader} from '/assets/lib/jsm/loaders/FBXLoader.js';
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});r.setSize(1600,600,false);r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x40444f);sc.add(new THREE.HemisphereLight(0xffffff,0x554433,1.4));const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(2,4,3);sc.add(d);
+const names=['Idle','Walking','Crawling','Kneeling_Idle','Crouch_Idle','Terrified','Climbing'];const L=new FBXLoader();const info=[];let n=0;
+names.forEach((nm,k)=>L.load('fbx/'+nm+'.fbx',o=>{const bb=new THREE.Box3().setFromObject(o);const h=bb.max.y-bb.min.y;o.scale.setScalar(1.6/h);o.position.set((k-3)*1.9,0,0);sc.add(o);
+ const mx=new THREE.AnimationMixer(o);const cl=o.animations[0];mx.clipAction(cl).play();mx.setTime(cl.duration*.4);
+ let bones=0;o.traverse(x=>{if(x.isBone)bones++;});info.push(nm+' h='+h.toFixed(1)+' dur='+cl.duration.toFixed(2)+' bones='+bones);
+ if(++n==names.length){const cam=new THREE.OrthographicCamera(-7,7,2.6,-.6,.1,100);cam.position.set(0,1,10);cam.lookAt(0,1,0);r.render(sc,cam);window.INFO=info;window.DONE=1;}},undefined,e=>{info.push('ERR '+nm+' '+e);if(++n==names.length)window.DONE=1;}));
+</script></body></html>

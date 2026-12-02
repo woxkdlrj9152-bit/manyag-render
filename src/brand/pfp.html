@@ -1,0 +1,16 @@
+<html><head><link rel=stylesheet href=common.css><style>
+body{width:1080px;height:1080px;position:relative;background:radial-gradient(circle at 50% 42%,#1d2635 0%,#0b0f16 70%)}
+.bg{position:absolute;inset:0;background:url(bot.jpg) center/cover;opacity:.28;filter:blur(3px) saturate(1.2)}
+.vig{position:absolute;inset:0;background:radial-gradient(circle,rgba(11,15,22,.2) 30%,rgba(11,15,22,.95) 72%)}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.t{font-weight:900;line-height:.9;letter-spacing:-0.04em}
+.br{position:absolute;width:120px;height:120px;border-color:#ff3b30;border-style:solid;border-width:0}
+.sub{font-family:M;letter-spacing:.35em;font-size:44px;color:#c9d3e0;margin-top:30px}
+</style></head><body><div class=bg></div><div class=vig></div>
+<div class=br style="left:250px;top:250px;border-left-width:14px;border-top-width:14px"></div>
+<div class=br style="right:250px;top:250px;border-right-width:14px;border-top-width:14px"></div>
+<div class=br style="left:250px;bottom:250px;border-left-width:14px;border-bottom-width:14px"></div>
+<div class=br style="right:250px;bottom:250px;border-right-width:14px;border-bottom-width:14px"></div>
+<div class=c><div class=t id=t></div></div>
+<script>const q=new URLSearchParams(location.search);document.getElementById('t').innerHTML=q.get('t');document.getElementById('t').style.fontSize=q.get('s')+'px'</script>
+</body></html>

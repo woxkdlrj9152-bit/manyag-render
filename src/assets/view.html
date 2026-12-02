@@ -1,0 +1,11 @@
+<html><body style="margin:0;background:#000"><canvas id="c" width="1600" height="900"></canvas>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';import {GLTFLoader} from './lib/jsm/loaders/GLTFLoader.js';
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});r.setSize(1600,900,false);r.shadowMap.enabled=true;r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x30343f);sc.add(new THREE.HemisphereLight(0xcfe0ff,0x5a4a3a,1));const d=new THREE.DirectionalLight(0xffe6c8,2.5);d.position.set(3,6,5);d.castShadow=true;sc.add(d);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x8a6a4a}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;sc.add(fl);
+const L=new GLTFLoader();const files=['kenney/mini/Models/GLB format/character-male-a.glb','kenney/mini/Models/GLB format/character-male-c.glb','kenney/mini/Models/GLB format/character-male-e.glb','quaternius/ubc/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf'];
+let n=0;const info=[];
+files.forEach((f,k)=>L.load(f,g=>{const o=g.scene;const b=new THREE.Box3().setFromObject(o);const h=b.max.y-b.min.y;o.scale.setScalar(1.8/h);o.position.x=(k-1.5)*1.7;o.position.y=-b.min.y*1.8/h;o.traverse(m=>{if(m.isMesh){m.castShadow=true;}});sc.add(o);info.push(f.split('/').pop()+' h='+h.toFixed(2)+' anims='+g.animations.length+' '+g.animations.map(a=>a.name).slice(0,40).join(','));if(++n==files.length){const cam=new THREE.PerspectiveCamera(30,16/9,.1,100);cam.position.set(0,1.6,8);cam.lookAt(0,1,0);r.render(sc,cam);window.INFO=info;window.DONE=1;}},undefined,e=>{info.push('ERR '+f+e);if(++n==files.length)window.DONE=1;}));
+</script></body></html>
