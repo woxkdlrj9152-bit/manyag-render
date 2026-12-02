@@ -12,7 +12,7 @@ const type=f=>f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html
   if(!fs.existsSync(f))return r.fulfill({status:404});r.fulfill({status:200,body:fs.readFileSync(f),contentType:type(f)});});
  await p.goto('http://local/'+PAGE);
  await p.waitForFunction(()=>window.renderFrame&&(window.GLB_READY||!window.FBXLoader),null,{timeout:600000,polling:500});
- const END=await p.evaluate('typeof END!=="undefined"?END:(window.END||0)');if(!END)throw new Error('END not found in page');
+ const END=await p.evaluate('window.END||(window.BEATS&&window.BEATS.END)||(typeof END!=="undefined"?END:0)');if(!END)throw new Error('END not found in page');
  let N=Math.ceil(END*fps-1e-6);if(LIMIT)N=Math.min(N,LIMIT);
  const C=Math.ceil(N/total),a=idx*C,b=Math.min(N,a+C);console.log(`N=${N} part ${idx}/${total}: frames ${a}..${b-1}`);
  for(let f=a;f<b;f++){const fn=`${out}/${String(f).padStart(5,'0')}.jpg`;if(fs.existsSync(fn))continue;
