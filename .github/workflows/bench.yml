@@ -1,0 +1,43 @@
+name: 속도 테스트
+
+on:
+  workflow_dispatch:
+    inputs:
+      code_zip:
+        default: "bk_ch3.zip"
+      ts_dir:
+        default: "ep02/ch3/ts"
+      page:
+        default: "index3.html"
+
+permissions:
+  contents: read
+
+env:
+  W: /tmp/w
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [swiftshader, gl, vulkan, egl]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 도구 설치
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq unzip mesa-vulkan-drivers libgl1-mesa-dri libegl1 mesa-utils
+          npm i --no-save playwright@1.47.2
+          npx playwright install --with-deps chromium
+          nproc
+      - name: 자료 받기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/fetch.sh "${{ inputs.code_zip }}"
+      - name: 속도 측정
+        run: MODE=${{ matrix.mode }} ROOT=$W PAGE="${{ inputs.page }}" node tools/bench.js "$W/${{ inputs.ts_dir }}" 2>&1 | tail -n 20
