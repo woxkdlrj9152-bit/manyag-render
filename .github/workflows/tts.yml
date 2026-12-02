@@ -1,0 +1,39 @@
+name: 녹음
+
+on:
+  workflow_dispatch:
+    inputs:
+      ep:
+        description: "에피소드 폴더 (src 아래)"
+        default: "ep02/ch4"
+
+permissions:
+  contents: write
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 설치
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: 한국어 녹음 (Anna Kim, 속도 1.12)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          D=src/${{ inputs.ep }}/vo
+          python3 tools/tts.py $D/script.json $D uyVNoMrnUku1dZyVEXwD
+          cd $D && python3 pace.py
+      - name: 영어 녹음 (Katie, 한국어 시작 시각에 맞춤)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          D=src/${{ inputs.ep }}/vo_en
+          python3 tools/tts.py $D/script.json $D m4hBEimiy2ffkQ0hHMVD
+          cd $D && python3 ../../../../tools/fit_en.py ../vo/timing.json
+      - name: 저장
+        run: |
+          git config user.name "tts-bot"; git config user.email "tts@users.noreply.github.com"
+          git add src/${{ inputs.ep }}/vo src/${{ inputs.ep }}/vo_en
+          git commit -qm "녹음: ${{ inputs.ep }}" && git push || echo "변경 없음"
