@@ -1,0 +1,130 @@
+name: 만약 렌더
+
+on:
+  workflow_dispatch:
+    inputs:
+      code_zip:
+        description: "에피소드 zip 이름 (assets 릴리스에 올린 파일)"
+        default: "bk_ch3.zip"
+      ts_dir:
+        description: "장면 폴더 (zip 안 경로)"
+        default: "ep02/ch3/ts"
+      proj_dir:
+        description: "자막·HUD 폴더 (zip 안 경로)"
+        default: "ep02/ch3/proj"
+      page:
+        description: "장면 HTML 파일"
+        default: "index3.html"
+      out_name:
+        description: "완성 파일 이름"
+        default: "EP02_CH3_KO.mp4"
+      limit:
+        description: "테스트용 프레임 수 (0 = 전체, 예: 90 = 3초만)"
+        default: "0"
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  W: /tmp/w
+  PARTS: 6
+  WORKERS: 3
+  FPS: 30
+
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 도구 설치
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip
+          npm i --no-save playwright@1.47.2
+          npx playwright install --with-deps chromium
+      - name: 자료 받기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/fetch.sh "${{ inputs.code_zip }}"
+      - name: 프레임 렌더
+        run: |
+          TOTAL=$((PARTS*WORKERS))
+          for w in $(seq 0 $((WORKERS-1))); do
+            IDX=$(( ${{ matrix.part }} * WORKERS + w ))
+            ROOT=$W PAGE="${{ inputs.page }}" LIMIT="${{ inputs.limit }}" \
+              node tools/render.js "$W/${{ inputs.ts_dir }}" $IDX $TOTAL $FPS fr > log_$w.txt 2>&1 &
+          done
+          wait
+          tail -n 3 log_*.txt
+          echo "frames: $(ls fr 2>/dev/null | wc -l)"
+          grep -q "Error" log_*.txt && exit 1 || true
+      - name: 구간 인코딩
+        run: |
+          if [ -z "$(ls fr 2>/dev/null)" ]; then echo "no frames in this part"; exit 0; fi
+          ffmpeg -v error -framerate $FPS -pattern_type glob -i 'fr/*.jpg' \
+            -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p -g 30 seg_${{ matrix.part }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg_${{ matrix.part }}
+          path: seg_${{ matrix.part }}.mp4
+          if-no-files-found: ignore
+          retention-days: 1
+
+  final:
+    needs: frames
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 도구 설치
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip
+          npm i --no-save playwright@1.47.2
+          npx playwright install-deps chromium
+      - name: 자료 받기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/fetch.sh "${{ inputs.code_zip }}"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg_*
+          merge-multiple: true
+          path: segs
+      - name: 구간 이어 붙이기
+        run: |
+          ls segs
+          for f in $(ls segs/seg_*.mp4 | sort -V); do echo "file '$PWD/$f'"; done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy "$W/${{ inputs.proj_dir }}/assets/ts.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$W/${{ inputs.proj_dir }}/assets/ts.mp4"
+      - name: 자막·HUD·소리 합성 (HyperFrames)
+        run: |
+          cd "$W/${{ inputs.proj_dir }}"
+          npx -y hyperframes@0.10.6 render . -o out.mp4
+      - name: 음량 맞추기 (-14 LUFS)
+        run: |
+          cd "$W/${{ inputs.proj_dir }}"
+          ffmpeg -v error -y -i out.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 \
+            -c:a aac -b:a 192k -movflags +faststart "$GITHUB_WORKSPACE/${{ inputs.out_name }}"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$GITHUB_WORKSPACE/${{ inputs.out_name }}"
+      - name: 완성 영상 올리기 (릴리스 'out')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view out >/dev/null 2>&1 || gh release create out --title "완성 영상" --notes "렌더 결과물"
+          gh release upload out "${{ inputs.out_name }}" --clobber
+      - name: 임시 조각 지우기
+        uses: geekyeggo/delete-artifact@v5
+        with:
+          name: seg_*
+          failOnError: false
