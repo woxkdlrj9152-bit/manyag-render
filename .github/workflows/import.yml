@@ -1,0 +1,45 @@
+name: 코드 가져오기
+
+on:
+  workflow_dispatch:
+    inputs:
+      extra_url:
+        description: "추가로 받을 zip 주소 (없으면 비움)"
+        default: ""
+      extra_name:
+        description: "그 zip을 릴리스에 올릴 이름"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 자료 받기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dl w
+          gh release download assets -D dl --clobber
+          if [ -n "${{ inputs.extra_url }}" ]; then
+            curl -fsSL -o "dl/${{ inputs.extra_name }}" "${{ inputs.extra_url }}"
+            gh release upload assets "dl/${{ inputs.extra_name }}" --clobber
+          fi
+          ls -la dl
+          for z in dl/*.zip; do unzip -q -o "$z" -d w; done
+      - name: 코드 파일만 src/로 복사 (큰 파일은 릴리스에 둠)
+        run: |
+          mkdir -p src
+          cd w
+          find . -type f \( -name '*.js' -o -name '*.html' -o -name '*.py' -o -name '*.json' -o -name '*.sh' -o -name '*.md' -o -name '*.css' -o -name '*.txt' \) \
+            ! -path '*/node_modules/*' ! -name 'three.min.js' ! -name 'three.module.js' ! -path './assets/lib/*' ! -name 'l_*.txt' -size -2M \
+            -print0 | while IFS= read -r -d '' f; do mkdir -p "../src/$(dirname "$f")"; cp "$f" "../src/$f"; done
+          cd ..
+          find src -type f | sed 's|^src/||' | sort > src/FILES.txt
+          wc -l src/FILES.txt
+          git config user.name "import-bot"; git config user.email "import@users.noreply.github.com"
+          git add src && git commit -qm "백업에서 코드 가져오기" && git push || echo "변경 없음"
