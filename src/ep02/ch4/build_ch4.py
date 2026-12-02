@@ -55,11 +55,11 @@ H=[f'''<!doctype html><html lang="{'en' if EN else 'ko'}" data-resolution="portr
 html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
 #root{{position:relative;width:1080px;height:1920px;overflow:hidden}}
 .shotv{{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;filter:none}}
-#topshade{{position:absolute;left:0;right:0;top:0;height:900px;z-index:50;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.25) 55%,rgba(0,0,0,0))}}
+#topshade{{position:absolute;left:0;right:0;top:0;height:900px;z-index:50;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.4) 55%,rgba(0,0,0,0))}}
 #botshade{{position:absolute;left:0;right:0;bottom:0;height:700px;z-index:50;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6))}}
 #lidT,#lidB{{position:absolute;left:0;right:0;height:960px;background:#000;z-index:55}}#lidT{{top:0}}#lidB{{bottom:0}}
 #grain{{position:absolute;inset:-50%;z-index:51;opacity:.045;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}}
-#hud{{position:absolute;left:70px;right:70px;top:250px;z-index:60;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}}
+#hud{{position:absolute;left:70px;right:70px;top:250px;z-index:60;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.6)}}
 #tag{{font-family:Sans;font-weight:600;font-size:30px;color:#cfe4ff;letter-spacing:.02em}}
 #tag i{{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:14px;vertical-align:2px;background:#5aa9ff}}
 #lbl{{font-family:Sans;font-size:26px;opacity:.75;margin-top:34px}}
@@ -100,7 +100,7 @@ H.append(f"""<div id="hud" class="clip" data-start="0" data-duration="{END:.2f}"
 <div id="line"><div id="fill"></div></div></div>""")
 H.append(f'<div id="hook" class="clip" data-start="0.2" data-duration="2.5">{L["hook"]}</div>')
 MAN={0:["문이 열리고","들어온 건 엄마입니다","슬리퍼 한 짝이 25cm","당신 키의 여덟 배입니다"],
-1:["사람은 걸을 때마다","몸무게만큼","빨리 걸으면 그 1.5배의 힘으로","바닥을 누릅니다"],
+1:["사람은 걸을 때마다","몸무게만큼","빨리 걸으면","그 1.5배의 힘으로","바닥을 누릅니다"],
 2:["저 발 아래 깔리면","버틸 수 없습니다"],
 3:["그리고 엄마는","당신이 3cm가 됐다는 걸","모릅니다"],
 4:["여기서 선택해야 합니다","엄마를 부를까요?","벽 쪽으로 피할까요?"],
