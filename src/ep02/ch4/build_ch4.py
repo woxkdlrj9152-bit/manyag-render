@@ -83,7 +83,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
 #lineL{{font-family:Sans;font-size:22px;opacity:.55;margin-top:10px}}
 .stamp{{position:absolute;left:0;right:0;top:1060px;text-align:center;z-index:62;color:#fff;font-family:Serif;font-weight:400;font-size:112px;text-shadow:0 3px 18px rgba(0,0,0,.7)}}
 .sub{{top:1230px !important;left:90px !important;right:150px !important}} #hook,#endq{{top:1150px !important;left:90px !important;right:150px !important}} .stamp{{top:880px !important}}
-#lbl{{font-size:30px;opacity:.85;margin-top:30px}} #now small,#stats div small{{font-size:28px;opacity:.82}} #now b{{font-size:40px}} #tag{{font-size:32px}} #stats div b{{font-size:58px}} #fill{{box-shadow:0 0 12px rgba(255,107,107,.6)}}
+#lbl{{font-size:30px;opacity:.85;margin-top:30px}} #now small,#stats div small{{font-size:28px;opacity:.82}} #now b{{font-size:40px}} #tag{{font-size:32px}} #stats div b{{font-size:58px}} #fill{{box-shadow:0 0 12px rgba(255,107,107,.6)}} #st2{{background:rgba(0,0,0,.55);padding:0 16px 4px;border-radius:12px;margin-left:-16px}} #tag{{background:rgba(0,0,0,.45);padding:4px 14px;border-radius:10px;display:inline-block;margin-left:-14px}}
 .sub,#hook,#endq{{text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 26px rgba(0,0,0,.55);letter-spacing:-.01em}}
 #topshade{{height:820px;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.18) 60%,rgba(0,0,0,0))}}
 </style></head><body>
