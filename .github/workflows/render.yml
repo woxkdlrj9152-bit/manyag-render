@@ -137,16 +137,31 @@ jobs:
         if: inputs.finish == ''
         run: |
           cd "$W/${{ inputs.proj_dir }}"
-          ffmpeg -v error -y -i out.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 \
+          ffmpeg -v error -y -i out.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 \
             -c:a aac -b:a 192k -movflags +faststart "$GITHUB_WORKSPACE/${{ inputs.out_name }}"
           ffprobe -v error -show_entries format=duration -of csv=p=0 "$GITHUB_WORKSPACE/${{ inputs.out_name }}"
+      - name: 품질 검사 (ffmpeg-skill check.py)
+        id: qc
+        run: |
+          O="$GITHUB_WORKSPACE/${{ inputs.out_name }}"
+          set +e
+          python3 -s -E tools/ffmpeg-skill/scripts/check.py "$O" --platform shorts --content > "$O.check.txt" 2>&1
+          rc=$?
+          set -e
+          cat "$O.check.txt"
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
       - name: 완성 영상 올리기 (릴리스 'out')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view out >/dev/null 2>&1 || gh release create out --title "완성 영상" --notes "렌더 결과물"
           gh release upload out "${{ inputs.out_name }}" --clobber
+          gh release upload out "${{ inputs.out_name }}.check.txt" --clobber
+      - name: 검사 실패면 표시
+        if: steps.qc.outputs.rc != '0'
+        run: echo "::error::check.py 에서 FAIL 항목이 나왔어요 (.check.txt 확인)" && exit 1
       - name: 임시 조각 지우기
+        if: always()
         uses: geekyeggo/delete-artifact@v5
         with:
           name: seg_*

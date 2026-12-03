@@ -17,5 +17,5 @@ ffmpeg -v error -y -i $VO/narration.wav -i bgm/bgm.wav -i sfx/sfx.wav -filter_co
 END_OVERRIDE=$END python3 build_ch4.py $VO/timing.json $P 3.0 $LANG_
 cp "$TS" $P/assets/ts.mp4
 (cd $P && npx -y hyperframes@0.10.6 render . -o out.mp4 > render.log 2>&1 || (tail -40 render.log; exit 1))
-ffmpeg -v error -y -i $P/out.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -movflags +faststart "$OUT"
+ffmpeg -v error -y -i $P/out.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$OUT"
 ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"
