@@ -337,7 +337,7 @@ function momPose(t){const S=[footState(0,t),footState(1,t)];const mid=S[0].p.clo
   seg(F.leg,ank.clone(),hip);F.cuff.visible=false;F.cuff.quaternion.copy(F.leg.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(V(1,0,0),Math.PI/2));}
  MOM.visible=t>T(0)-.3&&t<T(10)+3.4;return S;}
 // ---- door hinge
-function doorOpen(t){const o=ease(clamp((t-T(0)+.25)/1.2));const c=ease(clamp((t-T(10)-3.3)/1.4));return o*(1-c*.75);}
+function doorOpen(t){const o=ease(clamp((t-T(0)+.25)/1.2));const c=ease(clamp((t-T(10)-3.35)/.5));return o*(1-c);}
 // ---- landing events (shake, crumbs, expression)
 const LANDS=MS.map(m=>({t:m[0],p:V(m[2],0,m[3])}));
 // ---- robot vacuum (teaser)
@@ -351,7 +351,7 @@ const VAC=new THREE.Group();scene.add(VAC);{const dm=new THREE.MeshStandardMater
  const brush=new THREE.Group();for(let k=0;k<3;k++){const a=new THREE.Mesh(new THREE.CylinderGeometry(.18,.08,7,5),new THREE.MeshStandardMaterial({color:0x111111}));a.rotation.z=Math.PI/2;a.position.x=3.5;const r=new THREE.Group();r.rotation.y=k*2.094;r.add(a);brush.add(r);}
  brush.position.set(11,.9,11);VAC.add(brush);VAC.userData.brush=brush;VAC.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});}
 function vacPose(t){const u=clamp((t-T(11)+.6)/(END-T(11)+.6));const a=P(2,0,-127),b=P(54,0,-125);const p=a.clone().lerp(b,u);VAC.position.copy(p);VAC.rotation.y=toward(a,b);
- VAC.userData.brush.rotation.y=t*14;VAC.userData.ll.intensity=t>T(11)-.6?1.4:0;VAC.visible=t>T(11)-1;}
+ VAC.userData.brush.rotation.y=t*14;VAC.userData.ll.intensity=t>T(11)-.35?1.4:0;VAC.visible=t>T(11)-.35;}
 // ---- hero
 function heroState(t){
  const fd=toward(P1,DOORC),BL=.55,bl=tc=>ease(clamp((t-tc)/BL));
@@ -409,7 +409,7 @@ function shots(){const pb=(k,y)=>{const b=P1.clone().addScaledVector(dirD,k);b.y
  [T(8),T(9),[[0,WALLF(3,-11,2.2),WALLF(1.6,-.5,1.5),50,.62,.12],[1,WALLF(3,-10.5,2.1),WALLF(1.6,-.5,1.5),48,.62,.12]]],
  [T(9),T(10),[[0,P(103.1,12,-105.6),P(112,2.5,-94),42,.6,.12],[1,P(103.8,11,-104),P(112,2.5,-94),40,.6,.12]]],
  [T(10),T(11),[[0,WALLF(1.4,-2,1.9),P(48,16,-150),36,.6,.1],[1,WALLF(1.4,-2,1.9),P(44,22,-158),34,.6,.1]]],
- [T(11),END-4.6,[[0,P(72,6,-80),"V",44,.58,.12],[1,P(70,5,-84),"V",42,.58,.12]]],
+ [T(11),END-4.6,[[0,P(104,7,-140),"V",40,.58,.12],[1,P(101,6,-138),"V",38,.58,.12]]],
  [END-4.6,END,[[0,WALLF(9,2,6),WALLF(0,-2,1),36,.55,.12],[1,P(170,80,-10),P(80,0,-105),44,.56,.18]]],
 ];}
 let SH=null;
@@ -450,7 +450,7 @@ window._coll=function(){const out=[];const st=[];const skip=new Set();
   o.updateWorldMatrix(true,false);const b=new THREE.Box3().setFromObject(o);const s=b.getSize(new THREE.Vector3());if(s.x>300||s.z>300)return;if(b.max.y<1.5)return;st.push([o,b]);});
  const chk=(name,obj,t)=>{obj.updateWorldMatrix(true,true);const b=new THREE.Box3().setFromObject(obj);const pts=[];obj.traverse(m=>{if(!m.isMesh)return;m.geometry.computeBoundingBox();const gb=m.geometry.boundingBox;for(let i=0;i<27;i++){const p=new THREE.Vector3(gb.min.x+(gb.max.x-gb.min.x)*(i%3)/2,gb.min.y+(gb.max.y-gb.min.y)*(((i/3)|0)%3)/2,gb.min.z+(gb.max.z-gb.min.z)*((i/9)|0)/2);pts.push(p.applyMatrix4(m.matrixWorld));}});
  for(const [o,sb] of st){if(!sb.intersectsBox(b))continue;o.geometry.computeBoundingBox();const lb=o.geometry.boundingBox;const inv=o.matrixWorld.clone().invert();if(pts.some(p=>lb.containsPoint(p.clone().applyMatrix4(inv)))){const c=sb.getCenter(new THREE.Vector3()),z=sb.getSize(new THREE.Vector3());out.push([name,+t.toFixed(2),o.geometry.type,c.toArray().map(v=>+v.toFixed(0)),z.toArray().map(v=>+v.toFixed(0))].join(' '));}}};
- for(let t=2;t<68;t+=.25){renderFrame(t);if(MOM.visible){MOM.children.forEach((c,i)=>{if(c.isGroup)chk('foot'+i,c,t);});}if(VAC.visible)chk('vac',VAC,t);}
+ const st0=st.slice();for(let t=2;t<68;t+=.25){renderFrame(t);st.length=0;st0.forEach(x=>{let p=x[0];while(p&&p!==window._DOOR)p=p.parent;if(p){x[0].updateWorldMatrix(true,false);x[1]=new THREE.Box3().setFromObject(x[0]);}st.push(x);});if(MOM.visible){MOM.children.forEach((c,i)=>{if(c.isGroup)chk('foot'+i,c,t);});}if(VAC.visible)chk('vac',VAC,t);}
  return out.slice(0,80);};
 
 window._dbg=t=>{const h=heroState(t);return {t,h:[h.p.x,h.p.z,h.ry,h.anim],P1:P1.toArray(),W:WALLP.toArray(),FOOT:FOOT.toArray()};};

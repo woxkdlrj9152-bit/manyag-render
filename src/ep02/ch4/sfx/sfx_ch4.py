@@ -34,7 +34,7 @@ n=int(1.6*SR);tt=np.arange(n)/SR
 cr=bp(rng.standard_normal(n),500,1800)*.3+np.sin(2*np.pi*np.cumsum(220+160*np.sin(tt*5.5)**2)/SR)*.35
 cr*=np.clip(tt/.15,0,1)*np.exp(-np.maximum(0,tt-1.0)/.25);put(cr,T[0]-.2,.16,-.4)
 n=int(.12*SR);tt=np.arange(n)/SR;cl=bp(rng.standard_normal(n),2000,7000)*np.exp(-tt/.012);put(cl,T[0]-.3,.25,-.4)
-put(cr[::-1]*.6,T[10]+3.3,.1,-.4);put(cl,T[10]+4.6,.18,-.4)
+put(cr[::-1][-int(.6*SR):]*.6,T[10]+3.3,.1,-.4);put(cl,T[10]+3.85,.22,-.4)
 # hero tiny running patter
 x=T[5]+0.05
 while x<T[5]+1.7:
