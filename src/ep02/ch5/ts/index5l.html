@@ -1,0 +1,7 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id="ts" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"/assets/lib/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';import {GLTFLoader} from '/assets/lib/jsm/loaders/GLTFLoader.js';import {FBXLoader} from '/assets/lib/jsm/loaders/FBXLoader.js';window.FBXLoader=FBXLoader;
+window.THREE=T;window.GLTFLoader=GLTFLoader;const FM=await import('./face.js');window.makeFace=FM.makeFace;window.blinkAmt=FM.blinkAmt;
+for(const f of ['beats_l.js','scene05.js']){await new Promise(r=>{const s=document.createElement('script');s.src=f;s.onload=r;document.body.appendChild(s);});}
+</script></body></html>
