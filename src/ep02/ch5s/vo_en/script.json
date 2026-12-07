@@ -1,0 +1,32 @@
+{
+ "hook": "What if you met a<br>robot vacuum at 3cm tall?",
+ "endq": "Run along the wall? Or climb up?<small>What would you do?</small>",
+ "sub": [
+  "A robot vacuum is coming. And you're only 3 centimeters tall.",
+  "Its side brush spins round and round, sweeping up every crumb.",
+  "And this machine hugs the wall as it moves.",
+  "The wall that just saved you is now the most dangerous path.",
+  "Run along the wall, or climb somewhere high?",
+  "The answer is high ground. Most robot vacuums only climb bumps of about 2 centimeters.",
+  "Climb onto the power strip on the floor.",
+  "Bang! Every hit makes it shake. Lie flat and hold on tight.",
+  "If you'd lain flat on the floor, it would have rolled right over you.",
+  "Where it passed, not a single crumb is left.",
+  "The robot vacuum heads back to charge.",
+  "But now, you're getting hungry."
+ ],
+ "tts": [
+  "A robot vacuum is coming. And you're only three centimeters tall.",
+  "Its side brush spins round and round, sweeping up every crumb.",
+  "And this machine hugs the wall as it moves.",
+  "The wall that just saved you is now the most dangerous path.",
+  "Run along the wall, or climb somewhere high?",
+  "The answer is high ground. Most robot vacuums only climb bumps of about two centimeters.",
+  "Climb onto the power strip on the floor.",
+  "Bang! Every hit makes it shake. Lie flat and hold on tight.",
+  "If you'd lain flat on the floor, it would have rolled right over you.",
+  "Where it passed, not a single crumb is left.",
+  "The robot vacuum heads back to charge.",
+  "But now, you're getting hungry."
+ ]
+}
