@@ -41,12 +41,15 @@ def bump(amp):
     return (thud*1.2+clack+rat)*amp
 for k,b in enumerate(BUMPS):put(bump(1.0 if k else .8),b-.01,.5,.15)
 # hero patter (run to the strip) + climbing scrabble
-x=T[5]+.3
-while x<T[5]+1.8:
+RUN0=T[5]+.7;RUN1=RUN0+2.605
+x=RUN0
+while x<RUN1:
     n=int(.03*SR);tt=np.arange(n)/SR;put(bp(rng.standard_normal(n),3000,9000)*np.exp(-tt/.005),x,.06,-.1);x+=.12
-x=T[5]+1.8
-while x<T[5]+4.1:
-    n=int(.05*SR);tt=np.arange(n)/SR;put(bp(rng.standard_normal(n),1800,7000)*np.exp(-tt/.012),x,.05,-.1);x+=rng.uniform(.12,.3)
+t0=RUN1+.25;HOPS=[(t0,.45),(t0+.6,.5),(t0+1.4,.6)]
+for (h0,d) in HOPS:
+    lift=h0+d*.22;land=h0+d
+    n=int(.04*SR);tt=np.arange(n)/SR;put(bp(rng.standard_normal(n),1500,6000)*np.exp(-tt/.01),lift,.05,-.1)
+    n=int(.09*SR);tt=np.arange(n)/SR;put((bp(rng.standard_normal(n),200,1800)*.8+np.sin(2*np.pi*140*tt)*.5)*np.exp(-tt/.025),land,.09,-.1)
 # return-to-dock chime (two rising tones)
 for dt,f in [(0,880),(.22,1318.5)]:
     n=int(.5*SR);tt=np.arange(n)/SR;s=(np.sin(2*np.pi*f*tt)+.3*np.sin(2*np.pi*2*f*tt))*np.exp(-tt/.18)*np.clip(tt/.01,0,1)
