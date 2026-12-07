@@ -355,7 +355,8 @@ function vacPose(t){const s=vacState(t);VAC.position.copy(s.p);
  VAC.userData.brush.rotation.y=t*14;const home=t>T(10);VAC.userData.led.material.color.set(home?0x6db8ff:0x6dffb0);VAC.userData.ll.color.set(home?0x6db8ff:0x6dffb0);
  VAC.userData.ll.intensity=1.4*(home?(.6+.4*Math.sin(t*6)):1);VAC.visible=true;}
 // eat crumbs: hidden after the vacuum body first passes over them
-const EATEN=new Map();{const all=(window._CR||[]).concat(CR5);for(const m of all){for(let t=0;t<END;t+=.1){const p=vacState(t).p;const dx=m.position.x-p.x,dz=m.position.z-p.z;if(dx*dx+dz*dz<20*20){EATEN.set(m,t);break;}}}}
+const EATEN=new Map();{const all=(window._CR||[]).concat(CR5,drops);for(const m of all){for(let t=0;t<END;t+=.1){const p=vacState(t).p;const dx=m.position.x-p.x,dz=m.position.z-p.z;if(dx*dx+dz*dz<20*20){EATEN.set(m,t);break;}}}}
+{const cz=ST(25,15);for(const m of (window._CR||[]).concat(CR5,drops)){if(!EATEN.has(m)&&m.position.distanceTo(cz)<48)EATEN.set(m,T(8)+1.5);}}
 // strip shake on bumps
 function stripPose(t){let rz=0,push=0,dy=0;for(let k=0;k<BUMPS.length;k++){const d=t-BUMPS[k];if(d<0)continue;push+=Math.min(1,d*6)*.35;if(d<.9){const e=Math.exp(-d*5);rz+=Math.sin(d*38)*.05*e;dy+=Math.abs(Math.sin(d*30))*.35*e;}}
  MT.position.copy(MTC0).addScaledVector(TAN,-push);MT.position.y=dy;MT.rotation.set(0,OUT+push*.012,0);MT.rotateOnAxis(V(0,0,1),rz);MT.updateMatrixWorld(true);return {push,rz,dy};}
