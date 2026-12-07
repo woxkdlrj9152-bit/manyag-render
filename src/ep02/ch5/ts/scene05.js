@@ -364,6 +364,8 @@ const STEPC=ST(-16.0,9),STEPE=ST(-12.3,9.1);
 const BAND=new THREE.Mesh(new THREE.TorusGeometry(.9,.12,8,32),new THREE.MeshStandardMaterial({color:0xc8322a,roughness:.6}));{const b=ST(30,24.5);BAND.position.set(b.x,.12,b.z);BAND.rotation.x=Math.PI/2;BAND.scale.set(1,.7,1);scene.add(BAND);}
 const EATEN=new Map();{const all=(window._CR||[]).concat(CR5,drops);for(const m of all){for(let t=0;t<END;t+=.1){const p=vacState(t).p;const dx=m.position.x-p.x,dz=m.position.z-p.z;if(dx*dx+dz*dz<20*20){EATEN.set(m,t);break;}}}}
 {for(let t=T(8);t<END;t+=.05){const p=vacState(t).p;if(Math.hypot(BAND.position.x-p.x,BAND.position.z-p.z)<6){EATEN.set(BAND,t);break;}}}
+{scene.updateMatrixWorld(true);const hits=[];scene.traverse(o=>{if(!o.isMesh||o===BAND||!o.material||!o.material.color||o.geometry.type!=='CylinderGeometry')return;const c=o.material.color;if(!(c.r>.45&&c.g<.3&&c.b<.3))return;const p=o.getWorldPosition(new THREE.Vector3());const d=p.clone().sub(WALLP);if(p.y<2&&Math.abs(d.dot(TAN)-21.2)<1&&Math.abs(d.dot(NRM)-25.7)<1)hits.push([o.parent&&o.parent!==scene?o.parent:o,p]);});
+ for(const [g,p] of hits){for(let t=T(8);t<END;t+=.05){const v=vacState(t).p;if(Math.hypot(p.x-v.x,p.z-v.z)<7){EATEN.set(g,t);break;}}}}
 {const cz=ST(25,15);for(const m of (window._CR||[]).concat(CR5,drops)){if(!EATEN.has(m)&&m.position.distanceTo(cz)<48)EATEN.set(m,T(8)+1.5);}}
 // strip shake on bumps
 function stripPose(t){let rz=0,push=0,dy=0;for(let k=0;k<BUMPS.length;k++){const d=t-BUMPS[k];if(d<0)continue;push+=Math.min(1,d*6)*.35;if(d<.9){const e=Math.exp(-d*5);rz+=Math.sin(d*38)*.05*e;dy+=Math.abs(Math.sin(d*30))*.35*e;}}
@@ -388,24 +390,24 @@ function heroState(t){
   const p=PTS[i].clone().lerp(PTS[i+1],clamp(dd/SEG[i]));const r0=toward(PTS[i],PTS[i+1]);return {p,ry:r0,anim:'Walking',lt:(t-tr)*2.6,anim2:'Idle',lt2:t*.7,w:1-ease(clamp((t-tr)/.25))};}
  window._RUNEND=tr+run;
  const hop=(t0,dur,p0,y0,p1,y1,H,ry)=>{const u=clamp((t-t0)/dur),k=.22;if(u<k){const c=ease(u/k);return {p:p0.clone().setY(y0),ry,anim:'Crouch_Idle',lt:.3,anim2:'Idle',lt2:t*.7,w:1-c,gy:y0};}
-  const v=(u-k)/(1-k);const p=p0.clone().lerp(p1,v);p.y=y0+(y1-y0)*v+H*4*v*(1-v);return {p,ry,anim:'Crouch_Idle',lt:.3,air:1};};
+  const v=(u-k)/(1-k);const hx=v*v*(3-2*v);const p=p0.clone().lerp(p1,hx);p.y=y0+(y1-y0)*(1-Math.pow(1-v,3))+H*4*v*(1-v);return {p,ry,anim:'Crouch_Idle',lt:.3,air:1};};
  const rest=(t0,dur,pp,y,ry0,ry1)=>{const u=clamp((t-t0)/dur);return {p:pp.clone().setY(y),ry:ry0+angTo(ry0,ry1)*ease(u),anim:'Idle',lt:t*.7,anim2:'Crouch_Idle',lt2:.3,w:1-ease(clamp(u/.6)),gy:y};};
  let t0=tr+run;const ry0=toward(W2,B),HD2=HUP;
  if(t<t0+.25)return rest(t0,.25,B,0,ry0,HD2);t0+=.25;
- if(t<t0+.45)return hop(t0,.45,B,0,C,1.3,.55,HD2);t0+=.45;
- if(t<t0+.15)return rest(t0,.15,C,1.3,HD2,HD2);t0+=.15;
- if(t<t0+.5)return hop(t0,.5,C,1.3,E,2.8,.6,HD2);t0+=.5;
+ if(t<t0+.55)return hop(t0,.55,B,0,C,1.3,.8,HD2);t0+=.55;
+ if(t<t0+.2)return rest(t0,.2,C,1.3,HD2,HD2);t0+=.2;
+ if(t<t0+.65)return hop(t0,.65,C,1.3,E,2.8,.9,HD2);t0+=.65;
  if(t<t0+.3)return rest(t0,.3,E,2.8,HD2,HD2);t0+=.3;
- if(t<t0+.6)return hop(t0,.6,E,2.8,L,MTH,.7,HD2);t0+=.6;window._LAND=t0;
+ if(t<t0+.8)return hop(t0,.8,E,2.8,L,MTH,1.0,HD2);t0+=.8;window._LAND=t0;
  const wd=toward(L,top);
  if(t<t0+.25)return {...rest(t0,.25,L,MTH,HD2,wd),gy:MTH+stripPose(t).dy};t0+=.25;
- if(t<t0+.8){const u=clamp((t-t0)/.8);return {p:L.clone().lerp(top,ease(u)).setY(MTH),ry:wd,anim:'Walking',lt:(t-t0)*1.8,gy:MTH+stripPose(t).dy};}t0+=.8;
+ if(t<t0+.6){const u=clamp((t-t0)/.6);return {p:L.clone().lerp(top,ease(u)).setY(MTH),ry:wd,anim:'Walking',lt:(t-t0)*2.2,gy:MTH+stripPose(t).dy};}t0+=.6;
  const tt=t0;
  if(t<tt+.5){const u=ease(clamp((t-tt)/.5));return {p:top,ry:wd+angTo(wd,HDIR)*u,anim:'Crouch_Idle',lt:(t-tt),anim2:'Walking',lt2:1.4,w:1-u,gy:MTH+stripPose(t).dy};}
  const vf2=toward(top,vacState(t).p);
  const PR=T(7)+(T(8)-T(7))*.5-.1;
  if(t<PR)return {p:top,ry:HDIR+angTo(HDIR,vf2)*ease(clamp((t-tt-.3)/1)),anim:'Crouch_Idle',lt:(t-tt),gy:MTH+stripPose(t).dy};
- if(t<T(10)+.8){const pw=ease(clamp((t-PR)/.6));return {p:top,ry:vf2,anim:'Crawling',lt:.35,anim2:'Crouch_Idle',lt2:(t-tt),w:1-pw,gy:MTH+stripPose(t).dy,prone:pw*(1-ease(clamp((t-T(10)-.2)/.6)))};}
+ if(t<T(10)+.8){const pw=ease(clamp((t-PR+.3)/.9));return {p:top,ry:vf2,anim:'Crawling',lt:.35,anim2:'Crouch_Idle',lt2:(t-tt),w:1-pw,gy:MTH+stripPose(t).dy,prone:pw*(1-ease(clamp((t-T(10)-.2)/.6)))};}
  const vh=toward(top,vacState(t).p);
  return {p:top,ry:vh,anim:'Idle',lt:(t-T(10))*.6,anim2:'Crawling',lt2:.35,w:1-ease(clamp((t-T(10)-.8)/.9)),gy:MTH+stripPose(t).dy,hungry:t>T(11)};}
 // back flat on the wall helper (for the opening pose)
@@ -460,8 +462,8 @@ function shots(){return [
  [(T(3)+T(4))/2,T(4),[[0,"F",HH,30,.5,.06],[1,"F2",HH,26,.5,.06]]],
  [T(4),T(5),[[0,"F",HH,28,.5,.06],[1,"F2",HH,25,.5,.06]]],
  [T(5),T(5)+2.0,[[0,"F",HH,28,.5,.06],[1,"F",HH,34,.5,.06]]],
- [T(5)+2.0,T(5)+6.3,[[0,ST(-30,2,9),ST(-15,8.5,2.4),34,.55,.1],[1,ST(-28,3,9),ST(-10,11,4),31,.55,.1]]],
- [T(5)+6.3,T(8),[[0,ST(5.5,33,22),ST(-6.5,13.5,5),32,.5,.08],[.35,ST(5,32,21),ST(-6.5,13.5,4.8),26,.5,.08],[1,ST(4.5,31,20),ST(-6.5,13.5,4.6),22,.5,.08]]],
+ [T(5)+2.0,T(5)+6.3,[[0,ST(-30,2,9),ST(-15,8.5,2.4),34,.55,.1],[1,ST(-27,3.5,11),ST(-9,10.5,4.6),33,.55,.1]]],
+ [T(5)+6.3,T(8),[[0,ST(-14,0.8,12.5),ST(-3.5,16,4.2),40,.5,.12],[1,ST(-12.5,1.2,11.5),ST(-3.5,15.5,4.2),34,.5,.12]]],
  [T(8),T(9),[[0,ST(75,26,48),ST(18,20,0),48,.6,.16],[1,ST(72,25,46),ST(24,21,0),46,.6,.16]]],
  [T(9),T(10),[[0,ST(-12,30,30),ST(26,26,0),46,.58,.16],[1,ST(-11,30,28),ST(30,27,0),44,.58,.16]]],
  [T(10),T(11),[[0,ST(-3,19,12),V0,42,.55,.12],[1,ST(-3,19,13),V0,40,.55,.12]]],

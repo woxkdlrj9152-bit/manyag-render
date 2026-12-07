@@ -45,7 +45,7 @@ RUN0=T[5]+.7;RUN1=RUN0+2.605
 x=RUN0
 while x<RUN1:
     n=int(.03*SR);tt=np.arange(n)/SR;put(bp(rng.standard_normal(n),3000,9000)*np.exp(-tt/.005),x,.06,-.1);x+=.12
-t0=RUN1+.25;HOPS=[(t0,.45),(t0+.6,.5),(t0+1.4,.6)]
+t0=RUN1+.25;HOPS=[(t0,.55),(t0+.75,.65),(t0+1.7,.8)]
 for (h0,d) in HOPS:
     lift=h0+d*.22;land=h0+d
     n=int(.04*SR);tt=np.arange(n)/SR;put(bp(rng.standard_normal(n),1500,6000)*np.exp(-tt/.01),lift,.05,-.1)

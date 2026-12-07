@@ -56,7 +56,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
 #pill i{{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:14px;vertical-align:3px;background:#ff4d4d}}
 #pill b{{font-weight:600}} #pill em{{font-style:normal;opacity:.55;margin:0 12px}}
 #hook{{position:absolute;left:70px;right:70px;top:360px;text-align:center;z-index:62;color:#fff;font-family:Serif;font-weight:600;font-size:76px;line-height:1.3;word-break:keep-all;text-shadow:0 3px 6px rgba(0,0,0,.85),0 0 30px rgba(0,0,0,.6)}}
-.sub{{position:absolute;left:90px;right:150px;top:1230px;text-align:center;z-index:61;color:#fff;font-family:Serif;font-weight:600;font-size:60px;line-height:1.32;word-break:keep-all;letter-spacing:-.01em;text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 26px rgba(0,0,0,.55)}}
+.sub{{position:absolute;left:90px;right:150px;top:1230px;text-align:center;z-index:61;color:#fff;font-family:Serif;font-weight:600;font-size:60px;line-height:1.32;word-break:keep-all;letter-spacing:-.01em;text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 26px rgba(0,0,0,.55);-webkit-text-stroke:7px rgba(0,0,0,.55);paint-order:stroke fill}}
 #endq{{position:absolute;left:90px;right:150px;top:1130px;text-align:center;z-index:62;color:#fff;font-family:Serif;font-weight:600;font-size:62px;line-height:1.4;text-shadow:0 2px 8px rgba(0,0,0,.9);background:rgba(12,14,20,.62);border-radius:28px;padding:30px 26px 32px}}
 #endq small{{display:block;font-size:46px;font-weight:600;opacity:1;color:#fff;margin-top:16px}}
 </style></head><body>
