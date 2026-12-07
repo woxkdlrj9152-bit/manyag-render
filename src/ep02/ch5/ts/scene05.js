@@ -300,8 +300,7 @@ const OUT=Math.atan2(NRM.x,NRM.z);
 const MTH=4.4,MTW=5.5,MTL=28;const MTC0=ST(-6.75,20);
 const MT=new THREE.Group();scene.add(MT);MT.position.copy(MTC0);MT.rotation.y=OUT;   // local +z = NRM, local +x = -TAN? (checked by MTX)
 {const wm=new THREE.MeshStandardMaterial({color:0xf3f2ee,roughness:.55}),gm=new THREE.MeshStandardMaterial({color:0xdcdcd6,roughness:.5}),hm=new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:.6});
- const body=new THREE.Mesh(new THREE.BoxGeometry(MTW,MTH-.5,MTL),wm);body.position.y=(MTH-.5)/2;MT.add(body);
- const lid=new THREE.Mesh(new THREE.BoxGeometry(MTW-.5,.5,MTL-.5),wm);lid.position.y=MTH-.25;MT.add(lid);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(MTW,MTH,MTL),wm);body.position.y=MTH/2;MT.add(body);
  for(const e of [-1,1]){const cap=new THREE.Mesh(new THREE.CylinderGeometry(MTW/2,MTW/2,MTH,32,1,false,-Math.PI/2,Math.PI),wm);cap.position.set(0,MTH/2,e*MTL/2);cap.rotation.y=e>0?0:Math.PI;MT.add(cap);}
  for(let k=0;k<4;k++){const z=-MTL/2+4.2+k*5.6;const so=new THREE.Mesh(new THREE.CylinderGeometry(1.75,1.75,.12,28),gm);so.position.set(0,MTH+.02,z);MT.add(so);
   for(const dx of [-.55,.55]){const h=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.14,10),hm);h.position.set(dx,MTH+.05,z);MT.add(h);}
@@ -368,7 +367,7 @@ const EATEN=new Map();{const all=(window._CR||[]).concat(CR5,drops);for(const m 
 {for(let t=T(8);t<END;t+=.05){const p=vacState(t).p;if(Math.hypot(BAND.position.x-p.x,BAND.position.z-p.z)<6){EATEN.set(BAND,t);break;}}}
 {scene.updateMatrixWorld(true);const hits=[];scene.traverse(o=>{if(!o.isMesh||o===BAND||!o.material||!o.material.color||o.geometry.type!=='CylinderGeometry')return;const c=o.material.color;if(!(c.r>.45&&c.g<.3&&c.b<.3))return;const p=o.getWorldPosition(new THREE.Vector3());const d=p.clone().sub(WALLP);if(p.y<2&&Math.abs(d.dot(TAN)-21.2)<1&&Math.abs(d.dot(NRM)-25.7)<1)hits.push([o.parent&&o.parent!==scene?o.parent:o,p]);});
  for(const [g,p] of hits){for(let t=T(8);t<END;t+=.05){const v=vacState(t).p;if(Math.hypot(p.x-v.x,p.z-v.z)<7){EATEN.set(g,t);break;}}}}
-for(const m of WATERX)EATEN.set(m,T(8)+.9);
+for(const m of WATERX)EATEN.set(m,-1);
 {scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh||o.geometry.type!=='CylinderGeometry')return;const g=o.geometry.parameters;if(!(g.radiusBottom>.4&&g.radiusBottom<.5&&g.height>2&&g.height<2.4))return;const p=o.getWorldPosition(new THREE.Vector3());if(p.y>2)return;for(let t=T(7);t<END;t+=.05){const v=vacState(t).p;if(Math.hypot(p.x-v.x,p.z-v.z)<17.5){EATEN.set(o,t);break;}}});}
 {const cz=ST(25,15);for(const m of (window._CR||[]).concat(CR5,drops)){if(!EATEN.has(m)&&m.position.distanceTo(cz)<48)EATEN.set(m,T(8)+.9);}}
 // strip shake on bumps
@@ -459,7 +458,7 @@ function faceState(t,hs){let eye=1,mouth=0;
 // ---- cameras
 const V0="V";let SHT=0;const HH=()=>{const h=heroState(SHT).p.clone();h.y+=2.0;return h;};
 function shots(){return [
- [0,1.3,[[0,P(96,40,-130),V0,40,.6,.16],[1,P(97,36,-126),V0,36,.6,.16]]],
+ [0,1.3,[[0,P(88,34,-126),V0,38,.6,.16],[1,P(89,31,-122),V0,35,.6,.16]]],
  [1.3,T(1),[[0,"F",HH,30,.5,.06],[1,"F2",HH,26,.5,.06]]],
  [T(1),T(2),[[0,P(131,22,-72),"BR",34,.62,.1],[1,P(130,20,-70),"BR",30,.62,.1]]],
  [T(2),(T(3)+T(4))/2,[[0,P(98,34,-128),P(108,0,-62),40,.6,.16],[1,P(100,29,-121),P(108,0,-66),36,.6,.16]]],
