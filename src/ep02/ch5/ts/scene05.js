@@ -144,6 +144,7 @@ const THP=new THREE.Group();scene.add(THP);{const tm=new THREE.MeshStandardMater
 {const cm=new THREE.MeshStandardMaterial({color:0xc9a46a,roughness:.8});for(let k=0;k<14;k++){const c=new THREE.Mesh(new THREE.DodecahedronGeometry(.25+rnd()*.45,0),cm);c.position.set(80+rnd()*18,.25,4+rnd()*26);c.rotation.set(rnd()*3,rnd()*3,rnd()*3);c.scale.y=.6;c.castShadow=true;scene.add(c);}
  const coin=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,.16,40),new THREE.MeshStandardMaterial({color:0xc8a24a,metalness:.85,roughness:.3}));coin.position.set(89,.08,9);coin.castShadow=true;scene.add(coin);
  const pin=new THREE.Mesh(new THREE.TorusGeometry(2.2,.09,6,40,Math.PI*1.1),new THREE.MeshStandardMaterial({color:0x222222,metalness:.7,roughness:.35}));pin.rotation.x=-Math.PI/2;pin.position.set(93,.1,26);scene.add(pin);}
+const _wc0=scene.children.length;
 // water: leak trail from the fridge, puddle, droplets
 const WM=new THREE.MeshPhysicalMaterial({color:0xcfe6ff,transparent:true,opacity:.42,roughness:.04,metalness:.05,clearcoat:1,clearcoatRoughness:.03,depthWrite:false});
 {const blobPts=(rx,rz,sd)=>{const a=[];const N=72;for(let i=0;i<=N;i++){const q=i/N*Math.PI*2;const r=1+.16*Math.sin(3*q+sd)+.09*Math.sin(5*q+2*sd)+.05*Math.sin(9*q+sd*3);a.push(new THREE.Vector3(Math.cos(q)*r*rx,0,Math.sin(q)*r*rz));}return a;};
@@ -155,6 +156,7 @@ const WM=new THREE.MeshPhysicalMaterial({color:0xcfe6ff,transparent:true,opacity
   const ln=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(blobPts(rx,rz,sd)),rimM);ln.position.set(x,y+.02,z);ln.rotation.y=ry;scene.add(ln);}
  const tr=new THREE.Mesh(blobG(18,2.6,2.1),PM);tr.position.set(103,.045,-80);tr.rotation.y=-1.76;tr.renderOrder=2;scene.add(tr);
  const tr2=new THREE.Mesh(blobG(4,1.8,4.2),PM);tr2.position.set(100.5,.04,-63);tr2.rotation.y=-2.0;tr2.renderOrder=3;scene.add(tr2);}
+const WATERX=scene.children.slice(_wc0);
 const drops=[];{const D=[[97.25,-56.8,.55],[99.0,-58.6,.4],[95.6,-58.2,.3],[98.6,-55.2,.35],[100.2,-60.0,.5],[101.4,-57.4,.28]];for(const [x,z,r] of D){const d=new THREE.Mesh(new THREE.SphereGeometry(r,48,24),WM);d.scale.y=.72;d.position.set(x,r*.72*.92,z);d.castShadow=true;scene.add(d);drops.push(d);}}
 // dust motes
 const motes=[];{const mt=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');const gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,250,235,.9)');gr.addColorStop(1,'rgba(255,250,235,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);return new THREE.CanvasTexture(c);})();
@@ -320,7 +322,7 @@ const VAC=new THREE.Group();scene.add(VAC);{const dm=new THREE.MeshStandardMater
  const body=new THREE.Mesh(new THREE.CylinderGeometry(17,17,7.5,48),dm);body.position.y=4.6;VAC.add(body);
  const top=new THREE.Mesh(new THREE.CylinderGeometry(16.2,16.6,.6,48),tm);top.position.y=8.6;VAC.add(top);
  const tur=new THREE.Mesh(new THREE.CylinderGeometry(4,4.2,2.2,32),new THREE.MeshStandardMaterial({color:0x2a2c31,roughness:.4}));tur.position.set(0,10,-6);VAC.add(tur);
- const bump=new THREE.Mesh(new THREE.CylinderGeometry(17.3,17.3,4.5,48,1,true,-1.3,2.6),new THREE.MeshStandardMaterial({color:0x15161a,roughness:.6,side:THREE.DoubleSide}));bump.position.y=4.2;VAC.add(bump);
+ const bump=new THREE.Mesh(new THREE.CylinderGeometry(17.3,17.3,4.5,64,1,true),new THREE.MeshStandardMaterial({color:0x15161a,roughness:.6,side:THREE.DoubleSide}));bump.position.y=4.2;VAC.add(bump);
  const led=new THREE.Mesh(new THREE.SphereGeometry(.7,12,8),new THREE.MeshBasicMaterial({color:0x6dffb0}));led.position.set(0,9,14.5);VAC.add(led);VAC.userData.led=led;
  const ll=new THREE.PointLight(0x6dffb0,1.4,60,1.5);ll.position.set(0,10,16);VAC.add(ll);VAC.userData.ll=ll;
  const wheels=[];for(const x of [-15.2,15.2]){const w=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,1.6,20),new THREE.MeshStandardMaterial({color:0x111214,roughness:.8}));w.rotation.z=Math.PI/2;w.position.set(x,2.1,0);VAC.add(w);wheels.push(w);}
@@ -366,6 +368,7 @@ const EATEN=new Map();{const all=(window._CR||[]).concat(CR5,drops);for(const m 
 {for(let t=T(8);t<END;t+=.05){const p=vacState(t).p;if(Math.hypot(BAND.position.x-p.x,BAND.position.z-p.z)<6){EATEN.set(BAND,t);break;}}}
 {scene.updateMatrixWorld(true);const hits=[];scene.traverse(o=>{if(!o.isMesh||o===BAND||!o.material||!o.material.color||o.geometry.type!=='CylinderGeometry')return;const c=o.material.color;if(!(c.r>.45&&c.g<.3&&c.b<.3))return;const p=o.getWorldPosition(new THREE.Vector3());const d=p.clone().sub(WALLP);if(p.y<2&&Math.abs(d.dot(TAN)-21.2)<1&&Math.abs(d.dot(NRM)-25.7)<1)hits.push([o.parent&&o.parent!==scene?o.parent:o,p]);});
  for(const [g,p] of hits){for(let t=T(8);t<END;t+=.05){const v=vacState(t).p;if(Math.hypot(p.x-v.x,p.z-v.z)<7){EATEN.set(g,t);break;}}}}
+for(const m of WATERX)EATEN.set(m,T(8)+1.6);
 {const cz=ST(25,15);for(const m of (window._CR||[]).concat(CR5,drops)){if(!EATEN.has(m)&&m.position.distanceTo(cz)<48)EATEN.set(m,T(8)+1.5);}}
 // strip shake on bumps
 function stripPose(t){let rz=0,push=0,dy=0;for(let k=0;k<BUMPS.length;k++){const d=t-BUMPS[k];if(d<0)continue;push+=Math.min(1,d*6)*.35;if(d<.9){const e=Math.exp(-d*5);rz+=Math.sin(d*38)*.05*e;dy+=Math.abs(Math.sin(d*30))*.35*e;}}
@@ -407,7 +410,7 @@ function heroState(t){
  const vf2=toward(top,vacState(t).p);
  const PR=T(7)+(T(8)-T(7))*.5-.1;
  if(t<PR)return {p:top,ry:HDIR+angTo(HDIR,vf2)*ease(clamp((t-tt-.3)/1)),anim:'Crouch_Idle',lt:(t-tt),gy:MTH+stripPose(t).dy};
- if(t<T(10)+.8){const pw=ease(clamp((t-PR+.3)/.9));return {p:top,ry:vf2,anim:'Crawling',lt:.35,anim2:'Crouch_Idle',lt2:(t-tt),w:1-pw,gy:MTH+stripPose(t).dy,prone:pw*(1-ease(clamp((t-T(10)-.2)/.6)))};}
+ if(t<T(10)+.8){const pw=ease(clamp((t-PR)/.9));return {p:top,ry:vf2,anim:'Crawling',lt:.35,anim2:'Crouch_Idle',lt2:(t-tt),w:1-pw,gy:MTH+stripPose(t).dy,prone:pw*(1-ease(clamp((t-T(10)-.2)/.6)))};}
  const vh=toward(top,vacState(t).p);
  return {p:top,ry:vh,anim:'Idle',lt:(t-T(10))*.6,anim2:'Crawling',lt2:.35,w:1-ease(clamp((t-T(10)-.8)/.9)),gy:MTH+stripPose(t).dy,hungry:t>T(11)};}
 // back flat on the wall helper (for the opening pose)
@@ -462,9 +465,9 @@ function shots(){return [
  [(T(3)+T(4))/2,T(4),[[0,"F",HH,30,.5,.06],[1,"F2",HH,26,.5,.06]]],
  [T(4),T(5),[[0,"F",HH,28,.5,.06],[1,"F2",HH,25,.5,.06]]],
  [T(5),T(5)+2.0,[[0,"F",HH,28,.5,.06],[1,"F",HH,34,.5,.06]]],
- [T(5)+2.0,T(5)+6.3,[[0,ST(-30,2,9),ST(-15,8.5,2.4),34,.55,.1],[1,ST(-27,3.5,11),ST(-9,10.5,4.6),33,.55,.1]]],
+ [T(5)+2.0,T(5)+6.3,[[0,ST(-30,2,9),ST(-17,8.5,2.2),36,.55,.2],[1,ST(-27,3.5,11),ST(-9,10.5,4.6),33,.55,.1]]],
  [T(5)+6.3,T(8),[[0,ST(-14,0.8,12.5),ST(-3.5,16,4.2),40,.5,.12],[1,ST(-12.5,1.2,11.5),ST(-3.5,15.5,4.2),34,.5,.12]]],
- [T(8),T(9),[[0,ST(75,26,48),ST(18,20,0),48,.6,.16],[1,ST(72,25,46),ST(24,21,0),46,.6,.16]]],
+ [T(8),T(9),[[0,ST(75,26,48),ST(18,20,0),48,.55,.45],[1,ST(72,25,46),ST(24,21,0),46,.55,.45]]],
  [T(9),T(10),[[0,ST(-12,30,30),ST(26,26,0),46,.58,.16],[1,ST(-11,30,28),ST(30,27,0),44,.58,.16]]],
  [T(10),T(11),[[0,ST(-3,19,12),V0,42,.55,.12],[1,ST(-3,19,13),V0,40,.55,.12]]],
  [T(11),END-3.4,[[0,ST(-1.5,15,9.5),ST(-6.75,13.5,6.3),36,.5,.08],[1,ST(-2,14.8,9),ST(-6.75,13.5,6.3),32,.5,.08]]],
@@ -533,7 +536,7 @@ window.renderFrame=function(t){
  let shake=0;const cpos=camAt(t).p;
  for(const L of LANDS){const d=t-L.t;if(d<0||d>.7)continue;const r=L.p.distanceTo(cpos);shake+=Math.max(0,1-r/90)*Math.exp(-d*8)*Math.sin(d*55)*1.4;}
  // hero (FBX) + face
- glbHero.position.copy(hs.p);glbHero.rotation.set(0,hs.ry,0);{charPose(hs.anim,hs.lt,hs.anim2,hs.lt2,hs.w||0);wallPose(hs.wall||0,t);if(hs.prone>.001)pronePose(hs.prone,hs.ry);if(window.FACE){window.FACE.fixHands();if(!(hs.climb>.5)&&!(hs.prone>.3))window.FACE.solveHands();const fs=faceState(t,hs);window.FACE.set({blink:window.blinkAmt?window.blinkAmt(t):0,eye:fs.eye,mouth:fs.mouth});}groundChar(hs.air?hs.p.y:(hs.gy||0));if(hs.prone>.001){const y0=glbHero.position.y;proneGround(hs.gy||0);glbHero.position.y=y0+(glbHero.position.y-y0)*hs.prone;}climbPose(hs.climb||0);}
+ glbHero.position.copy(hs.p);glbHero.rotation.set(0,hs.ry,0);{charPose(hs.anim,hs.lt,hs.anim2,hs.lt2,hs.w||0);wallPose(hs.wall||0,t);if(hs.prone>.001)pronePose(hs.prone,hs.ry);if(window.FACE){window.FACE.fixHands();if(!(hs.climb>.5)&&!(hs.prone>.001))window.FACE.solveHands();const fs=faceState(t,hs);window.FACE.set({blink:window.blinkAmt?window.blinkAmt(t):0,eye:fs.eye,mouth:fs.mouth});}groundChar(hs.air?hs.p.y:(hs.gy||0));if(hs.prone>.001){const y0=glbHero.position.y;proneGround(hs.gy||0);glbHero.position.y=y0+(glbHero.position.y-y0)*hs.prone;}climbPose(hs.climb||0);}
  glbHero.rotation.set(0,hs.ry,0);glbHero.visible=!!window.GLB_READY;{const cc=camAt(t).p;const hp=glbHero.position.clone().add(V(0,2.6,0));heroL.position.copy(hp.clone().add(cc.clone().sub(hp).setLength(5)).add(V(0,2.5,0)));}
  let c=camAt(t);if(window.CAMOVR){const o=window.CAMOVR;c={p:V(...o.p),q:V(...o.q),fov:o.fov||40,band:.5,bw:.6};}
  if(shake){const k=shake;c.p=c.p.clone().add(V(Math.sin(t*71)*.35*k,Math.cos(t*83)*.5*k,Math.sin(t*59)*.25*k));c.q=c.q.clone().add(V(0,k*.3,0));}
