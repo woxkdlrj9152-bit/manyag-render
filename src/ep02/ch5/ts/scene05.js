@@ -149,9 +149,9 @@ const _wc0=scene.children.length;
 const WM=new THREE.MeshPhysicalMaterial({color:0xcfe6ff,transparent:true,opacity:.42,roughness:.04,metalness:.05,clearcoat:1,clearcoatRoughness:.03,depthWrite:false});
 {const blobPts=(rx,rz,sd)=>{const a=[];const N=72;for(let i=0;i<=N;i++){const q=i/N*Math.PI*2;const r=1+.16*Math.sin(3*q+sd)+.09*Math.sin(5*q+2*sd)+.05*Math.sin(9*q+sd*3);a.push(new THREE.Vector3(Math.cos(q)*r*rx,0,Math.sin(q)*r*rz));}return a;};
  const blobG=(rx,rz,sd)=>{const sh=new THREE.Shape();const N=72;for(let i=0;i<=N;i++){const q=i/N*Math.PI*2;const r=1+.16*Math.sin(3*q+sd)+.09*Math.sin(5*q+2*sd)+.05*Math.sin(9*q+sd*3);const x=Math.cos(q)*r*rx,z=Math.sin(q)*r*rz;i?sh.lineTo(x,z):sh.moveTo(x,z);}const g=new THREE.ShapeGeometry(sh,12);g.rotateX(Math.PI/2);return g;};
- const PM=new THREE.MeshPhysicalMaterial({color:0xd8ecff,transparent:true,opacity:.3,roughness:.01,metalness:0,clearcoat:1,clearcoatRoughness:0,envMapIntensity:2.2,depthWrite:true,side:THREE.DoubleSide});
+ const PM=new THREE.MeshPhysicalMaterial({color:0xd8ecff,transparent:true,opacity:.14,roughness:.01,metalness:0,clearcoat:1,clearcoatRoughness:0,envMapIntensity:2.2,depthWrite:true,side:THREE.DoubleSide});
  const pd=new THREE.Mesh(blobG(11,7,.7),PM);pd.position.set(106,.05,-100);pd.rotation.y=.5;pd.receiveShadow=true;pd.renderOrder=1;scene.add(pd);
- const wet=new THREE.MeshStandardMaterial({color:0x2a160a,transparent:true,opacity:.28,roughness:.3,depthWrite:false});const rimM=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55});
+ const wet=new THREE.MeshStandardMaterial({color:0x2a160a,transparent:true,opacity:.16,roughness:.3,depthWrite:false});const rimM=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.18});
  for(const [rx,rz,sd,x,z,ry,y] of [[11,7,.7,106,-100,.5,.05],[18,2.6,2.1,103,-80,-1.76,.045],[4,1.8,4.2,100.5,-63,-2.0,.04]]){const st=new THREE.Mesh(blobG(rx*1.06,rz*1.12,sd),wet);st.position.set(x,.02,z);st.rotation.y=ry;st.renderOrder=0;scene.add(st);
   const ln=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(blobPts(rx,rz,sd)),rimM);ln.position.set(x,y+.02,z);ln.rotation.y=ry;scene.add(ln);}
  const tr=new THREE.Mesh(blobG(18,2.6,2.1),PM);tr.position.set(103,.045,-80);tr.rotation.y=-1.76;tr.renderOrder=2;scene.add(tr);
@@ -346,7 +346,7 @@ function vacState(t){
   for(let k=1;k<BUMPS.length;k++)if(t>BUMPS[k]-1.1)h=hW+[0,.18,-.16,.12,-.05,.08][k];
   const p=C.clone().addScaledVector(TAN,off);return {p,h,mv:off>0?1:0};}
  // turn away and roll over the open floor, then go home
- const K2=[[T(8)+.4,13.4,21.6],[T(8)+2.2,18,22.5],[T(9),40,26],[T(10),70,30],[T(11)-.5,100,32],[T(11)+2,130,34]];
+ const K2=[[T(8)+.2,13.4,21.6],[T(8)+1.2,19.5,22.6],[T(9),40,26],[T(10),70,30],[T(11)-.5,100,32],[T(11)+2,130,34]];
  if(t<K2[0][0]+1.2){const u=ease(clamp((t-K2[0][0])/1.2));return {p:C.clone(),h:hW+u*angTo(hW,toward(ST(13.4,21.6),ST(18,22.5))),mv:0};}
  let i=0;while(i<K2.length-2&&t>K2[i+1][0])i++;const a=K2[i],b=K2[i+1];const u=clamp((t-a[0])/(b[0]-a[0]));const pa=ST(a[1],a[2]),pb=ST(b[1],b[2]);
  return {p:pa.clone().lerp(pb,u),h:toward(pa,pb),mv:1};}
@@ -466,8 +466,8 @@ function shots(){return [
  [T(4),T(5),[[0,"F",HH,28,.5,.06],[1,"F2",HH,25,.5,.06]]],
  [T(5),T(5)+2.0,[[0,"F",HH,28,.5,.06],[1,"F",HH,34,.5,.06]]],
  [T(5)+2.0,T(5)+6.3,[[0,ST(-30,2,9),ST(-17,8.5,2.2),36,.55,.2],[1,ST(-27,3.5,11),ST(-9,10.5,4.6),33,.55,.1]]],
- [T(5)+6.3,T(8),[[0,ST(-14,0.8,12.5),ST(-3.5,16,4.2),40,.5,.12],[1,ST(-12.5,1.2,11.5),ST(-3.5,15.5,4.2),34,.5,.12]]],
- [T(8),T(9),[[0,ST(75,26,48),ST(18,20,0),48,.55,.45],[1,ST(72,25,46),ST(24,21,0),46,.55,.45]]],
+ [T(5)+6.3,T(8)+1.2,[[0,ST(-14,0.8,12.5),ST(-3.5,16,4.2),40,.5,.12],[1,ST(-12.5,1.2,11.5),ST(-3.5,15.5,4.2),34,.5,.12]]],
+ [T(8)+1.2,T(9),[[0,ST(55,36,44),ST(12,20,0),50,.55,.45],[1,ST(52,34,42),ST(16,21,0),48,.55,.45]]],
  [T(9),T(10),[[0,ST(-12,30,30),ST(26,26,0),46,.58,.16],[1,ST(-11,30,28),ST(30,27,0),44,.58,.16]]],
  [T(10),T(11),[[0,ST(-3,19,12),V0,42,.55,.12],[1,ST(-3,19,13),V0,40,.55,.12]]],
  [T(11),END-3.4,[[0,ST(-1.5,15,9.5),ST(-6.75,13.5,6.3),36,.5,.08],[1,ST(-2,14.8,9),ST(-6.75,13.5,6.3),32,.5,.08]]],
