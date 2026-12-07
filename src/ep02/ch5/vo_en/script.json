@@ -1,0 +1,32 @@
+{
+ "hook": "What if you met a<br>robot vacuum at 3cm tall?",
+ "endq": "Run along the wall? Or climb up?<small>What would you do?</small>",
+ "sub": [
+  "The machine noise is a robot vacuum. To you right now, it's a moving building.",
+  "Its side brush spins round and round, sweeping up dust and crumbs.",
+  "And a robot vacuum hugs walls and corners as it cleans.",
+  "The wall that just saved you is now the most dangerous path.",
+  "Now you have to choose. Run along the wall, or climb somewhere high?",
+  "The answer is high ground. Most robot vacuums only climb bumps of about 2 centimeters.",
+  "Climb onto the power strip on the floor. Most robot vacuums can't get over that height.",
+  "Every time the vacuum bumps it, the power strip jolts. Lie flat and hold on tight.",
+  "Lying flat on the floor is the worst choice. The vacuum rolls right over that height.",
+  "Where the vacuum passed, not a single crumb is left.",
+  "The robot vacuum heads back to charge. The room goes quiet again.",
+  "But now you're hungry. A small body burns energy faster than you'd think."
+ ],
+ "tts": [
+  "The machine noise is a robot vacuum. To you right now, it's a moving building.",
+  "Its side brush spins round and round, sweeping up dust and crumbs.",
+  "And a robot vacuum hugs walls and corners as it cleans.",
+  "The wall that just saved you is now the most dangerous path.",
+  "Now you have to choose. Run along the wall, or climb somewhere high?",
+  "The answer is high ground. Most robot vacuums only climb bumps of about two centimeters.",
+  "Climb onto the power strip on the floor. Most robot vacuums can't get over that height.",
+  "Every time the vacuum bumps it, the power strip jolts. Lie flat and hold on tight.",
+  "Lying flat on the floor is the worst choice. The vacuum rolls right over that height.",
+  "Where the vacuum passed, not a single crumb is left.",
+  "The robot vacuum heads back to charge. The room goes quiet again.",
+  "But now you're hungry. A small body burns energy faster than you'd think."
+ ]
+}
