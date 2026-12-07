@@ -1,0 +1,86 @@
+[
+ {
+  "i": 0,
+  "text": "A robot vacuum is coming. And you're only 3 centimeters tall.",
+  "start": 0.15,
+  "end": 3.098,
+  "tempo": 1.08
+ },
+ {
+  "i": 1,
+  "text": "Its side brush spins round and round, sweeping up every crumb.",
+  "start": 4.908,
+  "end": 7.751,
+  "tempo": 1.08
+ },
+ {
+  "i": 2,
+  "text": "And this machine hugs the wall as it moves.",
+  "start": 9.062,
+  "end": 10.963,
+  "tempo": 1.08
+ },
+ {
+  "i": 3,
+  "text": "The wall that just saved you is now the most dangerous path.",
+  "start": 12.411,
+  "end": 14.771,
+  "tempo": 1.08
+ },
+ {
+  "i": 4,
+  "text": "Run along the wall, or climb somewhere high?",
+  "start": 16.372,
+  "end": 18.269,
+  "tempo": 1.08
+ },
+ {
+  "i": 5,
+  "text": "The answer is high ground. Most robot vacuums only climb bumps of about 2 centimeters.",
+  "start": 19.728,
+  "end": 23.993,
+  "tempo": 1.08
+ },
+ {
+  "i": 6,
+  "text": "Climb onto the power strip on the floor.",
+  "start": 25.17,
+  "end": 26.937,
+  "tempo": 1.08
+ },
+ {
+  "i": 7,
+  "text": "Bang! Every hit makes it shake. Lie flat and hold on tight.",
+  "start": 27.424,
+  "end": 30.473,
+  "tempo": 1.08
+ },
+ {
+  "i": 8,
+  "text": "If you'd lain flat on the floor, it would have rolled right over you.",
+  "start": 32.251,
+  "end": 35.059,
+  "tempo": 1.08
+ },
+ {
+  "i": 9,
+  "text": "Where it passed, not a single crumb is left.",
+  "start": 35.841,
+  "end": 38.004,
+  "tempo": 1.08
+ },
+ {
+  "i": 10,
+  "text": "The robot vacuum heads back to charge.",
+  "start": 38.765,
+  "end": 40.667,
+  "tempo": 1.08
+ },
+ {
+  "i": 11,
+  "text": "But now, you're getting hungry.",
+  "start": 41.469,
+  "end": 42.815,
+  "tempo": 1.08
+ }
+]
