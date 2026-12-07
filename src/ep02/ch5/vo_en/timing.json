@@ -1,0 +1,86 @@
+[
+ {
+  "i": 0,
+  "text": "The machine noise is a robot vacuum. To you right now, it's a moving building.",
+  "start": 0.4,
+  "end": 4.36,
+  "tempo": 1.08
+ },
+ {
+  "i": 1,
+  "text": "Its side brush spins round and round, sweeping up dust and crumbs.",
+  "start": 5.794,
+  "end": 8.903,
+  "tempo": 1.08
+ },
+ {
+  "i": 2,
+  "text": "And a robot vacuum hugs walls and corners as it cleans.",
+  "start": 11.187,
+  "end": 13.83,
+  "tempo": 1.08
+ },
+ {
+  "i": 3,
+  "text": "The wall that just saved you is now the most dangerous path.",
+  "start": 15.865,
+  "end": 18.627,
+  "tempo": 1.08
+ },
+ {
+  "i": 4,
+  "text": "Now you have to choose. Run along the wall, or climb somewhere high?",
+  "start": 20.417,
+  "end": 23.55,
+  "tempo": 1.08
+ },
+ {
+  "i": 5,
+  "text": "The answer is high ground. Most robot vacuums only climb bumps of about 2 centimeters.",
+  "start": 25.99,
+  "end": 29.95,
+  "tempo": 1.08
+ },
+ {
+  "i": 6,
+  "text": "Climb onto the power strip on the floor. Most robot vacuums can't get over that height.",
+  "start": 31.999,
+  "end": 35.868,
+  "tempo": 1.08
+ },
+ {
+  "i": 7,
+  "text": "Every time the vacuum bumps it, the power strip jolts. Lie flat and hold on tight.",
+  "start": 38.1,
+  "end": 41.854,
+  "tempo": 1.08
+ },
+ {
+  "i": 8,
+  "text": "Lying flat on the floor is the worst choice. The vacuum rolls right over that height.",
+  "start": 45.046,
+  "end": 48.717,
+  "tempo": 1.08
+ },
+ {
+  "i": 9,
+  "text": "Where the vacuum passed, not a single crumb is left.",
+  "start": 51.18,
+  "end": 53.685,
+  "tempo": 1.08
+ },
+ {
+  "i": 10,
+  "text": "The robot vacuum heads back to charge. The room goes quiet again.",
+  "start": 55.683,
+  "end": 59.091,
+  "tempo": 1.08
+ },
+ {
+  "i": 11,
+  "text": "But now you're hungry. A small body burns energy faster than you'd think.",
+  "start": 60.697,
+  "end": 64.273,
+  "tempo": 1.08
+ }
+]
