@@ -208,12 +208,12 @@ const clayN=(()=>{const S=256,c=document.createElement('canvas');c.width=c.heigh
  const cup=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.5,32),SM(0xe9e6df,.45));cup.rotation.x=Math.PI/2;cup.position.z=.5;op.add(cup);
  const plug=new THREE.Mesh(new THREE.BoxGeometry(3.4,4.2,3.2),SM(0xfafafa,.35));plug.position.set(0,0,2.2);op.add(plug);
  op.position.set(92,24,-159.4);add(op);
- const cab=new THREE.CatmullRomCurve3([V(92,22,-155.5),V(92,10,-154.6),V(91.5,1.2,-153),V(89,.3,-146),V(84,.3,-132),V(83.5,.3,-118),V(87,.3,-104),V(91.5,.3,-95),V(93,.3,-88),V(91,.3,-80),V(88.5,.3,-72),V(89.5,.3,-64)]);
+ const cab=new THREE.CatmullRomCurve3([V(92,22,-155.5),V(92,10,-154.6),V(91.5,1.2,-153),V(89,.3,-146),V(84,.3,-132),V(83.5,.3,-118),V(87,.3,-104),V(79.47,0.3,-96.69),V(73.01,0.3,-90.16),V(71.51,0.3,-85.74),V(72.16,1.22,-83.19),V(73.80,0.3,-80.84),V(81.29,0.3,-79.55),V(91,.3,-80),V(88.5,.38,-72),V(89.45,.45,-64.6)]);
  const cable=new THREE.Mesh(new THREE.TubeGeometry(cab,220,.3,10,false),SM(0xf4f4f2,.45));add(cable);
  const cn=new THREE.Group();const boot=new THREE.Mesh(new THREE.CylinderGeometry(.34,.45,2.2,14),SM(0xf4f4f2,.45));boot.rotation.x=Math.PI/2;cn.add(boot);
  const hd=new THREE.Mesh(new THREE.BoxGeometry(1.25,.62,3),SM(0xf6f6f6,.4));hd.position.z=2.4;cn.add(hd);
  const usb=new THREE.Mesh(new THREE.BoxGeometry(.85,.3,.9),SM(0xc9ccd1,.25,.9));usb.position.z=4.3;cn.add(usb);
- cn.position.set(89.6,.62,-62.6);cn.rotation.y=-.12;add(cn);
+ {const d=new THREE.Vector3(89.45-88.5,0,-64.6+72).normalize();cn.position.set(89.45+d.x*1.1,.45,-64.6+d.z*1.1);cn.rotation.y=Math.atan2(d.x,d.z);}add(cn);
  // pencil
  const pc=new THREE.Group();const pb=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,15.5,6),SM(0xf0b52a,.45));pc.add(pb);
  const pw=new THREE.Mesh(new THREE.ConeGeometry(.38,1.6,6,1,true),SM(0xe7c79b,.8));pw.position.y=-8.55;pw.rotation.x=Math.PI;pc.add(pw);
@@ -284,7 +284,7 @@ const clayN=(()=>{const S=256,c=document.createElement('canvas');c.width=c.heigh
   const cols=[0x3d5a80,0xb44c43,0xe0c56e,0x4c7a5a];let y=0;for(let k=0;k<4;k++){const h=3+R()*2;const b=new THREE.Mesh(new THREE.BoxGeometry(24+R()*4,h,17+R()*3),SM(cols[k],.75));b.position.set(118,y+h/2,-150);b.rotation.y=(R()-.5)*.3;y+=h;add(b);}}
  // a hair strand
  const hp=[];let hx=84,hz=-110;for(let k=0;k<14;k++){hp.push(V(hx,.05,hz));hx+=1.6+Math.sin(k)*.6;hz+=Math.sin(k*.9)*1.3-.4;}
- add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hp),80,.035,4),SM(0x1d1814,.5)),false);
+ /* floor hair removed */
 }
 
 scene.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(!m||!m.isMeshStandardMaterial||m.bumpMap||m.transparent)return;if(o===floor)return;m.bumpMap=clayN;m.bumpScale=.25;m.envMapIntensity=.35;m.roughness=Math.max(m.roughness,.62);m.needsUpdate=true;});

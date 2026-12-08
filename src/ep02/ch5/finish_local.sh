@@ -18,5 +18,5 @@ ffmpeg -v error -y -i $VO/narration.wav -i bgm/bgm.wav -i sfx/sfx.wav -filter_co
 python3 build_ch5.py $VO/timing.json $P $LANG_ $VER $END
 cp "$TS" $P/assets/ts.mp4
 (cd $P && /home/claude/ai-video-editor/node_modules/.bin/hyperframes render . -o out.mp4 --workers 1 ${HFX:-} > render.log 2>&1 || (tail -40 render.log; exit 1))
-ffmpeg -v error -y -i $P/out.mp4 -c:v copy -af loudnorm=I=-14:TP=-2.2:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$OUT"
+ffmpeg -v error -y -i $P/out.mp4 -c:v libx264 -preset medium -profile:v high -level 4.2 -b:v 12M -maxrate 16M -bufsize 24M -pix_fmt yuv420p -af loudnorm=I=-14:TP=-2.2:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$OUT"
 ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"
