@@ -368,7 +368,6 @@ const EATEN=new Map();{const all=(window._CR||[]).concat(CR5,drops);for(const m 
 {scene.updateMatrixWorld(true);const hits=[];scene.traverse(o=>{if(!o.isMesh||o===BAND||!o.material||!o.material.color||o.geometry.type!=='CylinderGeometry')return;const c=o.material.color;if(!(c.r>.45&&c.g<.3&&c.b<.3))return;const p=o.getWorldPosition(new THREE.Vector3());const d=p.clone().sub(WALLP);if(p.y<2&&Math.abs(d.dot(TAN)-21.2)<1&&Math.abs(d.dot(NRM)-25.7)<1)hits.push([o.parent&&o.parent!==scene?o.parent:o,p]);});
  for(const [g,p] of hits){for(let t=T(8);t<END;t+=.05){const v=vacState(t).p;if(Math.hypot(p.x-v.x,p.z-v.z)<7){EATEN.set(g,t);break;}}}}
 for(const m of WATERX)EATEN.set(m,-1);
-{scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh||o.geometry.type!=='CylinderGeometry')return;const g=o.geometry.parameters;if(!(g.radiusBottom>.4&&g.radiusBottom<.5&&g.height>2&&g.height<2.4))return;const p=o.getWorldPosition(new THREE.Vector3());if(p.y>2)return;for(let t=T(7);t<END;t+=.05){const v=vacState(t).p;if(Math.hypot(p.x-v.x,p.z-v.z)<17.5){EATEN.set(o,t);break;}}});}
 {const cz=ST(25,15);for(const m of (window._CR||[]).concat(CR5,drops)){if(!EATEN.has(m)&&m.position.distanceTo(cz)<48)EATEN.set(m,T(8)+.9);}}
 // strip shake on bumps
 function stripPose(t){let rz=0,push=0,dy=0;for(let k=0;k<BUMPS.length;k++){const d=t-BUMPS[k];if(d<0)continue;push+=Math.min(1,d*6)*.35;if(d<.9){const e=Math.exp(-d*5);rz+=Math.sin(d*38)*.05*e;dy+=Math.abs(Math.sin(d*30))*.35*e;}}
