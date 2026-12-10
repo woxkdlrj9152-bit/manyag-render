@@ -20,7 +20,7 @@ for i in range(len(TT)):
         subprocess.run(["ffmpeg","-v","error","-y","-i",f"t{i}.wav","-af",f"atempo={tempo:.3f}",fin],check=True)
     d2=dur(fin)
     out.append({"i":i,"text":SUB[i],"start":round(t,3),"end":round(t+d2,3),"rate_before":round(rate,2)})
-    t+=d2+(GAP[i] if i<len(TT)-1 else 0)
+    t+=d2+(GAP[min(i,len(GAP)-1)] if i<len(TT)-1 else 0)
 json.dump(out,open("timing.json","w"),ensure_ascii=False,indent=1)
 inputs=[];flt=[]
 for k,o in enumerate(out):
