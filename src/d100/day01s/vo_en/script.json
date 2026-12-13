@@ -3,7 +3,7 @@
  "endq": "Tissue or sock?<small>Where would you sleep?</small>",
  "sub": [
   "You wake up, and you are three centimeters tall.",
-  "You're under the bed. Night is coming.",
+  "You're under the bed. It's night.",
   "A tiny body loses heat much faster.",
   "Because your surface is huge compared to your size.",
   "And cold air sinks. The floor is the coldest spot in the room.",
@@ -15,7 +15,7 @@
  ],
  "tts": [
   "You wake up, and you are three centimeters tall.",
-  "You're under the bed. Night is coming.",
+  "You're under the bed. It's night.",
   "A tiny body loses heat much faster.",
   "Because your surface is huge compared to your size.",
   "And cold air sinks. The floor is the coldest spot in the room.",
