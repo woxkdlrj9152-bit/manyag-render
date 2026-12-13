@@ -73,10 +73,9 @@ for(const [x,z] of [[-90,BEDZ-2],[90,BEDZ-2],[-90,BEDZ-168],[90,BEDZ-168]]){cons
 // ---- dust bunnies
 const fluffT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(128,124,117,.85)');gr.addColorStop(.6,'rgba(112,108,101,.45)');gr.addColorStop(1,'rgba(100,96,90,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
 function dust(x,z,r,sd){const g=new THREE.Group();g.position.set(x,r*.42,z);let s=sd;const R=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};
- const core=new THREE.Mesh(new THREE.SphereGeometry(r*.3,24,16),new THREE.MeshStandardMaterial({color:0x5e5b57,roughness:1}));core.scale.y=.7;core.castShadow=true;g.add(core);
- for(let i=0;i<46;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:fluffT,transparent:true,depthWrite:false,opacity:.55}));const d=new THREE.Vector3(R()-.5,(R()-.5)*.6,R()-.5).normalize().multiplyScalar(r*(.15+R()*.35));sp.position.copy(d);const sc=r*(.35+R()*.35);sp.scale.set(sc,sc,1);g.add(sp);}
- const pos=[];for(let i=0;i<260;i++){const d=new THREE.Vector3(R()-.5,(R()-.5)*.6,R()-.5).normalize();const a=d.clone().multiplyScalar(r*(.3+R()*.2));const b=a.clone().add(d.clone().multiplyScalar(r*(.1+R()*.18))).add(new THREE.Vector3(R()-.5,R()-.5,R()-.5).multiplyScalar(r*.12));pos.push(a.x,a.y,a.z,b.x,b.y,b.z);}
- const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xb0aca4,transparent:true,opacity:.3})));
+ for(let i=0;i<70;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:fluffT,color:0x9a968e,transparent:true,depthWrite:false,opacity:.42}));const d=new THREE.Vector3(R()-.5,(R()-.5)*.6,R()-.5).normalize().multiplyScalar(r*(.15+R()*.35));sp.position.copy(d);const sc=r*(.35+R()*.35);sp.scale.set(sc,sc,1);g.add(sp);}
+ const pos=[];for(let i=0;i<260;i++){const a=new THREE.Vector3(R()-.5,(R()-.5)*.6,R()-.5).multiplyScalar(r*.9);const b=a.clone().add(new THREE.Vector3(R()-.5,(R()-.5)*.5,R()-.5).normalize().multiplyScalar(r*(.15+R()*.25)));pos.push(a.x,a.y,a.z,b.x,b.y,b.z);}
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x8f8b84,transparent:true,opacity:.35})));
  scene.add(g);return g;}
 const DUST=[dust(-24,-16,6.5,7),dust(25,-40,4.2,9),dust(-6,-30,3.2,13),dust(33,-9,5,17),dust(-34,4,3.4,21),dust(-46,-30,7,23)];
 // ---- tissue (thin, crumpled)
@@ -223,7 +222,7 @@ function shots(){const L=[];const add=(a,b,k)=>{if(b>a)L.push([a,b,k]);};
  add(0,K('under'),[[0,V(9,4.5,20),V(-2,1.5,-2),42,.6,.25],[1,V(5,2.2,12),()=>HH(.8),32,.55,.1]]);
  const dustEnd=KK('small');
  add(K('under'),HAS('dust')?K('dust'):dustEnd,[[0,V(10,3.2,19),V(-6,3.8,-4),46,.55,.25],[1,V(9,3.4,17.5),V(-6,3.6,-4),42,.55,.25]]);
- if(HAS('dust'))add(K('dust'),K('small'),[[0,V(-14,3.5,-4),V(-24,3,-16),34,.55,.12],[1,V(-12,4,-2),V(-22,3.2,-16),30,.55,.12]]);
+ if(HAS('dust'))add(K('dust'),K('small'),[[0,V(6,4,16),V(-11,2,-5),38,.55,.3],[1,V(5,3.6,14.5),V(-12,2,-6),34,.55,.3]]);
  add(K('small'),K('cold'),[[0,F,()=>HH(),30,.5,.06],[1,F2,()=>HH(),26,.5,.06]]);
  const coldEnd=HAS('mice')?K('mice'):K('two');
  add(K('cold'),coldEnd,[[0,V(-9,1.1,17),()=>HH(1.2),38,.55,.12],[1,V(-7,1.2,15),()=>HH(1.4),34,.55,.12]]);
