@@ -1,8 +1,8 @@
 {
- "hook": "Surviving 100 Days at 3cm<br>DAY 1",
+ "hook": "What if you had to<br>spend a night at 3cm?",
  "endq": "Tissue or sock?<small>Where would you sleep?</small>",
  "sub": [
-  "Day 1. You wake up, and you are three centimeters tall.",
+  "You wake up, and you are three centimeters tall.",
   "You're under the bed. Night is coming.",
   "A tiny body loses heat much faster.",
   "Because your surface is huge compared to your size.",
@@ -11,11 +11,10 @@
   "Where would you sleep?",
   "The sock. Air trapped between the yarn holds your heat in.",
   "A tissue is too thin. The cold from the floor comes right through.",
-  "Crawl deep inside and curl up.",
-  "But at dawn, the floor starts to shake."
+  "Crawl deep inside and curl up."
  ],
  "tts": [
-  "Day 1. You wake up, and you are three centimeters tall.",
+  "You wake up, and you are three centimeters tall.",
   "You're under the bed. Night is coming.",
   "A tiny body loses heat much faster.",
   "Because your surface is huge compared to your size.",
@@ -24,7 +23,6 @@
   "Where would you sleep?",
   "The sock. Air trapped between the yarn holds your heat in.",
   "A tissue is too thin. The cold from the floor comes right through.",
-  "Crawl deep inside and curl up.",
-  "But at dawn, the floor starts to shake."
+  "Crawl deep inside and curl up."
  ]
 }

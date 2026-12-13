@@ -1,8 +1,8 @@
 {
- "hook": "Surviving 100 Days at 3cm<br>DAY 1",
+ "hook": "What if you had to<br>spend a night at 3cm?",
  "endq": "Tissue or sock?<small>Where would you sleep?</small>",
  "sub": [
-  "Day 1. You wake up, and you are three centimeters tall.",
+  "You wake up, and you are three centimeters tall.",
   "You're under the bed. Night is coming.",
   "Dust balls are the size of boulders, and the floor is ice cold.",
   "A tiny body loses heat much faster.",
@@ -16,12 +16,10 @@
   "A tissue is too thin. The cold from the floor comes right through.",
   "It's why campers lay down a pad first. The ground steals your body heat.",
   "Curling up shrinks the surface touching the cold. Crawl deep inside and curl up.",
-  "Slowly, the sock warms up. You make it through your first night.",
-  "Day 1. Survived.",
-  "But at dawn, the floor starts to shake."
+  "Slowly, the sock warms up. You make it through your first night."
  ],
  "tts": [
-  "Day 1. You wake up, and you are three centimeters tall.",
+  "You wake up, and you are three centimeters tall.",
   "You're under the bed. Night is coming.",
   "Dust balls are the size of boulders, and the floor is ice cold.",
   "A tiny body loses heat much faster.",
@@ -35,8 +33,6 @@
   "A tissue is too thin. The cold from the floor comes right through.",
   "It's why campers lay down a pad first. The ground steals your body heat.",
   "Curling up shrinks the surface touching the cold. Crawl deep inside and curl up.",
-  "Slowly, the sock warms up. You make it through your first night.",
-  "Day 1. Survived.",
-  "But at dawn, the floor starts to shake."
+  "Slowly, the sock warms up. You make it through your first night."
  ]
 }
