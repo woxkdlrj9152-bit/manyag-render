@@ -8,65 +8,65 @@
  },
  {
   "i": 1,
-  "text": "You're under the bed. Night is coming.",
+  "text": "You're under the bed. It's night.",
   "start": 3.432,
-  "end": 5.373,
+  "end": 5.199,
   "tempo": 1.08
  },
  {
   "i": 2,
   "text": "A tiny body loses heat much faster.",
-  "start": 6.061,
-  "end": 7.829,
+  "start": 5.904,
+  "end": 7.672,
   "tempo": 1.08
  },
  {
   "i": 3,
   "text": "Because your surface is huge compared to your size.",
-  "start": 9.079,
-  "end": 11.327,
+  "start": 8.922,
+  "end": 11.17,
   "tempo": 1.08
  },
  {
   "i": 4,
   "text": "And cold air sinks. The floor is the coldest spot in the room.",
-  "start": 12.188,
-  "end": 15.294,
+  "start": 12.031,
+  "end": 15.137,
   "tempo": 1.08
  },
  {
   "i": 5,
   "text": "Two places to sleep tonight. A single tissue, or a sock someone left behind.",
-  "start": 17.092,
-  "end": 21.067,
+  "start": 16.935,
+  "end": 20.91,
   "tempo": 1.08
  },
  {
   "i": 6,
   "text": "Where would you sleep?",
-  "start": 22.002,
-  "end": 22.855,
+  "start": 21.844,
+  "end": 22.697,
   "tempo": 1.08
  },
  {
   "i": 7,
   "text": "The sock. Air trapped between the yarn holds your heat in.",
-  "start": 24.494,
-  "end": 27.154,
+  "start": 24.336,
+  "end": 26.996,
   "tempo": 1.08
  },
  {
   "i": 8,
   "text": "A tissue is too thin. The cold from the floor comes right through.",
-  "start": 29.368,
-  "end": 32.47,
+  "start": 29.211,
+  "end": 32.313,
   "tempo": 1.08
  },
  {
   "i": 9,
   "text": "Crawl deep inside and curl up.",
-  "start": 33.005,
-  "end": 34.481,
+  "start": 32.848,
+  "end": 34.324,
   "tempo": 1.08
  }
 ]
