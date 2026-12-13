@@ -24,19 +24,23 @@ for(const [x,z] of [[-90,BEDZ-2],[90,BEDZ-2],[-90,BEDZ-168],[90,BEDZ-168]]){cons
  const win=new THREE.Mesh(new THREE.PlaneGeometry(90,120),new THREE.MeshBasicMaterial({color:0x9fb8f0}));win.position.set(40,120,238);win.rotation.y=Math.PI;scene.add(win);
  const sk=new THREE.Mesh(new THREE.BoxGeometry(70,8,30),MM(0x2b3142));sk.position.set(-70,4,150);scene.add(sk);}
 // ---- dust bunnies
-function dust(x,z,r,sd){const g=new THREE.Group();g.position.set(x,r*.5,z);let s=sd;const R=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};
- const core=new THREE.Mesh(new THREE.IcosahedronGeometry(r*.5,4),new THREE.MeshStandardMaterial({color:0x8a8781,roughness:1,transparent:true,opacity:.8}));
- {const p=core.geometry.attributes.position;for(let i=0;i<p.count;i++){const v=new THREE.Vector3().fromBufferAttribute(p,i);v.multiplyScalar(1+.12*(R()-.5));v.y*=.75;p.setXYZ(i,v.x,v.y,v.z);}core.geometry.computeVertexNormals();}
- core.castShadow=core.receiveShadow=true;g.add(core);
- const pos=[];for(let i=0;i<520;i++){const d=new THREE.Vector3(R()-.5,(R()-.5)*.7,R()-.5).normalize();const a=d.clone().multiplyScalar(r*(.35+R()*.3));const b=a.clone().add(new THREE.Vector3(R()-.5,(R()-.5)*.6,R()-.5).multiplyScalar(r*(.5+R()*.6)));pos.push(a.x,a.y,a.z,b.x,b.y,b.z);}
- const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xa7a39b,transparent:true,opacity:.55})));
+const fluffT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(128,124,117,.85)');gr.addColorStop(.6,'rgba(112,108,101,.45)');gr.addColorStop(1,'rgba(100,96,90,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+function dust(x,z,r,sd){const g=new THREE.Group();g.position.set(x,r*.42,z);let s=sd;const R=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};
+ const core=new THREE.Mesh(new THREE.SphereGeometry(r*.3,24,16),new THREE.MeshStandardMaterial({color:0x5e5b57,roughness:1}));core.scale.y=.7;core.castShadow=true;g.add(core);
+ for(let i=0;i<46;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:fluffT,transparent:true,depthWrite:false,opacity:.55}));const d=new THREE.Vector3(R()-.5,(R()-.5)*.6,R()-.5).normalize().multiplyScalar(r*(.15+R()*.35));sp.position.copy(d);const sc=r*(.35+R()*.35);sp.scale.set(sc,sc,1);g.add(sp);}
+ const pos=[];for(let i=0;i<260;i++){const d=new THREE.Vector3(R()-.5,(R()-.5)*.6,R()-.5).normalize();const a=d.clone().multiplyScalar(r*(.3+R()*.2));const b=a.clone().add(d.clone().multiplyScalar(r*(.1+R()*.18))).add(new THREE.Vector3(R()-.5,R()-.5,R()-.5).multiplyScalar(r*.12));pos.push(a.x,a.y,a.z,b.x,b.y,b.z);}
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xb0aca4,transparent:true,opacity:.3})));
  scene.add(g);return g;}
-const DUST=[dust(-24,-16,6.5,7),dust(21,-31,4.2,9),dust(-6,-30,3.2,13),dust(33,-9,5,17),dust(-34,4,3.4,21),dust(-46,-30,7,23)];
+const DUST=[dust(-24,-16,6.5,7),dust(25,-40,4.2,9),dust(-6,-30,3.2,13),dust(33,-9,5,17),dust(-34,4,3.4,21),dust(-46,-30,7,23)];
 // ---- tissue (thin, crumpled)
 const TIS=V(-11,0,-3);
 {const g=new THREE.PlaneGeometry(13,12,64,60);g.rotateX(-Math.PI/2);const p=g.attributes.position;
  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);const e=Math.max(Math.abs(x)/6.5,Math.abs(z)/6);let h=.05+.18*Math.abs(Math.sin(x*1.3+z*.7))+.12*Math.abs(Math.sin(z*2.1-x*.4))+Math.pow(Math.max(0,e-.75),2)*1.3;p.setY(i,h);}
- g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x9d9b96,roughness:.95,side:THREE.DoubleSide}));m.position.copy(TIS);m.rotation.y=.35;m.castShadow=m.receiveShadow=true;scene.add(m);
+ g.computeVertexNormals();const tt=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const q=c.getContext('2d');q.fillStyle='#d8d6d0';q.fillRect(0,0,512,512);
+ for(let i=0;i<2600;i++){q.strokeStyle=`rgba(${150+rnd()*60},${150+rnd()*60},${150+rnd()*55},.35)`;q.lineWidth=.6;const x=rnd()*512,y=rnd()*512,a=rnd()*6.28,l=4+rnd()*14;q.beginPath();q.moveTo(x,y);q.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);q.stroke();}
+ for(let y=0;y<512;y+=16)for(let x=(y/16%2)*8;x<512;x+=16){q.fillStyle='rgba(120,120,115,.18)';q.beginPath();q.arc(x,y,2.2,0,6.3);q.fill();}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:tt,bumpMap:tt,bumpScale:.15,color:0xb8b6b0,roughness:.95,side:THREE.DoubleSide}));m.position.copy(TIS);m.rotation.y=.35;m.castShadow=m.receiveShadow=true;scene.add(m);
  // perforation line
  const pl=new THREE.Mesh(new THREE.BoxGeometry(12.6,.02,.06),MM(0xd8d6d0));pl.position.set(TIS.x,.32,TIS.z+1.5);pl.rotation.y=.35;scene.add(pl);}
 // ---- sock (knit tube lying on the floor; opening faces +z toward the room)
