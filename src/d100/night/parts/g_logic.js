@@ -5,7 +5,7 @@ const H0=V(0,0,5);
 const RY0=Math.PI*.15; // facing the room, slightly right
 const tTis=toward(H0,TIS),tSock=toward(H0,SOPEN);
 const WALK0=K('ans')+1.3,WALKD=H0.distanceTo(SFRONT)/4.2;
-const CURL0=HAS("camp")?K("camp")+1.0:K("curl")-.15,CRAWL=HAS("camp")?2.1:1.5,INSIDE=CURL0+CRAWL;
+const CURL0=K("curl")-.15,CRAWL=HAS("camp")?2.0:1.5,INSIDE=CURL0+CRAWL;
 function heroState(t){
  const BL=.55,bl=tc=>ease(clamp((t-tc)/BL));
  const look=RY0+.55*Math.sin((t-K('under'))*1.1)*clamp((t-K('under'))/.8)*(1-clamp((t-K('small'))/.6));
@@ -42,7 +42,7 @@ function shots(){const L=[];const add=(a,b,k)=>{if(b>a)L.push([a,b,k]);};
  add(0,K('under'),[[0,V(9,4.5,20),V(-2,1.5,-2),42,.6,.25],[1,V(5,2.2,12),()=>HH(.8),32,.55,.1]]);
  const dustEnd=KK('small');
  add(K('under'),HAS('dust')?K('dust'):dustEnd,[[0,V(10,3.2,19),V(-6,3.8,-4),46,.55,.25],[1,V(9,3.4,17.5),V(-6,3.6,-4),42,.55,.25]]);
- if(HAS('dust'))add(K('dust'),K('small'),[[0,V(6,4,16),V(-11,2,-5),38,.55,.3],[1,V(5,3.6,14.5),V(-12,2,-6),34,.55,.3]]);
+ if(HAS('dust'))add(K('dust'),K('small'),[[0,V(-9,4.5,9),V(-24,3,-16),36,.55,.3],[1,V(-10,4,7.5),V(-24,3,-16),32,.55,.3]]);
  add(K('small'),K('cold'),[[0,F,()=>HH(),30,.5,.06],[1,F2,()=>HH(),26,.5,.06]]);
  const coldEnd=HAS('mice')?K('mice'):K('two');
  add(K('cold'),coldEnd,[[0,V(-9,1.1,17),()=>HH(1.2),38,.55,.12],[1,V(-7,1.2,15),()=>HH(1.4),34,.55,.12]]);
@@ -53,10 +53,11 @@ function shots(){const L=[];const add=(a,b,k)=>{if(b>a)L.push([a,b,k]);};
  add(K('q'),K('ans'),[[0,F,()=>HH(),28,.5,.06],[1,F2,()=>HH(),24,.5,.06]]);
  add(K('ans'),K('tissue'),[[0,V(-1,8.5,26),V(5.5,1.5,1),46,.55,.25],[1,V(1,7.5,23.5),V(7,1.5,2),42,.55,.22]]);
  const tisEnd=K('curl');
- add(K('tissue'),CURL0,[[0,V(-4.2,1.3,4.2),V(-10,.5,-3),36,.55,.14],[1,V(-4.6,1.1,3.6),V(-10,.5,-3),32,.55,.14]]);
+ if(HAS('camp'))add(K('camp'),CURL0,[[0,V(16,4.5,15),V(11,1.8,3),34,.55,.2],[1,V(15,4,13.5),V(11,1.8,3),30,.55,.2]]);
+ add(K('tissue'),HAS('camp')?K('camp'):CURL0,[[0,V(-4.2,1.3,4.2),V(-10,.5,-3),36,.55,.14],[1,V(-4.6,1.1,3.6),V(-10,.5,-3),32,.55,.14]]);
  add(CURL0,INSIDE,[[0,V(4.5,4.2,13),()=>SOPEN.clone().setY(2.2),36,.55,.1],[1,V(6,4.5,12),()=>SOPEN.clone().setY(2),30,.55,.1]]);
  const EW=HAS('warm')?END-3.4:END-2.2;
- if(HAS('warm')){add(INSIDE,K('warm'),[[0,V(11.4,2.6,9.5),()=>HH(1.3),30,.52,.12],[1,V(11.3,2.4,7.6),()=>HH(1.2),28,.52,.12]]);add(K('warm'),EW,[[0,V(22,5,13),V(11.5,1.6,1),34,.55,.2],[1,V(20,4.5,11),V(11.5,1.6,1),30,.55,.2]]);}
+ if(HAS('warm')){add(INSIDE,EW,[[0,V(11.4,2.7,10.5),()=>HH(1.3),32,.52,.12],[1,V(11.3,2.4,7.4),()=>HH(1.2),26,.52,.12]]);}
  else add(INSIDE,EW,[[0,V(11.4,2.6,9.5),()=>HH(1.3),30,.52,.12],[1,V(11.3,2.4,7.6),()=>HH(1.2),28,.52,.12]]);
  add(EW,END+1,[[0,V(-2,7,30),V(11,-2,-4),40,.55,.16],[1,V(-8,15,44),V(10,-4,-6),42,.56,.2]]);
  return L;}
