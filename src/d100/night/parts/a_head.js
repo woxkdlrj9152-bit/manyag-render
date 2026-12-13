@@ -28,3 +28,7 @@ function makePerson(shirt,pants){const g=new THREE.Group();const skin=SKIN[Math.
 function walkAnim(g,ph,amt){const u=g.userData,s=Math.sin(ph)*amt;u.legs[0].rotation.x=s*.6;u.legs[1].rotation.x=-s*.6;u.arms[0].rotation.x=-s*.5;u.arms[1].rotation.x=s*.5;
  const b=Math.abs(Math.cos(ph))*.05*amt;u.torso.position.y=1.38+b;u.head.position.y=2.12+b;u.head.rotation.y=Math.sin(ph*.23)*.15;}
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,V=(x,y,z)=>new THREE.Vector3(x,y,z);
+// canvas -> DataTexture (pixels copied now; a 2D canvas can be discarded by the browser before a lazy GPU upload)
+function CT(c){const g=c.getContext('2d');const w=c.width,h=c.height;const src=g.getImageData(0,0,w,h).data;const d=new Uint8Array(w*h*4);
+ for(let y=0;y<h;y++)d.set(src.subarray((h-1-y)*w*4,(h-y)*w*4),y*w*4);
+ const t=new THREE.DataTexture(d,w,h,THREE.RGBAFormat);t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.needsUpdate=true;return t;}
