@@ -248,9 +248,10 @@ function camAt(t){if(!SH)SH=shots();SHT=t;let s=SH[SH.length-1];for(const x of S
  const R=k=>typeof k==="function"?k():k;
  return {p:RP(a[1]).lerp(RP(b[1]),v),q:R(a[2]).clone().lerp(R(b[2]),v),fov:lerp(a[3],b[3],v),band:lerp(a[4],b[4],v),bw:lerp(a[5],b[5],v)};}
 window._ev=s=>eval(s);
-// upload every texture now (2D canvases can be discarded by the browser before a lazy upload)
-scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms)for(const k of ['map','bumpMap','normalMap','roughnessMap','alphaMap','emissiveMap'])if(m[k]&&m[k].isTexture)renderer.initTexture(m[k]);});
-window._TEXINIT=1;
+// WebGL context loss guard: log it, and re-upload every texture after a restore
+{const cv=renderer.domElement;let lost=0;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=1;console.log('GLCTX lost');},false);
+ cv.addEventListener('webglcontextrestored',()=>{console.log('GLCTX restored');scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){for(const k of ['map','bumpMap','normalMap','roughnessMap','alphaMap','emissiveMap'])if(m[k]&&m[k].isTexture)m[k].needsUpdate=true;m.needsUpdate=true;}});},false);
+ window._GLLOST=()=>lost;}
 window.renderFrame=function(t){
  const hs=heroState(t);
  // night deepens through the cold lines; warmth inside the sock at the end
@@ -279,7 +280,7 @@ window.renderFrame=function(t){
  {const dd=c.p.distanceTo(c.q)*.003;c.p=c.p.clone().add(V(Math.sin(t*1.3)+.5*Math.sin(t*2.9+1),Math.sin(t*1.7+2)*.7,Math.cos(t*1.1)+.4*Math.sin(t*3.3)).multiplyScalar(dd));}
  {const hp=glbHero.position.clone().add(V(0,2.4,0));heroL.position.copy(hp.clone().add(c.p.clone().sub(hp).setLength(5)).add(V(0,2.5,0)));heroL.intensity=hs.inside?1.6:3.2;heroL.color.set(0xd8e2ff);}
  cam.fov=c.fov;cam.updateProjectionMatrix();cam.position.copy(c.p);cam.lookAt(c.q);
- renderer.render(scene,cam);
+ renderer.render(scene,cam);if(renderer.getContext().isContextLost())console.log('GLCTX lost-at-frame '+t.toFixed(2));
  octx.filter='none';octx.drawImage(renderer.domElement,0,0,W,H);
  blurPass(5,c.band,c.bw,.06);blurPass(13,c.band,c.bw+.06,.12);
  tctx.clearRect(0,0,W,H);tctx.filter=`saturate(1.08) contrast(1.08)`;tctx.drawImage(out,0,0);tctx.filter='none';octx.drawImage(tmp,0,0);

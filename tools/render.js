@@ -10,7 +10,7 @@ const type=f=>f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html
  const ARGS={swiftshader:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],
   vulkan:['--use-gl=angle','--use-angle=vulkan','--enable-features=Vulkan','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']};
  const br=await chromium.launch({args:ARGS[GLMODE]||ARGS.vulkan});
- const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('E:',e.message));
+ const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('E:',e.message));p.on('console',m=>{const s=m.text();if(/GLCTX|WebGL|context/i.test(s))console.log('C:',s.slice(0,200));});
  await p.route('http://local/**',r=>{const u=decodeURIComponent(new URL(r.request().url()).pathname);
   const f=u.startsWith('/assets/')?path.join(ROOT,u):path.join(tsDir,u);
   if(!fs.existsSync(f))return r.fulfill({status:404});r.fulfill({status:200,body:fs.readFileSync(f),contentType:type(f)});});
