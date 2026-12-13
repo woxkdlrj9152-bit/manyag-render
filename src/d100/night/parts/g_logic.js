@@ -5,7 +5,7 @@ const H0=V(0,0,5);
 const RY0=Math.PI*.15; // facing the room, slightly right
 const tTis=toward(H0,TIS),tSock=toward(H0,SOPEN);
 const WALK0=K('ans')+1.3,WALKD=H0.distanceTo(SFRONT)/4.2;
-const CURL0=HAS("camp")?K("camp")+1.0:K("tissue")+1.3,CRAWL=2.1,INSIDE=CURL0+CRAWL;
+const CURL0=HAS("camp")?K("camp")+1.0:K("curl")-.15,CRAWL=HAS("camp")?2.1:1.5,INSIDE=CURL0+CRAWL;
 function heroState(t){
  const BL=.55,bl=tc=>ease(clamp((t-tc)/BL));
  const look=RY0+.55*Math.sin((t-K('under'))*1.1)*clamp((t-K('under'))/.8)*(1-clamp((t-K('small'))/.6));
@@ -46,17 +46,19 @@ function shots(){const L=[];const add=(a,b,k)=>{if(b>a)L.push([a,b,k]);};
  add(K('small'),K('cold'),[[0,F,()=>HH(),30,.5,.06],[1,F2,()=>HH(),26,.5,.06]]);
  const coldEnd=HAS('mice')?K('mice'):K('two');
  add(K('cold'),coldEnd,[[0,V(-9,1.1,17),()=>HH(1.2),38,.55,.12],[1,V(-7,1.2,15),()=>HH(1.4),34,.55,.12]]);
- if(HAS('mice'))add(K('mice'),K('drain'),[[0,V(-30,7,18),V(-24,3,-14),40,.55,.14],[1,V(-28,6,16),V(-22,3,-14),36,.55,.14]]);
+ if(HAS('mice'))add(K('mice'),K('drain'),[[0,V(4,3.6,14),V(-22,3,-15),38,.5,.45],[1,V(3,3.4,12.5),V(-22,3,-15),34,.5,.45]]);
  if(HAS('drain'))add(K('drain'),K('two'),[[0,F2,()=>HH(),28,.5,.06],[1,F,()=>HH(),24,.5,.06]]);
- add(K('two'),K('two')+(K('q')-K('two')-.3)*.645,[[0,V(4.5,4.5,13),V(-10,.5,-3),38,.55,.22],[1,V(4,4,12),V(-10,.5,-3),34,.55,.22]]);
+ add(K('two'),K('two')+(K('q')-K('two')-.3)*.645,[[0,V(6.5,5,16),V(-7,.8,-2),38,.55,.25],[1,V(6,4.6,15),V(-7,.8,-2),35,.55,.25]]);
  add(K('two')+(K('q')-K('two')-.3)*.645,K('q'),[[0,V(22,7,20),V(13,2,-5),40,.6,.18],[1,V(21,6.5,18),V(13,2,-6),36,.6,.18]]);
  add(K('q'),K('ans'),[[0,F,()=>HH(),28,.5,.06],[1,F2,()=>HH(),24,.5,.06]]);
  add(K('ans'),K('tissue'),[[0,V(-1,8.5,26),V(5.5,1.5,1),46,.55,.25],[1,V(1,7.5,23.5),V(7,1.5,2),42,.55,.22]]);
  const tisEnd=K('curl');
  add(K('tissue'),CURL0,[[0,V(-4.2,1.3,4.2),V(-10,.5,-3),36,.55,.14],[1,V(-4.6,1.1,3.6),V(-10,.5,-3),32,.55,.14]]);
  add(CURL0,INSIDE,[[0,V(4.5,4.2,13),()=>SOPEN.clone().setY(2.2),36,.55,.1],[1,V(6,4.5,12),()=>SOPEN.clone().setY(2),30,.55,.1]]);
- add(INSIDE,END-3.4,[[0,V(11.4,2.6,9.5),()=>HH(1.3),30,.52,.07],[1,V(11.3,2.4,7.6),()=>HH(1.2),28,.52,.07]]);
- add(END-3.4,END+1,[[0,V(-2,7,30),V(11,-2,-4),40,.55,.16],[1,V(-8,15,44),V(10,-4,-6),42,.56,.2]]);
+ const EW=HAS('warm')?END-3.4:END-2.2;
+ if(HAS('warm')){add(INSIDE,K('warm'),[[0,V(11.4,2.6,9.5),()=>HH(1.3),30,.52,.12],[1,V(11.3,2.4,7.6),()=>HH(1.2),28,.52,.12]]);add(K('warm'),EW,[[0,V(22,5,13),V(11.5,1.6,1),34,.55,.2],[1,V(20,4.5,11),V(11.5,1.6,1),30,.55,.2]]);}
+ else add(INSIDE,EW,[[0,V(11.4,2.6,9.5),()=>HH(1.3),30,.52,.12],[1,V(11.3,2.4,7.6),()=>HH(1.2),28,.52,.12]]);
+ add(EW,END+1,[[0,V(-2,7,30),V(11,-2,-4),40,.55,.16],[1,V(-8,15,44),V(10,-4,-6),42,.56,.2]]);
  return L;}
 let SH=null;
 function camAt(t){if(!SH)SH=shots();SHT=t;let s=SH[SH.length-1];for(const x of SH){if(t>=x[0]&&t<x[1]){s=x;break;}}
@@ -66,17 +68,20 @@ function camAt(t){if(!SH)SH=shots();SHT=t;let s=SH[SH.length-1];for(const x of S
  const R=k=>typeof k==="function"?k():k;
  return {p:RP(a[1]).lerp(RP(b[1]),v),q:R(a[2]).clone().lerp(R(b[2]),v),fov:lerp(a[3],b[3],v),band:lerp(a[4],b[4],v),bw:lerp(a[5],b[5],v)};}
 window._ev=s=>eval(s);
+// upload every texture now (2D canvases can be discarded by the browser before a lazy upload)
+scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms)for(const k of ['map','bumpMap','normalMap','roughnessMap','alphaMap','emissiveMap'])if(m[k]&&m[k].isTexture)renderer.initTexture(m[k]);});
+window._TEXINIT=1;
 window.renderFrame=function(t){
  const hs=heroState(t);
  // night deepens through the cold lines; warmth inside the sock at the end
  const night=clamp((t-K('under'))/(K('cold')-K('under')+2));
  hemi.intensity=.62-.3*night;amb.intensity=.16-.06*night;moon.intensity=300-90*night;
- const warm=hs.inside?ease(clamp((t-INSIDE)/2.5)):0;warmL.intensity=1.6*warm;
- if(hs.inside){const pin=hs.p;warmL.position.set(pin.x,1.8,pin.z+.6);}
+ const warm=hs.inside?ease(clamp((t-INSIDE)/2.0)):0;warmL.intensity=3.2*warm;
+ if(hs.inside){const pin=hs.p;warmL.position.set(pin.x+.3,3.2,pin.z+2.2);}
  // mist
  const mistA=clamp((t-K('cold')+.5)/1.5)*(1-.6*clamp((t-K('q'))/1))*.32+(t>K('tissue')&&t<K('curl')?.18:0);
  MIST.forEach((s,i)=>{const d=s.userData;s.position.set(d.x+Math.sin(t*.25*d.sp+d.ph)*6+t*.4*d.sp,d.y,d.z+Math.cos(t*.2+d.ph)*3);s.material.opacity=mistA*(.6+.4*Math.sin(t*.7+d.ph));});
- TMIST.forEach((sp,i)=>{const d=sp.userData;const on=(t>K('tissue')-.2&&t<CURL0+.3)?1:0;const ph=((t*.35+d.ph)%1);sp.position.set(TIS.x+d.x,.2+ph*3.2,TIS.z+d.z);sp.material.opacity=on*.2*Math.sin(ph*Math.PI);});
+ TMIST.forEach((sp,i)=>{const d=sp.userData;const on=(t>K('tissue')-.2&&t<CURL0+.3)?1:0;const ph=((t*.35+d.ph)%1);sp.position.set(TIS.x+d.x,.2+ph*3.2,TIS.z+d.z);sp.material.opacity=on*.75*Math.sin(ph*Math.PI);});
  // hero
  glbHero.position.copy(hs.p);glbHero.rotation.set(0,hs.ry,0);
  charPose(hs.anim,hs.lt,hs.anim2,hs.lt2,hs.w||0);
