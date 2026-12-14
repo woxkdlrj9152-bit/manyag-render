@@ -51,22 +51,22 @@
  {
   "i": 7,
   "text": "You have about 10 to 15 seconds before you pass out.",
-  "start": 28.649,
-  "end": 31.234,
+  "start": 29.095,
+  "end": 31.68,
   "tempo": 1.08
  },
  {
   "i": 8,
   "text": "Then the dust around you starts sticking together.",
-  "start": 31.469,
-  "end": 33.58,
+  "start": 31.916,
+  "end": 34.027,
   "tempo": 1.08
  },
  {
   "i": 9,
   "text": "That's how Earth began too. Dust, clumping together.",
-  "start": 34.829,
-  "end": 37.602,
+  "start": 35.275,
+  "end": 38.048,
   "tempo": 1.08
  }
 ]
