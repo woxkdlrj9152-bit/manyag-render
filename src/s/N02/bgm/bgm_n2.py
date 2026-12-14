@@ -47,7 +47,7 @@ while ts<END:
     ts+=L;k+=1
 for c in (0,1):pad[:,c]=lp(pad[:,c],1500)
 sil0=silent+.2;sil1=silent+2.6
-g=np.interp(t,[0,rev,rev+1.2,sil0,sil0+.25,sil1,sil1+1.8,stick,earth,END-2.2,END],[0,0,.55,.55,0,0,.5,.55,.8,.85,0])
+g=np.interp(t,[0,rev,rev+1.2,sil0,sil0+.25,sil1,sil1+1.8,stick,earth,END-.4,END],[0,0,.55,.55,0,0,.5,.55,.8,.85,.5])
 out+=pad*g[:,None]*.32
 # planet bloom: bright rising arpeggio + shimmer from 'stick'
 arp=[440,523.25,659.25,880,1046.5,1318.5]

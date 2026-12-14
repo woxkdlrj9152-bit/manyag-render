@@ -9,18 +9,18 @@ const TUBE0=GONE,TUBE1=DROP0,TSPD=46;
 const tS=K('stick'),tR=HAS('rock')?K('rock'):K('earth')-.6,tG=HAS('grav')?K('grav'):K('earth')-.2,tE=K('earth');
 const PCR=PC.clone().sub(SP);const RYP=toward(V(0,0,0),PCR);
 function phaseAt(t){return t<GONE?'room':t<DROP0?'tube':'space';}
-function vacZ(t){const k=[[0,178],[tPull-.2,96],[tPush+.35,36],[GONE+.25,34],[GONE+3.2,6]];if(t<=k[0][0])return k[0][1];
+function vacZ(t){const k=[[0,112],[tPull-.2,96],[tPush+.35,36],[GONE+.25,34],[GONE+3.2,6]];if(t<=k[0][0])return k[0][1];
  for(let i=0;i<k.length-1;i++){const a=k[i],b=k[i+1];if(t<=b[0]){const u=clamp((t-a[0])/(b[0]-a[0]));const e=i===0?1-Math.pow(1-u,1.6):ease(u);return lerp(a[1],b[1],e);}}return k[k.length-1][1];}
 const VFRONT=t=>vacZ(t)-VR;
 function heroState(t){
  const ph=phaseAt(t);
  if(ph==='room'){
-  if(t<tPull-.5){const look=.35*Math.sin(t*1.2)*clamp(t/1)*(1-clamp((t-tPull+1.2)/.6));return {p:V(0,0,0),ry:0,anim:'Idle',lt:t*.6,look,gy:0};}
+  if(t<tPull-.5){const tu=ease(clamp((t-tPull+1.3)/.8));const look=.4*Math.sin(t*1.4)*(1-tu);return {p:V(0,0,0),ry:Math.PI*(1-tu),anim:'Idle',lt:t*.6,look,gy:0};}
   if(t<tPush+.15){const u=ease(clamp((t-tPull+.5)/.5));return {p:V(0,0,0),ry:0,anim:'Terrified',lt:(t-tPull)*.9,anim2:'Idle',lt2:t*.6,w:1-u,gy:0,fear:u};}
   if(t<SLIDE0){const u=ease(clamp((t-tPush-.15)/.5));return {p:V(0,0,0),ry:Math.PI*u,anim:'Terrified',lt:(t-tPull)*.9,gy:0,fear:1};}
   if(t<LIFT){const u=clamp((t-SLIDE0)/(LIFT-SLIDE0));const z=5.2*Math.pow(u,1.7);return {p:V(Math.sin(t*9)*.08,0,z),ry:Math.PI,anim:'Walking',lt:(t-SLIDE0)*3.6,anim2:'Terrified',lt2:(t-tPull)*.9,w:.25,gy:0,fear:1,lean:.25};}
   const u=clamp((t-LIFT)/(GONE-LIFT));const e=ease(u);
-  return {p:V(Math.sin(u*7)*.4,.2+Math.sin(u*Math.PI)*1.6,5.2+e*12),ry:Math.PI+u*1.2,rx:-1.6*ease(clamp(u*1.6)),rz:.5*Math.sin(u*5),anim:'Terrified',lt:t*1.4,fl:1,fear:1};}
+  return {p:V(Math.sin(u*7)*.4,.2+Math.sin(u*Math.PI)*2.2,5.2+e*2.4),ry:Math.PI+u*1.2,rx:-1.6*ease(clamp(u*1.6)),rz:.5*Math.sin(u*5),anim:'Terrified',lt:t*1.4,fl:1,fear:1};}
  if(ph==='tube'){const zt=(t-TUBE0)*TSPD;const wob=V(Math.sin(t*2.1)*1.3,Math.sin(t*1.7+1)*1.1,0);
   return {p:TB.clone().add(V(0,-1.5,zt)).add(wob),ry:t*1.6,rx:t*4.3,rz:t*2.4,anim:'Terrified',lt:t*1.2,fl:1,fear:1,tube:1,zt};}
  // space
@@ -29,7 +29,7 @@ function heroState(t){
  const fu=ease(clamp((t-REV)/2.4));
  let ry=-.5+angTo(-.5,RYP+Math.PI*.15)*ease(clamp((t-tS+.4)/1.6));ry+=.08*Math.sin(t*.37);
  const p=SP.clone().add(V(Math.sin(t*.31)*.35,lerp(-5.95,0,fu)+Math.sin(t*.43)*.25,Math.cos(t*.27)*.3));
- const s={p,ry,rx:.12*Math.sin(t*.29)*fu,rz:.1*Math.sin(t*.23+1)*fu,anim:'Idle',lt:t*.5,float:fu,space:1,fl:t<K('silent')+1.6?1:0};
+ const s={p,ry,rx:(-.28+.12*Math.sin(t*.29))*fu,rz:(.18+.1*Math.sin(t*.23+1))*fu,anim:'Idle',lt:t*.5,float:fu,space:1,fl:t<K('silent')+1.6?1:0};
  if(HAS('scream')&&t>=K('scream')-.1&&t<K('swell')-.2){s.scream=1;s.fl=1;s.anim='Terrified';s.lt=t*1.3;}
  const sw=ease(clamp((t-K('swell')-.3)/1.4));s.swell=sw*(1-.6*ease(clamp((t-K('swell')-3.4)/1.5)));
  if(HAS('breath')){const b0=K('breath')+1.2;s.exhale=clamp((t-b0)/1.8)>0&&t<b0+1.8?(t-b0)/1.8:0;}
@@ -66,29 +66,29 @@ const HUP=()=>V(0,1,0).applyQuaternion(HQ());const HFW=()=>{const f=V(0,0,1).app
 const MP=()=>{const v=new THREE.Vector3();if(window.FACE)window.FACE.mouth.getWorldPosition(v);else v.copy(headPos());return v;};const nearH=(fd,sd,ud)=>()=>HD().addScaledVector(HFW(),fd).addScaledVector(HSW(),sd).addScaledVector(HUP(),ud);const HDo=(dy)=>()=>HD().add(V(0,dy||0,0));
 function shots(){const L=[];const add=(a,b,k)=>{if(b>a+.01)L.push([a,b,k]);};
  // room
- add(0,tPull,[[0,V(-.9,2.1,-9),V(1,4.4,40),40,.56,.2],[1,V(-.8,1.9,-7.8),V(.9,4.2,40),38,.56,.2]]);
+ add(0,tPull,[[0,V(1.1,1.5,-7.6),V(-.2,3.4,30),40,.6,.24],[1,V(.9,1.3,-6.4),V(-.2,3.3,30),38,.6,.24]]);
  add(tPull,tPush,[[0,V(-1.5,1.6,-10.5),V(.9,2.8,30),38,.56,.22],[1,V(-1.3,1.5,-9.2),V(.8,2.7,30),36,.56,.22]]);
  add(tPush,LIFT-.15,[[0,V(.8,2.4,-9.5),()=>HP(1.7),32,.52,.14],[1,V(.6,2.2,-7.5),()=>HP(1.6),28,.52,.14]]);
- add(LIFT-.15,GONE,[[0,V(-16,3.2,3),()=>HP(1).lerp(V(2,1.8,9),.4),34,.58,.2],[1,V(-14.5,3,4),()=>HP(1).lerp(V(2,1.8,10),.4),32,.58,.2]]);
+ add(LIFT-.15,GONE,[[0,V(-16,3.2,3),()=>HP(1).lerp(V(2,1.8,9),.4),34,.5,.34],[1,V(-14.5,3,4),()=>HP(1).lerp(V(2,1.8,10),.4),32,.5,.34]]);
  // tube
  const tm=TUBE0+(TUBE1-TUBE0)*.55;
  add(GONE,tm,[[0,()=>HIPS().add(V(.9,.7,7.5)),()=>HIPS(),46,.5,.2],[1,()=>HIPS().add(V(.7,.5,6.2)),()=>HIPS(),44,.5,.2]]);
  add(tm,DROP0,[[0,()=>HIPS().add(V(-.6,1.6,-6.8)),()=>HIPS().add(V(0,-.3,5)),48,.48,.2],[1,()=>HIPS().add(V(-.5,1.4,-5.8)),()=>HIPS().add(V(0,-.3,5)),48,.48,.2]]);
  // bin drop -> reveal
  const S0=SP.clone();
- add(DROP0,K('silent'),[[0,S0.clone().add(V(5,24,10)),()=>HIPS().lerp(S0.clone().add(V(0,-5,0)),.12),44,.55,.25],[(REV-DROP0)/(K('silent')-DROP0),S0.clone().add(V(4.5,18,9)),()=>HP(1.2),40,.55,.25],[1,S0.clone().add(V(10,22,36)),()=>HP(1.2),44,.55,.45]]);
+ add(DROP0,K('silent'),[[0,S0.clone().add(V(5,24,10)),()=>HIPS().lerp(S0.clone().add(V(0,-5,0)),.12),44,.55,.25],[(REV-DROP0)/(K('silent')-DROP0),S0.clone().add(V(4.5,18,9)),()=>HP(1.2),40,.55,.25],[Math.min(.9,(REV+1.3-DROP0)/(K('silent')-DROP0)),S0.clone().add(V(3,6,-11)),()=>HP(1.6),42,.55,.5],[1,S0.clone().add(V(2.5,4.5,-13)),()=>HP(1.5).add(V(0,1.6,7)),42,.55,.55]]);
  const silentEnd=HAS('scream')?K('scream'):K('swell');
  add(K('silent'),silentEnd,[[0,S0.clone().add(V(-7,2.4,-15)),()=>HP(1.4),36,.5,.6],[1,S0.clone().add(V(-10.5,3.4,-23)),()=>HP(1.4),38,.5,.65]]);
  if(HAS('scream'))add(K('scream'),K('swell'),[[0,nearH(4.2,.6,.15),HDo(-.1),32,.45,.16],[1,nearH(3.6,.5,.1),HDo(-.1),30,.45,.16]]);
  const swellEnd=HAS('freeze')?K('freeze'):K('saliva');
- add(K('swell'),swellEnd,[[0,near(12.5,3.2,.8,1.5),()=>HP(1.5),34,.5,.24],[1,near(10.5,2.6,.6,1.5),()=>HP(1.5),33,.5,.24]]);
+ add(K('swell'),swellEnd,[[0,near(12.5,3.2,.8,1.5),()=>HP(1.75),34,.48,.32],[1,near(11.5,2.8,.7,1.5),()=>HP(1.8),33,.48,.32]]);
  if(HAS('freeze'))add(K('freeze'),K('breath'),[[0,()=>HP(1.6).addScaledVector(HSIDE(),-13.5).addScaledVector(HF(),4).add(V(0,.6,0)),()=>HP(1.7),34,.5,.22],[1,()=>HP(1.6).addScaledVector(HSIDE(),-12).addScaledVector(HF(),4.2).add(V(0,.6,0)),()=>HP(1.7),33,.5,.22]]);
  if(HAS('breath'))add(K('breath'),K('saliva'),[[0,nearH(3.8,.8,.15),HDo(-.1),32,.45,.18],[1,nearH(3.3,.7,.12),HDo(-.1),30,.45,.16]]);
  add(K('saliva'),K('clock'),[[0,()=>MP().addScaledVector(HFW(),3.2).addScaledVector(HSW(),.35).addScaledVector(HUP(),.12),()=>MP().addScaledVector(HUP(),.12),26,.5,.16],[1,()=>MP().addScaledVector(HFW(),2.9).addScaledVector(HSW(),.25).addScaledVector(HUP(),.12),()=>MP().addScaledVector(HUP(),.1),24,.45,.12]]);
  add(K('clock'),tS,[[0,nearH(4.2,-.6,.1),HDo(-.05),30,.45,.16],[1,nearH(3.4,-.4,.05),HDo(-.05),28,.45,.14]]);
  const toPC=PC.clone().sub(SP).normalize(),perp=V(toPC.z,0,-toPC.x);
  const stickEnd=HAS('rock')?K('rock'):tE;
- add(tS,stickEnd,[[0,()=>HP(1).addScaledVector(toPC,-9).addScaledVector(perp,1.8).add(V(0,2.6,0)),()=>HP(1.2).lerp(PC,.3),38,.55,.5],[1,()=>HP(1).addScaledVector(toPC,-8).addScaledVector(perp,1.6).add(V(0,2.4,0)),()=>HP(1.2).lerp(PC,.3),36,.55,.5]]);
+ add(tS,stickEnd,[[0,()=>HP(1).addScaledVector(toPC,-9).addScaledVector(perp,-.3).add(V(0,2.6,0)),()=>HP(1.2).lerp(PC,.22),38,.55,.5],[1,()=>HP(1).addScaledVector(toPC,-8).addScaledVector(perp,-.25).add(V(0,2.4,0)),()=>HP(1.2).lerp(PC,.22),36,.55,.5]]);
  if(HAS('rock'))add(K('rock'),K('grav'),[[0,PC.clone().add(V(24,17,-12)),PC.clone().add(V(0,-1,-1)),52,.5,.5],[1,PC.clone().add(V(20,14,-10)),PC.clone().add(V(0,-1,-1)),50,.5,.5]]);
  if(HAS('grav'))add(K('grav'),tE,[[0,PC.clone().add(V(26,10,-4)),PC.clone(),40,.5,.5],[1,PC.clone().add(V(22,8,12)),PC.clone(),40,.5,.5]]);
  add(tE,END+1,[[0,()=>HP(1).addScaledVector(toPC,-16).addScaledVector(perp,-3).add(V(0,1.4,0)),()=>HP(1).lerp(PC,.45).add(V(0,4.2,0)),40,.55,.6],[1,()=>HP(1).addScaledVector(toPC,-24).addScaledVector(perp,-4.5).add(V(0,2.4,0)),()=>HP(1).lerp(PC,.48).add(V(0,5,0)),40,.55,.65]]);
@@ -107,23 +107,23 @@ window.renderFrame=function(t){
  const hs=heroState(t),ph=phaseAt(t);
  // worlds + light per phase
  ROOM.visible=floor.visible=ph==='room';TUBE.visible=ph==='tube';SPACE.visible=ph==='space';
- sun.visible=hemi.visible=fill.visible=ph==='room';amb.intensity=ph==='room'?.14:ph==='tube'?.22:.13;
+ sun.visible=hemi.visible=fill.visible=ph==='room';amb.intensity=ph==='room'?.14:ph==='tube'?.3:.2;
  sunS.visible=spaceFill.visible=ph==='space';TL.forEach(l=>l.visible=ph==='tube');
  scene.environment=ph==='space'?null:ROOMENV;
- scene.background.setHex(ph==='room'?0xdfe3e6:ph==='tube'?0x101216:0x010208);
- renderer.toneMappingExposure=ph==='room'?1.05:ph==='tube'?1.15:1.45;
+ scene.background.setHex(ph==='room'?0xdfe3e6:ph==='tube'?0x101216:0x060a1c);
+ renderer.toneMappingExposure=ph==='room'?1.05:ph==='tube'?1.3:1.85;
  // vacuum
  VAC.position.set(Math.sin(t*.4)*.6,0,vacZ(t));VAC.rotation.y=Math.PI+.04*Math.sin(t*.5);VAC.userData.brush.rotation.y=-t*14;
  // hero
  glbHero.rotation.set(hs.rx||0,hs.ry,hs.rz||0,'YXZ');{const c=V(0,1.4,0);glbHero.position.copy(hs.p).add(c).sub(c.clone().applyEuler(glbHero.rotation));}
- const sc=1+.07*(hs.swell||0);glbHero.scale.set(sc,1+.03*(hs.swell||0),sc);
+ const sw=(hs.swell||0)*(1+.25*Math.sin(t*3.1));const sc=1+.13*sw;glbHero.scale.set(sc,1+.05*sw,sc);
  charPose(hs.anim,hs.lt,hs.anim2,hs.lt2,hs.w||0);
  if(window.CHAR){const o=window.CHAR;if(hs.look){const hd=o.getObjectByName('mixamorigNeck');if(hd)hd.rotation.y+=hs.look;}
   if(hs.lean){const sp=o.getObjectByName('mixamorigSpine');if(sp)sp.rotation.x+=hs.lean;}}
  if(hs.space&&hs.anim!=='Terrified')floatPose(hs.float,t,hs.fl);
  if(window.FACE){window.FACE.fixHands();if(!hs.space&&!hs.tube&&!hs.fl)window.FACE.solveHands();const fs=faceState(t,hs);window.FACE.set({blink:hs.drowsy>.5?0:(window.blinkAmt?window.blinkAmt(t):0),eye:fs.eye,mouth:fs.mouth});}
  if(hs.gy!=null)groundChar(hs.gy);
- glbHero.visible=!!window.GLB_READY&&!(ph==='room'&&t>GONE-.12);
+ glbHero.visible=!!window.GLB_READY;
  const c0=camAt(t);let c=c0;if(window.CAMOVR){const o=window.CAMOVR;c={p:V(...o.p),q:V(...o.q),fov:o.fov||40,band:.5,bw:.6};}
  {const dd=c.p.distanceTo(c.q)*.003*(ph==='tube'?3:1);c.p=c.p.clone().add(V(Math.sin(t*1.3)+.5*Math.sin(t*2.9+1),Math.sin(t*1.7+2)*.7,Math.cos(t*1.1)+.4*Math.sin(t*3.3)).multiplyScalar(dd));}
  // air + grit into the vacuum mouth
@@ -141,7 +141,7 @@ window.renderFrame=function(t){
   BINM[0].opacity=1-rv;BIN.visible=rv<.999;BIN.userData.walls.forEach(w=>{if(w.userData.out){w.position.x=w.userData.out.x*(11+rv*26);w.position.z=w.userData.out.z*(11+rv*26);}else w.position.y=-rv*20;});
   BIN.userData.light.intensity=30*(1-rv);
   const a=ease(clamp((t-tS-.2)/2.8)),r=ease(clamp((t-tR)/2.4)),g=ease(clamp((t-tG)/Math.max(1,END-.8-tG)));
-  const PR=9.5*Math.pow(g,.8);
+  const PR=12*Math.pow(g,.8);
   const C=CLC.map((cc,k)=>{const ang=t*.05+g*2.6;const v=cc.clone().applyAxisAngle(V(0,1,0),ang).multiplyScalar(1-g*.92);return PCR.clone().add(v);});
   for(let i=0;i<ND;i++){const d=DD[i];let base;
    if(d.near){base=d.p.clone().add(V(Math.sin(t*.4+d.ph)*.3,Math.sin(t*.33+d.ph*2)*.25,Math.cos(t*.37+d.ph)*.3));
@@ -153,7 +153,7 @@ window.renderFrame=function(t){
   DUST.instanceMatrix.needsUpdate=true;
   CLR.forEach((m,k)=>{const p=C[k].clone().add(SP);m.position.copy(p);const s=m.userData.s*r*(1+g*.6);m.scale.setScalar(Math.max(1e-4,s));m.rotation.y=t*.2+k;m.visible=s>.01&&p.distanceTo(PC)>PR*.85;});
   PLANET.visible=PR>.05;PLANET.scale.setScalar(Math.max(.01,PR));PLANET.rotation.y=t*.08;PLANET.material.emissiveIntensity=1.2+.4*Math.sin(t*1.3);
-  PGLOW.material.opacity=.32*clamp(PR/9.5);PGLOW.scale.setScalar(PR*3.6+.01);
+  PGLOW.material.opacity=.42*clamp(PR/12);PGLOW.scale.setScalar(PR*3.4+.01);
   // breath puff
   const hp=headPos();const f=HFW();
   PUFF.forEach((s,i)=>{const e=hs.exhale;if(!e){s.material.opacity=0;return;}const u=clamp(e*1.3-i*.06);const pd=f.clone().lerp(c.p.clone().sub(MP()).normalize(),.5).normalize();s.position.copy(MP()).addScaledVector(pd,.1+u*1.2).add(V((i-2.5)*.08*u,u*.2,0));const sz=.18+u*1.0;s.scale.set(sz,sz,1);s.material.opacity=.5*Math.sin(u*Math.PI)*(1-i*.08);});
@@ -161,7 +161,7 @@ window.renderFrame=function(t){
    const up=HUP();const side=HSW();
    m.position.copy(MP()).addScaledVector(f,.05).addScaledVector(up,d.oy+u*.06).addScaledVector(side,d.ox*1.4);m.scale.setScalar(d.sz*.62*on*Math.sin(Math.min(1,u*1.15)*Math.PI*.5+.0001)*(u>.88?0:1));});}
  else{PUFF.forEach(s=>s.material.opacity=0);BUB.forEach(m=>m.visible=false);}
- {const hp=glbHero.position.clone().add(V(0,2.4,0));heroL.position.copy(hp.clone().add(c.p.clone().sub(hp).setLength(5)).add(V(0,2.5,0)));heroL.intensity=ph==='space'?3.4:ph==='tube'?2.6:3.0;heroL.color.set(ph==='space'?0xb8c8ff:0xfff0e0);}
+ {const hp=glbHero.position.clone().add(V(0,2.4,0));heroL.position.copy(hp.clone().add(c.p.clone().sub(hp).setLength(5)).add(V(0,2.5,0)));heroL.intensity=ph==='space'?5:ph==='tube'?4.5:3.0;heroL.color.set(ph==='space'?0xc8d4ff:0xfff4ea);}
  cam.fov=c.fov;cam.updateProjectionMatrix();cam.position.copy(c.p);cam.lookAt(c.q);
  if(window._lastT==null||Math.abs(t-window._lastT)>.05||phaseAt(window._lastT)!==ph)renderer.render(scene,cam);window._lastT=t;
  renderer.render(scene,cam);if(renderer.getContext().isContextLost())console.log('GLCTX lost-at-frame '+t.toFixed(2));

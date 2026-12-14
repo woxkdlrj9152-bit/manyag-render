@@ -26,10 +26,10 @@ n=int((gone+.1)*SR);tt=np.arange(n)/SR
 whine=np.sin(2*np.pi*(780+8*np.sin(tt*3))*tt)*.25+np.sin(2*np.pi*120*tt)*.5+np.sin(2*np.pi*240*tt)*.25
 brush=bp(rng.standard_normal(n),900,4000)*.5
 lv=np.interp(tt,[0,pull,push,gone-.3,gone],[.15,.5,.85,1,0])
-add(0,(whine+brush)*lv,.22)
+add(0,(whine+brush)*lv,.15)
 # suction whoosh (rising noise) during the push
 n=int((gone-push)*SR);tt=np.arange(n)/SR;u=tt/(gone-push)
-w=bp(rng.standard_normal(n),400,6000)*u**2;add(push,w,.35)
+w=bp(rng.standard_normal(n),300,1800)*u**2;add(push,w,.22)
 # tube wind (bright rushing noise, stereo-less)
 n=int((land-gone)*SR);tt=np.arange(n)/SR;u=tt/max(.01,land-gone)
 w=bp(rng.standard_normal(n),700,5000)*(np.minimum(1,u*5))*(1-.3*u)+bp(rng.standard_normal(n),80,300)*.6
@@ -43,7 +43,7 @@ while st<END-.5:
         n=int(.25*SR);tt=np.arange(n)/SR;s=np.sin(2*np.pi*48*tt)*np.exp(-tt*22)*a;i0=int((st+d)*SR);m=min(n,N-i0)
         if m>0:hb[i0:i0+m]+=s[:m]
     bpm=max(60,bpm-.6);st+=60/bpm
-hb=lp(hb,160);out+=hb*.55*np.interp(t,[rev,rev+1,END-1.5,END],[0,1,1,0])
+hb=lp(hb,160);out+=hb*.33*np.interp(t,[rev,rev+1,END-1.5,END],[0,1,1,0])
 if breath:
     n=int(1.8*SR);tt=np.arange(n)/SR;add(breath+1.2,lp(rng.standard_normal(n),1200)*np.sin(np.pi*tt/1.8)**2,.12)
 out=np.stack([out,out],1);out=out/max(1e-6,np.abs(out).max())*.5
