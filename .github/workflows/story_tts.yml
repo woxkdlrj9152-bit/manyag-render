@@ -49,11 +49,19 @@ jobs:
           D=src/s/${{ inputs.id }}/vo_en
           python3 tools/tts.py $D/script.json $D m4hBEimiy2ffkQ0hHMVD
           cd $D && python3 ../../../../tools/fit_en.py ../vo/timing.json
+      - name: 발음 받아쓰기 검사
+        run: |
+          pip install -q faster-whisper
+          R=factory/stories/${{ inputs.id }}/asr.md; : > $R
+          python3 tools/asr_check.py src/s/${{ inputs.id }}/vo ko >> $R
+          python3 tools/asr_check.py src/s/${{ inputs.id }}L/vo ko >> $R
+          python3 tools/asr_check.py src/s/${{ inputs.id }}/vo_en en >> $R
+          tail -n 3 $R
       - name: 실측 길이 검사
         run: python3 tools/story_check.py factory/stories/${{ inputs.id }}/story.json --audio
       - name: 저장
         if: always()
         run: |
           git config user.name "tts-bot"; git config user.email "tts@users.noreply.github.com"
-          git add src/s/${{ inputs.id }} src/s/${{ inputs.id }}L || true
+          git add src/s/${{ inputs.id }} src/s/${{ inputs.id }}L factory/stories/${{ inputs.id }}/asr.md || true
           git commit -qm "단편 녹음: ${{ inputs.id }}" && git pull -q --rebase && git push || echo "변경 없음"
