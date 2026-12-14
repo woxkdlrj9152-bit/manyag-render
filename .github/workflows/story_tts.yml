@@ -1,0 +1,59 @@
+name: 단편 녹음
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "단편 ID (factory/stories 아래 폴더명, 예: N02)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: 도구 설치
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: 대본 검사·폴더 생성
+        run: |
+          python3 tools/story_check.py factory/stories/${{ inputs.id }}/story.json
+          python3 tools/story_build.py factory/stories/${{ inputs.id }}/story.json
+      - name: 한국어 짧은판 (Anna Kim)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          D=src/s/${{ inputs.id }}/vo
+          python3 tools/tts.py $D/script.json $D uyVNoMrnUku1dZyVEXwD
+          cd $D && python3 pace.py
+      - name: 한국어 긴판 (같은 문장은 짧은판 녹음 재사용)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          S=src/s/${{ inputs.id }}/vo; D=src/s/${{ inputs.id }}L/vo
+          python3 - "$S" "$D" <<'PY'
+          import json,sys,shutil,os
+          s,d=sys.argv[1:3];a=json.load(open(s+"/script.json"))["tts"];b=json.load(open(d+"/script.json"))["tts"]
+          for j,t in enumerate(b):
+              if t in a and not os.path.exists(f"{d}/s{j}.mp3"): shutil.copy(f"{s}/s{a.index(t)}.mp3",f"{d}/s{j}.mp3");print("재사용",j)
+          PY
+          python3 tools/tts.py $D/script.json $D uyVNoMrnUku1dZyVEXwD
+          cd $D && python3 pace.py
+      - name: 영어 짧은판 (Katie, 한국어 시각에 맞춤)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          D=src/s/${{ inputs.id }}/vo_en
+          python3 tools/tts.py $D/script.json $D m4hBEimiy2ffkQ0hHMVD
+          cd $D && python3 ../../../../tools/fit_en.py ../vo/timing.json
+      - name: 실측 길이 검사
+        run: python3 tools/story_check.py factory/stories/${{ inputs.id }}/story.json --audio
+      - name: 저장
+        if: always()
+        run: |
+          git config user.name "tts-bot"; git config user.email "tts@users.noreply.github.com"
+          git add src/s/${{ inputs.id }} src/s/${{ inputs.id }}L || true
+          git commit -qm "단편 녹음: ${{ inputs.id }}" && git pull -q --rebase && git push || echo "변경 없음"

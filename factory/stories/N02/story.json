@@ -1,0 +1,135 @@
+{
+ "id": "N02",
+ "status": "대본 확정 대기",
+ "format": "황당 소설",
+ "title_ko": "만약 청소기에 빨려 들어갔는데 우주로 나온다면?",
+ "title_en": "What If a Vacuum Cleaner Sucked You Into Space?",
+ "hook_ko": "만약 청소기에 빨려 들어갔는데<br>우주로 나온다면?",
+ "hook_en": "What if a vacuum sucked you in<br>and spat you out in space?",
+ "end_ko": "당신은 지금,<br>행성이 태어나는 걸 보고 있습니다.",
+ "end_en": "Right now,<br>you're watching a planet being born.",
+ "lines": [
+  {
+   "ko": "먼지만큼 작아진 당신에게, 청소기가 다가옵니다.",
+   "en": "You're the size of a speck of dust. And a vacuum is coming."
+  },
+  {
+   "ko": "사실 청소기는 당기지 않습니다.",
+   "en": "A vacuum doesn't actually pull."
+  },
+  {
+   "ko": "안쪽 공기를 빼면, 바깥 공기가 당신을 밀어 넣습니다.",
+   "en": "It empties the air inside, and the air outside pushes you in."
+  },
+  {
+   "ko": "관 속 바람이 너무 빨라서, 몸이 빙글빙글 돌기만 합니다.",
+   "long_only": true,
+   "en": "The wind in the tube is so fast, all you can do is spin."
+  },
+  {
+   "ko": "관을 지나 먼지통에 떨어졌는데… 여기는 우주입니다.",
+   "en": "You drop into the dust bin… and you're in space."
+  },
+  {
+   "ko": "아무 소리도 들리지 않습니다. 소리를 실어 나를 공기가 없으니까요.",
+   "en": "Total silence. There's no air to carry sound."
+  },
+  {
+   "ko": "몸은 터지지 않습니다. 피부가 생각보다 질기거든요.",
+   "en": "You don't explode. Your skin is tougher than you think."
+  },
+  {
+   "ko": "몸이 바로 얼지도 않습니다. 열을 빼앗아 갈 공기가 없으니까요.",
+   "long_only": true,
+   "en": "You don't freeze right away either. No air to steal your heat."
+  },
+  {
+   "ko": "대신 숨을 참으면 안 됩니다. 폐 속 공기가 부풀어 폐가 다칩니다.",
+   "en": "But don't hold your breath. The air in your lungs expands and tears them.",
+   "long_only": true
+  },
+  {
+   "ko": "혀 위의 침이 끓기 시작합니다. 압력이 없으면 물이 쉽게 끓거든요.",
+   "en": "The saliva on your tongue starts to boil. Without pressure, water boils easily."
+  },
+  {
+   "ko": "정신을 잃기까지 약 10~15초.",
+   "ko_tts": "정신을 잃기까지, 약 십에서 십오 초.",
+   "en": "You have about 10 to 15 seconds before you pass out.",
+   "en_tts": "You have about ten to fifteen seconds before you pass out."
+  },
+  {
+   "ko": "그때, 주변 먼지들이 서로 달라붙기 시작합니다.",
+   "en": "Then the dust around you starts sticking together."
+  },
+  {
+   "ko": "먼지가 자갈이 되고, 자갈이 바위가 됩니다.",
+   "long_only": true,
+   "en": "Dust becomes pebbles. Pebbles become rocks."
+  },
+  {
+   "ko": "커진 덩어리는 중력으로 주변 먼지를 더 끌어당깁니다.",
+   "long_only": true,
+   "en": "Bigger clumps pull in more dust with their gravity."
+  },
+  {
+   "ko": "지구도 처음엔 이렇게, 먼지가 뭉쳐서 만들어졌습니다.",
+   "en": "That's how Earth began too. Dust, clumping together."
+  }
+ ],
+ "facts": [
+  {
+   "claim": "우주복 없이 진공에 노출되면 10~15초 안에 산소 부족으로 의식을 잃는다",
+   "source": "https://www.space.com/how-long-could-you-survive-in-space-without-spacesuit"
+  },
+  {
+   "claim": "몸은 부풀지만 피부가 버틸 만큼 탄력이 있어 터지지 않는다 (ESA)",
+   "source": "https://news.yahoo.com/long-could-survive-space-without-130654711.html"
+  },
+  {
+   "claim": "압력이 아주 낮으면 폐 속 공기가 팽창해 폐 조직이 찢어지며, 숨을 참으면 특히 위험",
+   "source": "https://scientificamerican.com/article/survival-in-space-unprotected-possible"
+  },
+  {
+   "claim": "1965년 NASA 진공 사고 피험자의 마지막 기억은 혀 위의 물이 끓기 시작한 것",
+   "source": "https://gizmodo.com/so-what-would-it-be-like-to-be-in-space-unprotected-5553541"
+  },
+  {
+   "claim": "진공에 노출돼도 즉시 얼지 않는다",
+   "source": "https://aerospaceweb.org/question/atmosphere/q0291.shtml"
+  },
+  {
+   "claim": "행성은 머리카락보다 작은 먼지가 부드럽게 부딪혀 붙으며 눈덩이처럼 커져 만들어진다",
+   "source": "https://science.nasa.gov/exoplanets/how-do-planets-form/"
+  },
+  {
+   "claim": "먼지 덩어리가 자갈이 되고, 자갈이 더 큰 바위가 된다",
+   "source": "https://science.nasa.gov/?p=199092"
+  },
+  {
+   "claim": "청소기는 내부 기압을 낮춰 바깥 공기가 밀고 들어오게 한다 (기압 차)",
+   "source": "https://en.wikipedia.org/wiki/Vacuum_cleaner"
+  },
+  {
+   "claim": "초기엔 달라붙어 커지고, 커진 뒤에는 중력이 성장을 돕는다",
+   "source": "https://arxiv.org/pdf/astro-ph/9902241"
+  }
+ ],
+ "scene": {
+  "reuse": [
+   "CH.5 방 바닥·로봇청소기(scene05.js)",
+   "N01 주인공(ep02/ch3/char)"
+  ],
+  "shots": [
+   "바닥 위 먼지 크기 주인공, 로봇청소기 접근 (로우앵글)",
+   "흡입구 클로즈업, 공기 흐름 화살표(바깥→안)",
+   "관 속 빠른 이동, 몸 회전 (긴판)",
+   "먼지통 바닥이 열리며 별이 가득한 우주로 리빌 (줌아웃)",
+   "무음 강조: BGM 순간 정지",
+   "주인공 떠 있음, 볼이 살짝 부풂, 숨 내쉬기",
+   "혀 위 작은 기포 (과장 없이)",
+   "주변 먼지 입자가 서로 붙어 덩어리 → 자갈 → 바위 → 작은 행성",
+   "끝: 작은 행성 와이드, 주인공 실루엣"
+  ]
+ }
+}
