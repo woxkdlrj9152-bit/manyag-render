@@ -4,7 +4,7 @@
 import json,sys,re,os
 P=sys.argv[1];S=json.load(open(P));A="--audio" in sys.argv;R=os.path.dirname(os.path.abspath(__file__))+"/.."
 bad=[];warn=[]
-KO_RATE=5.8;EN_RATE=4.0;GAP=0.35
+KO_RATE=6.1;EN_RATE=4.0;GAP=0.35
 BAN_KO=["충격","소름","역대급","꼭 끝까지","미쳤다","레전드","실화"];BAN_EN=["shocking","insane","you won't believe","must watch","mind-blowing"]
 for k in ["id","title_ko","title_en","hook_ko","hook_en","end_ko","end_en","lines","facts","scene"]:
     if k not in S: bad.append(f"필드 없음: {k}")

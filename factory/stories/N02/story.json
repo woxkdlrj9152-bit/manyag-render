@@ -35,6 +35,11 @@
    "en": "Total silence. There's no air to carry sound."
   },
   {
+   "ko": "소리를 질러도, 아무도 듣지 못합니다.",
+   "long_only": true,
+   "en": "Scream all you want. No one can hear you."
+  },
+  {
    "ko": "몸은 터지지 않습니다. 피부가 생각보다 질기거든요.",
    "en": "You don't explode. Your skin is tougher than you think."
   },
