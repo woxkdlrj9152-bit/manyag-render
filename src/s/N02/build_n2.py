@@ -41,6 +41,9 @@ MANT={"먼지만큼 작아진 당신에게, 청소기가 다가옵니다.":["먼
 "The saliva on your tongue starts to boil. With almost no pressure, water boils at body temperature.":["The saliva on your tongue","starts to boil","With almost no pressure,","water boils","at body temperature"],
 "You have about 10 to 15 seconds before you pass out.":["You have about","10 to 15 seconds","before you pass out"],
 "Then the dust around you starts sticking together.":["Then the dust around you","starts sticking together"],
+"You shoot through the tube, drop into the dust bin… and you're in space.":["You shoot through the tube,","drop into the dust bin…","and you're in space"],
+"Total silence. There's no air to carry sound. Scream all you want. No one will hear you.":["Total silence","There's no air","to carry sound","Scream all you want","No one will hear you"],
+"Then, all around you, the dust starts sticking together.":["Then, all around you,","the dust starts","sticking together"],
 "That's how Earth began too. Dust, clumping together.":["That's how Earth","began too","Dust, clumping together"]}
 MAN={}
 def chunks(t):
