@@ -22,16 +22,16 @@
  },
  {
   "i": 3,
-  "text": "You drop into the dust bin… and you're in space.",
+  "text": "You shoot through the tube, drop into the dust bin… and you're in space.",
   "start": 9.621,
-  "end": 12.212,
-  "tempo": 1.08
+  "end": 13.211,
+  "tempo": 1.144
  },
  {
   "i": 4,
-  "text": "Total silence. There's no air to carry sound.",
+  "text": "Total silence. There's no air to carry sound. Scream all you want. No one will hear you.",
   "start": 13.392,
-  "end": 15.681,
+  "end": 17.873,
   "tempo": 1.08
  },
  {
@@ -57,9 +57,9 @@
  },
  {
   "i": 8,
-  "text": "Then the dust around you starts sticking together.",
+  "text": "Then, all around you, the dust starts sticking together.",
   "start": 31.916,
-  "end": 34.027,
+  "end": 34.415,
   "tempo": 1.08
  },
  {
