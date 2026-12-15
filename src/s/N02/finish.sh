@@ -4,7 +4,7 @@
 set -e
 LANG_=$1; TS=$2; OUT=$3; VER=${4:-s}
 cd "$(dirname "$0")"
-if [ "$VER" = "s" ]; then VB=.; TAIL=2.5; else VB=../N02L; TAIL=3.4; fi
+if [ "$VER" = "s" ]; then VB=.; TAIL=3.0; else VB=../N02L; TAIL=3.4; fi
 VO=$VB/vo; [ "$LANG_" = "en" ] && VO=$VB/vo_en
 P=proj_${LANG_}_$VER; mkdir -p $P/assets
 cp fonts/*.woff2 $P/assets/

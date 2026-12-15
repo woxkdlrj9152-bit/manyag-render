@@ -76,7 +76,7 @@ const NEB=[];for(const [x,y,z,s,col,o] of [[-900,300,1200,2600,0x6a4cff,.45],[12
  const s1=new THREE.Sprite(new THREE.SpriteMaterial({map:SOFT,color:col,transparent:true,opacity:o,depthWrite:false,blending:THREE.AdditiveBlending}));s1.position.copy(SP).add(V(x,y,z));s1.scale.set(s,s*.55,1);SPACE.add(s1);NEB.push(s1);}
 // sun (far, warm) + light
 const SUND=V(.75,.32,.58).normalize();
-const sunS=new THREE.DirectionalLight(0xfff1dc,4.2);sunS.position.copy(SP).addScaledVector(SUND,400);sunS.target.position.copy(SP);scene.add(sunS);scene.add(sunS.target);
+const sunS=new THREE.DirectionalLight(0xfff1dc,5.2);sunS.position.copy(SP).addScaledVector(SUND,400);sunS.target.position.copy(SP);scene.add(sunS);scene.add(sunS.target);
 {const sd=new THREE.Sprite(new THREE.SpriteMaterial({map:SOFT,color:0xfff2d8,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sd.position.copy(SP).addScaledVector(SUND,1600);sd.scale.set(260,260,1);SPACE.add(sd);
  const sh=new THREE.Sprite(new THREE.SpriteMaterial({map:SOFT,color:0xffc890,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending}));sh.position.copy(sd.position);sh.scale.set(900,900,1);SPACE.add(sh);}
 const spaceFill=new THREE.DirectionalLight(0x8ea0e0,1.5);spaceFill.position.copy(SP).add(V(-200,-80,-300));spaceFill.target.position.copy(SP);scene.add(spaceFill);scene.add(spaceFill.target);
@@ -124,4 +124,4 @@ const BUB=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.SphereGeomet
 
 // air-flow arrows (outside air pushing toward the vacuum mouth)
 const ARROW=(()=>{const c=document.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');g.fillStyle='rgba(255,255,255,1)';g.beginPath();g.moveTo(8,22);g.lineTo(78,22);g.lineTo(78,6);g.lineTo(122,32);g.lineTo(78,58);g.lineTo(78,42);g.lineTo(8,42);g.closePath();g.fill();return CT(c);})();
-const ARR=[];for(let i=0;i<16;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.2),new THREE.MeshBasicMaterial({map:ARROW,transparent:true,opacity:0,depthWrite:false,color:0x9fe0ff}));m.userData={a:(i/16-.5)*1.6,r0:12+R0()*22,ph:i/16};ROOM.add(m);ARR.push(m);}
+const ARR=[];for(let i=0;i<16;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(6,3),new THREE.MeshBasicMaterial({map:ARROW,transparent:true,opacity:0,depthWrite:false,color:0x9fe0ff}));m.userData={a:(i/16-.5)*1.6,r0:12+R0()*22,ph:i/16};ROOM.add(m);ARR.push(m);}

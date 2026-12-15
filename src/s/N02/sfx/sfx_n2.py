@@ -25,7 +25,7 @@ room=lp(rng.standard_normal(N),400)*.04;room*=np.interp(t,[0,gone,gone+.2],[1,1,
 n=int((gone+.1)*SR);tt=np.arange(n)/SR
 whine=np.sin(2*np.pi*(780+8*np.sin(tt*3))*tt)*.25+np.sin(2*np.pi*120*tt)*.5+np.sin(2*np.pi*240*tt)*.25
 brush=bp(rng.standard_normal(n),900,4000)*.5
-lv=np.interp(tt,[0,pull,push,gone-.3,gone],[.15,.5,.85,1,0])
+lv=np.interp(tt,[0,pull,push,gone-.3,gone],[.45,.6,.85,1,0])
 add(0,(whine+brush)*lv,.15)
 # suction whoosh (rising noise) during the push
 n=int((gone-push)*SR);tt=np.arange(n)/SR;u=tt/(gone-push)
@@ -33,7 +33,7 @@ w=bp(rng.standard_normal(n),300,1800)*u**2;add(push,w,.22)
 # tube wind (bright rushing noise, stereo-less)
 n=int((land-gone)*SR);tt=np.arange(n)/SR;u=tt/max(.01,land-gone)
 w=bp(rng.standard_normal(n),700,5000)*(np.minimum(1,u*5))*(1-.3*u)+bp(rng.standard_normal(n),80,300)*.6
-add(gone,w,.3)
+add(gone,w,.22)
 # bin landing thud
 n=int(.5*SR);tt=np.arange(n)/SR;add(land,np.sin(2*np.pi*70*tt)*np.exp(-tt*12)+lp(rng.standard_normal(n),900)*np.exp(-tt*25)*.6,.45)
 # space: only sounds from inside the body — heartbeat + soft breathing (muffled)
