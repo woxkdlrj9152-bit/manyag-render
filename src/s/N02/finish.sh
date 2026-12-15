@@ -13,7 +13,7 @@ cp fonts/*.woff2 $P/assets/
 (cd sfx && python3 sfx_n2.py ../$VB/vo/timing.json $TAIL)
 END=$(python3 -c "import json;d=json.load(open('$VB/vo/timing.json'));print(round(d[-1]['end']+$TAIL,3))")
 ffmpeg -v error -y -i $VO/narration.wav -i bgm/bgm.wav -i sfx/sfx.wav -filter_complex \
- "[0:a]aresample=44100,aformat=channel_layouts=stereo,apad,asplit=2[nv1][nv2];[1:a]volume=0.7[nb];[2:a]volume=0.8[ns];[nb][ns]amix=inputs=2:normalize=0[bs];[bs][nv2]sidechaincompress=threshold=0.012:ratio=12:attack=15:release=300:makeup=1[nd];[nv1][nd]amix=inputs=2:normalize=0:duration=longest,atrim=0:$END,afade=t=out:st=$(python3 -c "print($END-.35)"):d=0.35[nm]" \
+ "[0:a]aresample=44100,aformat=channel_layouts=stereo,apad,asplit=2[nv1][nv2];[1:a]volume=0.5[nb];[2:a]volume=0.75[ns];[nb][ns]amix=inputs=2:normalize=0[bs];[bs][nv2]sidechaincompress=threshold=0.012:ratio=12:attack=15:release=300:makeup=1[nd];[nv1][nd]amix=inputs=2:normalize=0:duration=longest,atrim=0:$END,afade=t=out:st=$(python3 -c "print($END-.35)"):d=0.35[nm]" \
  -map "[nm]" -ar 44100 $P/assets/mix.wav
 python3 build_n2.py $VO/timing.json $P $LANG_ $VER $END
 cp "$TS" $P/assets/ts.mp4

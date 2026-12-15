@@ -116,8 +116,12 @@ const BUB=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.SphereGeomet
 {const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');const cols=['#c98a5a','#e0b080','#b06a48','#f0d0a0','#a85a3a','#d8a070'];
  for(let y=0;y<128;y+=4){g.fillStyle=cols[(y/4+Math.floor(R0()*2))%6];g.fillRect(0,y,256,4+R0()*3);}
  const t=CT(c);t.colorSpace=THREE.SRGBColorSpace;const gp=new THREE.Mesh(new THREE.SphereGeometry(230,64,32),new THREE.MeshStandardMaterial({map:t,roughness:.9,emissive:0x2a1408,emissiveIntensity:.4}));
- gp.position.copy(SP).add(V(-520,180,1400));gp.rotation.z=.35;SPACE.add(gp);
+ gp.position.copy(SP).add(V(-260,170,1400));gp.rotation.z=.35;SPACE.add(gp);
  const rc=document.createElement('canvas');rc.width=256;rc.height=4;const rg=rc.getContext('2d');for(let x=0;x<256;x++){const a=x<20?0:(.25+.5*Math.abs(Math.sin(x*.21))*Math.abs(Math.sin(x*.05)));rg.fillStyle=`rgba(230,200,160,${a})`;rg.fillRect(x,0,1,4);}
  const rt=CT(rc);const ring=new THREE.Mesh(new THREE.RingGeometry(290,470,96,1),new THREE.MeshBasicMaterial({map:rt,transparent:true,side:THREE.DoubleSide,depthWrite:false,opacity:.85}));
  {const uv=ring.geometry.attributes.uv,pp=ring.geometry.attributes.position;for(let i=0;i<pp.count;i++){const r=Math.hypot(pp.getX(i),pp.getY(i));uv.setXY(i,(r-290)/180,.5);}}
  ring.position.copy(gp.position);ring.rotation.set(-1.25,0,.35);SPACE.add(ring);}
+
+// air-flow arrows (outside air pushing toward the vacuum mouth)
+const ARROW=(()=>{const c=document.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');g.fillStyle='rgba(255,255,255,1)';g.beginPath();g.moveTo(8,22);g.lineTo(78,22);g.lineTo(78,6);g.lineTo(122,32);g.lineTo(78,58);g.lineTo(78,42);g.lineTo(8,42);g.closePath();g.fill();return CT(c);})();
+const ARR=[];for(let i=0;i<16;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.2),new THREE.MeshBasicMaterial({map:ARROW,transparent:true,opacity:0,depthWrite:false,color:0x9fe0ff}));m.userData={a:(i/16-.5)*1.6,r0:12+R0()*22,ph:i/16};ROOM.add(m);ARR.push(m);}

@@ -40,10 +40,10 @@ n=int(.5*SR);tt=np.arange(n)/SR;add(land,np.sin(2*np.pi*70*tt)*np.exp(-tt*12)+lp
 hb=np.zeros(N);st=rev+.4;bpm=96
 while st<END-.5:
     for d,a in [(0,1),(.28,.65)]:
-        n=int(.25*SR);tt=np.arange(n)/SR;s=np.sin(2*np.pi*48*tt)*np.exp(-tt*22)*a;i0=int((st+d)*SR);m=min(n,N-i0)
+        n=int(.25*SR);tt=np.arange(n)/SR;s=(np.sin(2*np.pi*48*tt)+.55*np.sin(2*np.pi*110*tt)+.35*np.sin(2*np.pi*165*tt)*np.exp(-tt*40))*np.exp(-tt*22)*a;i0=int((st+d)*SR);m=min(n,N-i0)
         if m>0:hb[i0:i0+m]+=s[:m]
     bpm=max(60,bpm-.6);st+=60/bpm
-hb=lp(hb,160);out+=hb*.33*np.interp(t,[rev,rev+1,END-1.5,END],[0,1,1,0])
+hb=lp(hb,420);out+=hb*.33*np.interp(t,[rev,rev+1,END-1.5,END],[0,1,1,0])
 if breath:
     n=int(1.8*SR);tt=np.arange(n)/SR;add(breath+1.2,lp(rng.standard_normal(n),1200)*np.sin(np.pi*tt/1.8)**2,.12)
 out+=lp(rng.standard_normal(N),220)*.012*np.interp(t,[0,gone,gone+.3,END],[0,0,1,1])  # 아주 낮은 몸속 울림: 디지털 무음 방지
