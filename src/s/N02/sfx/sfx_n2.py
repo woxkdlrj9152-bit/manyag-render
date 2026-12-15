@@ -46,6 +46,7 @@ while st<END-.5:
 hb=lp(hb,160);out+=hb*.33*np.interp(t,[rev,rev+1,END-1.5,END],[0,1,1,0])
 if breath:
     n=int(1.8*SR);tt=np.arange(n)/SR;add(breath+1.2,lp(rng.standard_normal(n),1200)*np.sin(np.pi*tt/1.8)**2,.12)
+out+=lp(rng.standard_normal(N),220)*.012*np.interp(t,[0,gone,gone+.3,END],[0,0,1,1])  # 아주 낮은 몸속 울림: 디지털 무음 방지
 out=np.stack([out,out],1);out=out/max(1e-6,np.abs(out).max())*.5
 wavfile.write('sfx.wav',SR,(out*32767).astype(np.int16))
 print('sfx',round(END,2))
