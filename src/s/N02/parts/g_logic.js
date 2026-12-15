@@ -50,8 +50,8 @@ function faceState(t,hs){let eye=1,mouth=0;
 function floatPose(w,t,flail){const o=window.CHAR;if(!o||w<=.001)return;const g=n=>o.getObjectByName('mixamorig'+n);glbHero.updateMatrixWorld(true);
  const q=glbHero.quaternion;const f=V(0,0,1).applyQuaternion(q),up=V(0,1,0).applyQuaternion(q),side=V(1,0,0).applyQuaternion(q);
  for(const [s,sg] of [['Left',1],['Right',-1]]){const ph=t*(flail?6.5:1.1)+(sg>0?0:1.9);const wob=(flail?.55:.1)*Math.sin(ph);
-  aimBone(g(s+'Arm'),g(s+'ForeArm'),side.clone().multiplyScalar(sg).addScaledVector(up,-.55+wob).addScaledVector(f,.35).normalize(),w);
-  aimBone(g(s+'ForeArm'),g(s+'Hand'),side.clone().multiplyScalar(sg).addScaledVector(up,-.15+wob*.8).addScaledVector(f,.55).normalize(),w);
+  aimBone(g(s+'Arm'),g(s+'ForeArm'),side.clone().multiplyScalar(sg).addScaledVector(up,-1.0+wob*.6).addScaledVector(f,.3).normalize(),w);
+  aimBone(g(s+'ForeArm'),g(s+'Hand'),side.clone().multiplyScalar(sg).addScaledVector(up,-.6+wob*.6).addScaledVector(f,.6).normalize(),w);
   aimBone(g(s+'UpLeg'),g(s+'Leg'),up.clone().negate().addScaledVector(side,sg*.04).addScaledVector(f,.1+.08*Math.sin(ph*.7)).normalize(),w);
   aimBone(g(s+'Leg'),g(s+'Foot'),up.clone().negate().addScaledVector(side,sg*.08).addScaledVector(f,-.3).normalize(),w);}}
 function headPos(){if(!window.CHAR)return glbHero.position.clone().add(V(0,2.6,0));const hd=window.CHAR.getObjectByName('mixamorigHead');const p=new THREE.Vector3();hd.getWorldPosition(p);return p;}
@@ -149,7 +149,7 @@ window.renderFrame=function(t){
    if(d.near){base=d.p.clone().add(V(Math.sin(t*.4+d.ph)*.3,Math.sin(t*.33+d.ph*2)*.25,Math.cos(t*.37+d.ph)*.3));
     const lift=ease(clamp((t-REV-.1)/2.6));const pile=V(d.off.x*2.6,-5.95+Math.abs(d.off.y)*.35+d.s*.5,d.off.z*2.6);base=pile.lerp(base,lift);}
    else{base=d.p.clone().sub(PCR).applyAxisAngle(V(0,1,0),t*.025*(1+d.w*6)).add(PCR);base.y+=Math.sin(t*.3+d.ph)*.3;}
-   const tg=C[d.k].clone().addScaledVector(d.off,.4*(1-r*.7));const p=base.lerp(tg,a).add(SP);const camNear=p.distanceTo(c.p)<3.2||(p.distanceTo(c.p)<c.p.distanceTo(c.q)&&p.clone().sub(c.p).normalize().dot(c.q.clone().sub(c.p).normalize())>.965);
+   const tg=C[d.k].clone().addScaledVector(d.off,.4*(1-r*.7));const p=base.lerp(tg,a).add(SP);const camNear=p.distanceTo(glbHero.position.clone().add(V(0,1.6,0)))<1.9||p.distanceTo(c.p)<3.2||(p.distanceTo(c.p)<c.p.distanceTo(c.q)&&p.clone().sub(c.p).normalize().dot(c.q.clone().sub(c.p).normalize())>.965);
    const pb=a*(1-r);const s=d.s*(1+1.9*pb)*(1-r*.7)*(1-g)*(p.distanceTo(PC)<PR*1.05?0:1)*(camNear?0:1);
    _dm.position.copy(p);_dm.rotation.set(d.rot.x+t*d.w*4,d.rot.y+t*d.w*3,0);_dm.scale.setScalar(Math.max(1e-4,s));_dm.updateMatrix();DUST.setMatrixAt(i,_dm.matrix);}
   DUST.instanceMatrix.needsUpdate=true;
