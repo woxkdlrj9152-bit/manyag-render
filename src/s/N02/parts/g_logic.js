@@ -44,7 +44,7 @@ function faceState(t,hs){let eye=1,mouth=0;
   if(hs.swell)mouth=Math.max(0,mouth-.1);
   if(hs.exhale)mouth=Math.max(mouth,.55*Math.sin(Math.min(1,hs.exhale)*Math.PI));
   if(t>=K('saliva')-.1&&t<K('clock'))mouth=Math.max(mouth,.6);
-  eye=lerp(eye,.42,hs.drowsy||0);}
+  eye=lerp(eye,.28,hs.drowsy||0);}
  return {eye,mouth};}
 // floating pose (arms out, legs loose); flail adds a frantic wave
 function floatPose(w,t,flail){const o=window.CHAR;if(!o||w<=.001)return;const g=n=>o.getObjectByName('mixamorig'+n);glbHero.updateMatrixWorld(true);
@@ -76,19 +76,19 @@ function shots(){const L=[];const add=(a,b,k)=>{if(b>a+.01)L.push([a,b,k]);};
  add(tm,DROP0,[[0,()=>HIPS().add(V(-.6,1.6,-6.8)),()=>HIPS().add(V(0,-.3,5)),48,.48,.2],[1,()=>HIPS().add(V(-.5,1.4,-5.8)),()=>HIPS().add(V(0,-.3,5)),48,.48,.2]]);
  // bin drop -> reveal
  const S0=SP.clone();
- add(DROP0,K('silent'),[[0,S0.clone().add(V(5,24,10)),()=>HIPS().lerp(S0.clone().add(V(0,-5,0)),.12),44,.55,.25],[(REV-DROP0)/(K('silent')-DROP0),S0.clone().add(V(4.5,18,9)),()=>HP(1.2),40,.55,.25],[Math.min(.9,(REV+1.3-DROP0)/(K('silent')-DROP0)),S0.clone().add(V(3,6,-11)),()=>HP(1.6),42,.55,.5],[1,S0.clone().add(V(2.5,4.5,-13)),()=>HP(1.5).add(V(0,1.6,7)),42,.55,.55]]);
+ add(DROP0,REV+.45,[[0,S0.clone().add(V(5,24,10)),()=>HIPS().lerp(S0.clone().add(V(0,-5,0)),.12),44,.55,.25],[(REV-DROP0)/(REV+.45-DROP0),S0.clone().add(V(4.5,18,9)),()=>HP(1.2),40,.55,.25],[Math.min(.9,(REV+1.3-DROP0)/(K('silent')-DROP0)),S0.clone().add(V(3,6,-11)),()=>HP(1.6),42,.55,.5],[1,S0.clone().add(V(2.5,4.5,-13)),()=>HP(1.5).add(V(0,1.6,7)),42,.55,.55]]);
  const silentEnd=HAS('scream')?K('scream'):K('swell');
- add(K('silent'),silentEnd,[[0,()=>HP(1.4).addScaledVector(GPD,-12).add(V(-2,2.2,0)),()=>HP(1.4).addScaledVector(GPD,30),40,.5,.7],[1,()=>HP(1.4).addScaledVector(GPD,-15.5).add(V(-1.6,2.4,0)),()=>HP(1.4).addScaledVector(GPD,30),42,.5,.7]]);
+ add(REV+.45,silentEnd,[[0,()=>HP(1.4).addScaledVector(GPD,-12).add(V(-2,2.2,0)),()=>HP(1.4).addScaledVector(GPD,30),40,.5,.7],[1,()=>HP(1.4).addScaledVector(GPD,-15.5).add(V(-1.6,2.4,0)),()=>HP(1.4).addScaledVector(GPD,30),42,.5,.7]]);
  if(HAS('scream'))add(K('scream'),K('swell'),[[0,nearH(4.2,.6,.15),HDo(-.1),32,.45,.16],[1,nearH(3.6,.5,.1),HDo(-.1),30,.45,.16]]);
  const swellEnd=HAS('freeze')?K('freeze'):K('saliva');
- add(K('swell'),swellEnd,[[0,near(10.5,3.4,.7,1.5),()=>HP(1.75),33,.48,.34],[1,near(10.5,-2.6,.9,1.5),()=>HP(1.75),33,.48,.34]]);
+ add(K('swell'),swellEnd,[[0,near(10.5,3.4,.7,1.5),()=>HP(2.9),33,.48,.34],[1,near(10.5,-2.6,.9,1.5),()=>HP(2.9),33,.48,.34]]);
  if(HAS('freeze'))add(K('freeze'),K('breath'),[[0,()=>HP(1.6).addScaledVector(HSIDE(),-13.5).addScaledVector(HF(),4).add(V(0,.6,0)),()=>HP(1.7),34,.5,.22],[1,()=>HP(1.6).addScaledVector(HSIDE(),-12).addScaledVector(HF(),4.2).add(V(0,.6,0)),()=>HP(1.7),33,.5,.22]]);
  if(HAS('breath'))add(K('breath'),K('saliva'),[[0,nearH(3.8,.8,.15),HDo(-.1),32,.45,.18],[1,nearH(3.3,.7,.12),HDo(-.1),30,.45,.16]]);
  add(K('saliva'),K('clock'),[[0,()=>MP().addScaledVector(HFW(),6.5).addScaledVector(HSW(),.6).addScaledVector(HUP(),.3),()=>MP().addScaledVector(HUP(),.2),28,.5,.22],[1,()=>MP().addScaledVector(HFW(),2.9).addScaledVector(HSW(),.25).addScaledVector(HUP(),.12),()=>MP().addScaledVector(HUP(),.1),24,.45,.12]]);
  add(K('clock'),tS,[[0,()=>MP().addScaledVector(HFW(),3.6).addScaledVector(HUP(),.35),()=>MP().addScaledVector(HUP(),.3),28,.45,.2],[1,()=>MP().addScaledVector(HFW(),7.5).addScaledVector(HUP(),.2),()=>MP().addScaledVector(HUP(),-.4),32,.45,.14]]);
  const toPC=PC.clone().sub(SP).normalize(),perp=V(toPC.z,0,-toPC.x);
  const stickEnd=HAS('rock')?K('rock'):tE;
- add(tS,stickEnd,[[0,()=>HP(1).addScaledVector(toPC,-10).addScaledVector(perp,-3).add(V(0,6.5,0)),()=>HP(1).lerp(PC,.2),44,.5,.55],[1,()=>HP(1).addScaledVector(toPC,-9).addScaledVector(perp,-2.7).add(V(0,6,0)),()=>HP(1).lerp(PC,.22),44,.5,.55]]);
+ add(tS,stickEnd,[[0,()=>HP(1).addScaledVector(toPC,-10).addScaledVector(perp,-3).add(V(0,6.5,0)),()=>HP(1).lerp(PC,.42),44,.5,.55],[1,()=>HP(1).addScaledVector(toPC,-9).addScaledVector(perp,-2.7).add(V(0,6,0)),()=>HP(1).lerp(PC,.45),44,.5,.55]]);
  if(HAS('rock'))add(K('rock'),K('grav'),[[0,PC.clone().add(V(24,17,-12)),PC.clone().add(V(0,-1,-1)),52,.5,.5],[1,PC.clone().add(V(20,14,-10)),PC.clone().add(V(0,-1,-1)),50,.5,.5]]);
  if(HAS('grav'))add(K('grav'),tE,[[0,PC.clone().add(V(26,10,-4)),PC.clone(),40,.5,.5],[1,PC.clone().add(V(22,8,12)),PC.clone(),40,.5,.5]]);
  add(tE,END+1,[[0,()=>HP(1).addScaledVector(toPC,-16).addScaledVector(perp,-3).add(V(0,1.4,0)),()=>HP(1).lerp(PC,.45).add(V(0,4.2,0)),40,.55,.6],[1,()=>HP(1).addScaledVector(toPC,-30).addScaledVector(perp,-6).add(V(0,4,0)),()=>HP(1).lerp(PC,.5).add(V(0,6,0)),42,.55,.7]]);
@@ -116,7 +116,7 @@ window.renderFrame=function(t){
  VAC.position.set(Math.sin(t*.4)*.6,0,vacZ(t));VAC.rotation.y=Math.PI+.04*Math.sin(t*.5);VAC.userData.brush.rotation.y=-t*14;
  // hero
  glbHero.rotation.set(hs.rx||0,hs.ry,hs.rz||0,'YXZ');{const c=V(0,1.4,0);glbHero.position.copy(hs.p).add(c).sub(c.clone().applyEuler(glbHero.rotation));}
- const sw=(hs.swell||0)*(1+.12*Math.sin(t*3.1));const sc=1+.16*sw;glbHero.scale.set(sc,1+.07*sw,sc);
+ const sw=(hs.swell||0)*(1+.12*Math.sin(t*3.1));const sc=1+.24*sw;glbHero.scale.set(sc,1+.1*sw,sc);
  charPose(hs.anim,hs.lt,hs.anim2,hs.lt2,hs.w||0);
  if(window.CHAR){const o=window.CHAR;if(hs.look){const hd=o.getObjectByName('mixamorigNeck');if(hd)hd.rotation.y+=hs.look;}
   if(hs.lean){const sp=o.getObjectByName('mixamorigSpine');if(sp)sp.rotation.x+=hs.lean;}}
@@ -153,7 +153,7 @@ window.renderFrame=function(t){
    _dm.position.copy(p);_dm.rotation.set(d.rot.x+t*d.w*4,d.rot.y+t*d.w*3,0);_dm.scale.setScalar(Math.max(1e-4,s));_dm.updateMatrix();DUST.setMatrixAt(i,_dm.matrix);}
   DUST.instanceMatrix.needsUpdate=true;
   CLR.forEach((m,k)=>{const p=C[k].clone().add(SP);m.position.copy(p);const s=m.userData.s*r*(1+g*.6);m.scale.setScalar(Math.max(1e-4,s));m.rotation.y=t*.2+k;m.visible=s>.01&&p.distanceTo(PC)>PR*.85;});
-  PLANET.visible=PR>.05;PLANET.scale.setScalar(Math.max(.01,PR));PLANET.rotation.y=t*.08;PLANET.material.emissiveIntensity=1.2+.4*Math.sin(t*1.3);
+  PLANET.visible=PR>.05;PLANET.scale.setScalar(Math.max(.01,PR));PLANET.rotation.y=t*.08;PLANET.material.emissiveIntensity=1.9+.6*Math.sin(t*1.3);PLANET.rotation.x=.3;
   PGLOW.material.opacity=.28*clamp(PR/12);PGLOW.scale.setScalar(PR*3.4+.01);
   // breath puff
   const hp=headPos();const f=HFW();

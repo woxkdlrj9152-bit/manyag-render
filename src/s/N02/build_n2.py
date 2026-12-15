@@ -73,7 +73,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
 #pill{{position:absolute;left:70px;top:250px;z-index:60;font-family:Sans;font-weight:600;font-size:34px;color:#fff;background:rgba(0,0,0,.55);padding:10px 22px 12px;border-radius:14px;text-shadow:0 1px 3px rgba(0,0,0,.6)}}
 #pill i{{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:14px;vertical-align:3px;background:#ff4d4d}}
 #pill b{{font-weight:600}} #pill em{{font-style:normal;opacity:.55;margin:0 12px}}
-#hook{{position:absolute;left:60px;right:60px;top:340px;background:rgba(8,10,18,.62);border-radius:26px;padding:26px 18px 30px;text-align:center;z-index:62;color:#fff;font-family:Serif;font-weight:600;font-size:58px;line-height:1.3;word-break:keep-all;text-shadow:0 3px 6px rgba(0,0,0,.85),0 0 30px rgba(0,0,0,.6)}}
+#hook{{position:absolute;left:60px;right:60px;top:170px;background:rgba(8,10,18,.62);border-radius:26px;padding:26px 18px 30px;text-align:center;z-index:62;color:#fff;font-family:Serif;font-weight:600;font-size:58px;line-height:1.3;word-break:keep-all;text-shadow:0 3px 6px rgba(0,0,0,.85),0 0 30px rgba(0,0,0,.6)}}
 .sub{{position:absolute;left:90px;right:150px;top:1230px;text-align:center;z-index:61;color:#fff;font-family:Serif;font-weight:600;font-size:60px;line-height:1.32;word-break:keep-all;letter-spacing:-.01em;text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 26px rgba(0,0,0,.55);-webkit-text-stroke:7px rgba(0,0,0,.55);paint-order:stroke fill}}
 #endq{{position:absolute;left:120px;right:120px;top:300px;text-align:center;z-index:62;color:#fff;font-family:Serif;font-weight:600;font-size:62px;line-height:1.4;text-shadow:0 2px 8px rgba(0,0,0,.9);background:rgba(12,14,20,.62);border-radius:28px;padding:30px 20px 32px;word-break:keep-all;font-size:56px}}
 #endq small{{display:block;font-size:46px;font-weight:600;opacity:1;color:#fff;margin-top:16px}}
@@ -92,7 +92,7 @@ EQ=S[LAST]["end"]+0.25
 H.append(f'<div id="endq" class="clip" data-start="{EQ:.2f}" data-duration="{END-EQ:.2f}">{ENDQ}</div>')
 H.append('</div><script>const tl=gsap.timeline({paused:true});')
 H.append('tl.fromTo("#v0",{scale:1.0},{scale:1.04,duration:'+f'{END:.2f}'+',ease:"none"},0);')
-H.append('tl.set("#hook",{opacity:1},0);tl.to("#hook",{opacity:0,duration:.35},2.25);')
+H.append('tl.set("#hook",{opacity:1},0);tl.set("#pill",{opacity:0},0);tl.to("#pill",{opacity:1,duration:.3},2.4);tl.to("#hook",{opacity:0,duration:.35},2.25);')
 H.append(f'tl.fromTo("#endq",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.5,ease:"power2.out",immediateRender:false}},{EQ:.2f});')
 ST=[[round(T(i),3),(STE if EN else STK)[i],COL[i]] for i in range(NS)]
 _b=next((o for o in KO_T if "먼지통에" in o["text"]),None)
