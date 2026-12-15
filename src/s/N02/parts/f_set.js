@@ -110,7 +110,7 @@ const PLANET=new THREE.Mesh((()=>{const g=new THREE.IcosahedronGeometry(1,40);co
 const PGLOW=new THREE.Sprite(new THREE.SpriteMaterial({map:SOFT,color:0xff8a3a,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));PGLOW.position.copy(PC);SPACE.add(PGLOW);
 // breath puff + saliva bubbles (attached each frame to the head)
 const PUFF=[];for(let i=0;i<6;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:SOFT,color:0xf2f6ff,transparent:true,opacity:0,depthWrite:false}));scene.add(s);PUFF.push(s);}
-const BUB=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshPhysicalMaterial({color:0xeaf3ff,roughness:.02,metalness:0,transmission:.9,transparent:true,opacity:.45,thickness:.05,clearcoat:1}));m.userData={ph:R0(),sp:.7+R0()*.8,ox:(R0()-.5)*.16,oy:(R0()-.5)*.04,sz:.012+R0()*.022};scene.add(m);BUB.push(m);}
+const BUB=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshPhysicalMaterial({color:0xf4f8ff,roughness:.05,metalness:0,transmission:.6,transparent:true,opacity:.6,thickness:.05,clearcoat:1,emissive:0x303844}));m.userData={ph:R0(),sp:.7+R0()*.8,ox:(R0()-.5)*.16,oy:(R0()-.5)*.04,sz:.012+R0()*.022};scene.add(m);BUB.push(m);}
 
 // distant giant planet with rings (backdrop for the reveal)
 {const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');const cols=['#c98a5a','#e0b080','#b06a48','#f0d0a0','#a85a3a','#d8a070'];

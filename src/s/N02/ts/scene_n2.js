@@ -218,7 +218,7 @@ const PLANET=new THREE.Mesh((()=>{const g=new THREE.IcosahedronGeometry(1,40);co
 const PGLOW=new THREE.Sprite(new THREE.SpriteMaterial({map:SOFT,color:0xff8a3a,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));PGLOW.position.copy(PC);SPACE.add(PGLOW);
 // breath puff + saliva bubbles (attached each frame to the head)
 const PUFF=[];for(let i=0;i<6;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:SOFT,color:0xf2f6ff,transparent:true,opacity:0,depthWrite:false}));scene.add(s);PUFF.push(s);}
-const BUB=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshPhysicalMaterial({color:0xeaf3ff,roughness:.02,metalness:0,transmission:.9,transparent:true,opacity:.45,thickness:.05,clearcoat:1}));m.userData={ph:R0(),sp:.7+R0()*.8,ox:(R0()-.5)*.16,oy:(R0()-.5)*.04,sz:.012+R0()*.022};scene.add(m);BUB.push(m);}
+const BUB=[];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshPhysicalMaterial({color:0xf4f8ff,roughness:.05,metalness:0,transmission:.6,transparent:true,opacity:.6,thickness:.05,clearcoat:1,emissive:0x303844}));m.userData={ph:R0(),sp:.7+R0()*.8,ox:(R0()-.5)*.16,oy:(R0()-.5)*.04,sz:.012+R0()*.022};scene.add(m);BUB.push(m);}
 
 // distant giant planet with rings (backdrop for the reveal)
 {const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');const cols=['#c98a5a','#e0b080','#b06a48','#f0d0a0','#a85a3a','#d8a070'];
@@ -250,7 +250,7 @@ const VFRONT=t=>vacZ(t)-VR;
 function heroState(t){
  const ph=phaseAt(t);
  if(ph==='room'){
-  if(t<tPull-.5){const tu=ease(clamp((t-tPull+1.3)/.8));const look=(.45+.12*Math.sin(t*2))*(1-tu);return {p:V(0,0,0),ry:Math.PI*(1-tu),anim:'Idle',lt:t*.6,look,gy:0,fear:.6};}
+  if(t<tPull-.5){const tu=ease(clamp((t-tPull+1.3)/.8));const nt=ease(clamp((t-.85)/.35));const look=(1.15*nt+.06*Math.sin(t*3))*(1-tu);return {p:V(0,0,0),ry:Math.PI*(1-tu),anim:'Idle',lt:t*.6,anim2:'Terrified',lt2:(t-.85)*.9,w:.35*nt*(1-tu),look,gy:0,fear:.3+.7*nt};}
   if(t<tPush+.15){const u=ease(clamp((t-tPull+.5)/.5));return {p:V(0,0,0),ry:0,anim:'Terrified',lt:(t-tPull)*.9,anim2:'Idle',lt2:t*.6,w:1-u,gy:0,fear:u};}
   if(t<SLIDE0){const u=ease(clamp((t-tPush-.15)/.5));return {p:V(0,0,0),ry:Math.PI*u,anim:'Terrified',lt:(t-tPull)*.9,gy:0,fear:1};}
   if(t<LIFT){const u=clamp((t-SLIDE0)/(LIFT-SLIDE0));const z=5.2*Math.pow(u,1.7);return {p:V(Math.sin(t*9)*.08,0,z),ry:Math.PI,anim:'Walking',lt:(t-SLIDE0)*3.6,anim2:'Terrified',lt2:(t-tPull)*.9,w:.25,gy:0,fear:1,lean:.25};}
@@ -287,7 +287,7 @@ function floatPose(w,t,flail){const o=window.CHAR;if(!o||w<=.001)return;const g=
  for(const [s,sg] of [['Left',1],['Right',-1]]){const ph=t*(flail?6.5:1.1)+(sg>0?0:1.9);const wob=(flail?.55:.1)*Math.sin(ph);
   aimBone(g(s+'Arm'),g(s+'ForeArm'),side.clone().multiplyScalar(sg).addScaledVector(up,-.55+wob).addScaledVector(f,.35).normalize(),w);
   aimBone(g(s+'ForeArm'),g(s+'Hand'),side.clone().multiplyScalar(sg).addScaledVector(up,-.15+wob*.8).addScaledVector(f,.55).normalize(),w);
-  aimBone(g(s+'UpLeg'),g(s+'Leg'),up.clone().negate().addScaledVector(side,sg*.2).addScaledVector(f,.15+.12*Math.sin(ph*.7)).normalize(),w);
+  aimBone(g(s+'UpLeg'),g(s+'Leg'),up.clone().negate().addScaledVector(side,sg*.04).addScaledVector(f,.1+.08*Math.sin(ph*.7)).normalize(),w);
   aimBone(g(s+'Leg'),g(s+'Foot'),up.clone().negate().addScaledVector(side,sg*.08).addScaledVector(f,-.3).normalize(),w);}}
 function headPos(){if(!window.CHAR)return glbHero.position.clone().add(V(0,2.6,0));const hd=window.CHAR.getObjectByName('mixamorigHead');const p=new THREE.Vector3();hd.getWorldPosition(p);return p;}
 // ---- cameras
@@ -301,7 +301,7 @@ const HUP=()=>V(0,1,0).applyQuaternion(HQ());const HFW=()=>{const f=V(0,0,1).app
 const MP=()=>{const v=new THREE.Vector3();if(window.FACE)window.FACE.mouth.getWorldPosition(v);else v.copy(headPos());return v;};const nearH=(fd,sd,ud)=>()=>HD().addScaledVector(HFW(),fd).addScaledVector(HSW(),sd).addScaledVector(HUP(),ud);const HDo=(dy)=>()=>HD().add(V(0,dy||0,0));
 function shots(){const L=[];const add=(a,b,k)=>{if(b>a+.01)L.push([a,b,k]);};
  // room
- add(0,tPull,[[0,V(-3.2,3.7,-11.5),V(3.4,-.6,29.5),42,.45,.34],[.7,V(-2.7,3.4,-9.2),V(3.2,-.6,29.5),40,.45,.34],[1,V(-2.6,3.3,-8.8),V(3,-.4,29.5),40,.45,.34]]);
+ add(0,tPull,[[0,V(-3.2,3.7,-11.5),V(3.4,-.6,29.5),42,.45,.34],[.7,V(-2.7,3.4,-9.2),V(4.6,-.6,29.5),40,.45,.34],[1,V(-2.6,3.3,-8.8),V(5,-.4,29.5),40,.45,.34]]);
  add(tPull,tPush,[[0,V(-1.5,1.6,-10.5),V(.9,2.8,30),38,.56,.22],[1,V(-1.3,1.5,-9.2),V(.8,2.7,30),36,.56,.22]]);
  add(tPush,LIFT-.15,[[0,()=>HP(1.7).add(V(.5,.7,-10)),()=>HP(1.7),32,.52,.32],[1,()=>HP(1.6).add(V(.4,.6,-8.5)),()=>HP(1.6),30,.52,.32]]);
  add(LIFT-.15,GONE,[[0,V(-16,3.2,3),()=>HP(1).lerp(V(2,1.8,9),.2),34,.5,.34],[1,V(-14.5,3,4),()=>HP(1).lerp(V(2,1.8,10),.2),32,.5,.34]]);
@@ -353,6 +353,7 @@ window.renderFrame=function(t){
  glbHero.rotation.set(hs.rx||0,hs.ry,hs.rz||0,'YXZ');{const c=V(0,1.4,0);glbHero.position.copy(hs.p).add(c).sub(c.clone().applyEuler(glbHero.rotation));}
  const sw=(hs.swell||0)*(1+.12*Math.sin(t*3.1));const sc=1+.24*sw;glbHero.scale.set(sc,1+.1*sw,sc);
  charPose(hs.anim,hs.lt,hs.anim2,hs.lt2,hs.w||0);
+ if(window.CHAR){const hb=window.CHAR.getObjectByName('mixamorigHead');if(hb){const k=1+.14*(hs.swell||0);hb.scale.set(k,1+.06*(hs.swell||0),k);}}
  if(window.CHAR){const o=window.CHAR;if(hs.look){const hd=o.getObjectByName('mixamorigNeck');if(hd)hd.rotation.y+=hs.look;}
   if(hs.lean){const sp=o.getObjectByName('mixamorigSpine');if(sp)sp.rotation.x+=hs.lean;}}
  if(hs.space&&hs.anim!=='Terrified')floatPose(hs.float,t,hs.fl);
@@ -395,7 +396,7 @@ window.renderFrame=function(t){
   PUFF.forEach((s,i)=>{const e=hs.exhale;if(!e){s.material.opacity=0;return;}const u=clamp(e*1.3-i*.06);const pd=f.clone().lerp(c.p.clone().sub(MP()).normalize(),.5).normalize();s.position.copy(MP()).addScaledVector(pd,.1+u*1.2).add(V((i-2.5)*.08*u,u*.2,0));const sz=.18+u*1.0;s.scale.set(sz,sz,1);s.material.opacity=.5*Math.sin(u*Math.PI)*(1-i*.08);});
   BUB.forEach(m=>{const d=m.userData;const on=hs.saliva||0;if(on<=0){m.visible=false;return;}m.visible=true;const u=((t*d.sp+d.ph)%1);
    const up=HUP();const side=HSW();
-   m.position.copy(MP()).addScaledVector(f,.02).addScaledVector(up,-.03+d.oy+u*.08).addScaledVector(side,d.ox*1.1);m.scale.setScalar(d.sz*(1+.9*clamp((t-K('saliva')-.9)/1.2))*on*Math.sin(Math.min(1,u*1.15)*Math.PI*.5+.0001)*(u>.88?0:1));});}
+   m.position.copy(MP()).addScaledVector(f,.02).addScaledVector(up,-.03+d.oy+u*.08).addScaledVector(side,d.ox*1.1);m.scale.setScalar(d.sz*(.9+.8*clamp((t-K('saliva')-.9)/1.2))*on*Math.sin(Math.min(1,u*1.15)*Math.PI*.5+.0001)*(u>.88?0:1));});}
  else{PUFF.forEach(s=>s.material.opacity=0);BUB.forEach(m=>m.visible=false);}
  {const hp=glbHero.position.clone().add(V(0,2.4,0));heroL.position.copy(hp.clone().add(c.p.clone().sub(hp).setLength(5)).add(V(0,2.5,0)));heroL.intensity=ph==='space'?5:ph==='tube'?4.5:4.6;heroL.color.set(ph==='space'?0xc8d4ff:0xfff4ea);}
  cam.fov=c.fov;cam.updateProjectionMatrix();cam.position.copy(c.p);cam.lookAt(c.q);
