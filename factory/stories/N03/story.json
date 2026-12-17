@@ -14,7 +14,7 @@
    "en": "It's the middle of the night. You open the fridge for some water."
   },
   {
-   "ko": "눈보라가 쏟아집니다. 냉장고 안은 남극입니다.",
+   "ko": "눈보라가 쏟아집니다. 냉장고 속은 남극입니다.",
    "en": "A blizzard blasts out. Inside your fridge is Antarctica."
   },
   {
@@ -31,10 +31,9 @@
    "en_tts": "But the coldest air temperature ever recorded in Antarctica is minus eighty-nine point two."
   },
   {
-   "ko": "1983년 7월, 보스토크 기지에서 잰 기록입니다.",
-   "ko_tts": "천구백팔십삼 년 칠월, 보스토크 기지에서 잰 기록입니다.",
-   "en": "Recorded at Vostok Station, in July 1983.",
-   "en_tts": "Recorded at Vostok Station, in July nineteen eighty-three.",
+   "ko": "러시아 보스토크 기지에서 잰 기록입니다.",
+   "en": "Recorded at Russia's Vostok Station.",
+   "en_tts": "Recorded at Russia's Vostok Station.",
    "long_only": true
   },
   {
@@ -60,8 +59,8 @@
    "long_only": true
   },
   {
-   "ko": "발밑 얼음은 평균 두께가 2천 미터가 넘습니다.",
-   "ko_tts": "발밑 얼음은 평균 두께가 이천 미터가 넘습니다.",
+   "ko": "당신 발밑의 얼음은, 평균 두께가 2천 미터가 넘습니다.",
+   "ko_tts": "당신 발밑의 얼음은, 평균 두께가 이천 미터가 넘습니다.",
    "en": "The ice under your feet is over 2 kilometers thick on average.",
    "en_tts": "The ice under your feet is over two kilometers thick on average."
   },
@@ -70,8 +69,8 @@
    "en": "Then a crowd of emperor penguins closes in around you."
   },
   {
-   "ko": "바깥은 영하 50도 아래까지 떨어지지만, 빽빽한 무리 한가운데는 30도를 넘기도 합니다.",
-   "ko_tts": "바깥은 영하 오십 도 아래까지 떨어지지만, 빽빽한 무리 한가운데는 삼십 도를 넘기도 합니다.",
+   "ko": "바깥은 영하 50도 아래까지 떨어지지만, 빽빽한 펭귄 떼 한가운데는 30도를 넘기도 합니다.",
+   "ko_tts": "바깥은 영하 오십 도 아래까지 떨어지지만, 빽빽한 펭귄 떼 한가운데는 삼십 도를 넘기도 합니다.",
    "en": "Outside, it can drop below minus 50. Deep inside a tight huddle, it can top 30°C.",
    "en_tts": "Outside, it can drop below minus fifty. Deep inside a tight huddle, it can top thirty degrees."
   },
