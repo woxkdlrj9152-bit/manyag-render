@@ -1,0 +1,155 @@
+{
+ "id": "N03",
+ "status": "팩트체크 반영, 녹음 대기",
+ "format": "황당 소설",
+ "title_ko": "만약 냉장고 문을 열었는데 남극이라면?",
+ "title_en": "What If You Opened Your Fridge and Found Antarctica?",
+ "hook_ko": "만약 냉장고 문을 열었는데<br>남극이라면?",
+ "hook_en": "What if you opened your fridge<br>and found Antarctica?",
+ "end_ko": "오늘 밤,<br>냉장고 문은 꼭 닫으세요.",
+ "end_en": "Tonight, keep<br>the fridge door shut.",
+ "lines": [
+  {
+   "ko": "새벽에 물을 마시려고, 냉장고 문을 엽니다.",
+   "en": "It's the middle of the night. You open the fridge for some water."
+  },
+  {
+   "ko": "눈보라가 쏟아집니다. 냉장고 안은 남극입니다.",
+   "en": "A blizzard blasts out. Inside your fridge is Antarctica."
+  },
+  {
+   "ko": "냉장고 권장 온도는 4도쯤, 냉동실은 영하 18도입니다.",
+   "ko_tts": "냉장고 권장 온도는 사 도쯤, 냉동실은 영하 십팔 도입니다.",
+   "en": "A fridge should be around 4°C. A freezer, minus 18.",
+   "en_tts": "A fridge should be around four degrees Celsius. A freezer, minus eighteen.",
+   "long_only": true
+  },
+  {
+   "ko": "그런데 남극에서 잰 가장 낮은 기온은, 영하 89.2도.",
+   "ko_tts": "그런데 남극에서 잰 가장 낮은 기온은, 영하 팔십구 점 이 도.",
+   "en": "But the coldest air temperature ever recorded in Antarctica is minus 89.2°C.",
+   "en_tts": "But the coldest air temperature ever recorded in Antarctica is minus eighty-nine point two."
+  },
+  {
+   "ko": "1983년 7월, 보스토크 기지에서 잰 기록입니다.",
+   "ko_tts": "천구백팔십삼 년 칠월, 보스토크 기지에서 잰 기록입니다.",
+   "en": "Recorded at Vostok Station, in July 1983.",
+   "en_tts": "Recorded at Vostok Station, in July nineteen eighty-three.",
+   "long_only": true
+  },
+  {
+   "ko": "냉동실보다 70도 넘게 차갑습니다.",
+   "ko_tts": "냉동실보다 칠십 도 넘게 차갑습니다.",
+   "en": "That's over 70 degrees colder than your freezer.",
+   "en_tts": "That's over seventy degrees colder than your freezer."
+  },
+  {
+   "ko": "숨을 쉴 때마다 코끝이 따끔합니다.",
+   "en": "Every breath stings your nose.",
+   "long_only": true
+  },
+  {
+   "ko": "눈보라가 치지만, 남극은 지구에서 가장 건조한 대륙입니다.",
+   "en": "Blizzard or not, Antarctica is the driest continent on Earth."
+  },
+  {
+   "ko": "내륙 고원에 한 해 동안 내리는 눈은, 물로 치면 5센티미터도 안 됩니다.",
+   "ko_tts": "내륙 고원에 한 해 동안 내리는 눈은, 물로 치면 오 센티미터도 안 됩니다.",
+   "en": "Up on the plateau, a whole year of snow melts down to less than 5 centimeters of water.",
+   "en_tts": "Up on the plateau, a whole year of snow melts down to less than five centimeters of water.",
+   "long_only": true
+  },
+  {
+   "ko": "발밑 얼음은 평균 두께가 2천 미터가 넘습니다.",
+   "ko_tts": "발밑 얼음은 평균 두께가 이천 미터가 넘습니다.",
+   "en": "The ice under your feet is over 2 kilometers thick on average.",
+   "en_tts": "The ice under your feet is over two kilometers thick on average."
+  },
+  {
+   "ko": "그때, 황제펭귄 무리가 당신을 둘러쌉니다.",
+   "en": "Then a crowd of emperor penguins closes in around you."
+  },
+  {
+   "ko": "바깥은 영하 50도 아래까지 떨어지지만, 빽빽한 무리 한가운데는 30도를 넘기도 합니다.",
+   "ko_tts": "바깥은 영하 오십 도 아래까지 떨어지지만, 빽빽한 무리 한가운데는 삼십 도를 넘기도 합니다.",
+   "en": "Outside, it can drop below minus 50. Deep inside a tight huddle, it can top 30°C.",
+   "en_tts": "Outside, it can drop below minus fifty. Deep inside a tight huddle, it can top thirty degrees."
+  },
+  {
+   "ko": "펭귄들이 나눠 주는 몸의 열로, 당신의 몸이 녹습니다.",
+   "en": "Their shared body heat thaws you out.",
+   "long_only": true
+  },
+  {
+   "ko": "몸이 녹자, 당신은 냉장고 문 밖으로 기어 나옵니다.",
+   "en": "Warm again, you crawl back out through the fridge door.",
+   "long_only": true
+  },
+  {
+   "ko": "냉장고는 차가움을 만드는 기계가 아닙니다.",
+   "en": "A fridge doesn't make cold."
+  },
+  {
+   "ko": "안쪽의 열을 바깥으로 옮길 뿐입니다.",
+   "en": "It just moves heat from the inside to the outside."
+  },
+  {
+   "ko": "그래서 문을 열어 두면, 부엌은 오히려 조금 더워집니다.",
+   "en": "So leave the door open, and your kitchen actually gets a little warmer."
+  }
+ ],
+ "facts": [
+  {
+   "claim": "냉장고는 4.4°C(40°F) 이하, 냉동실은 -18°C(0°F)를 권장한다 (FDA)",
+   "source": "https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety"
+  },
+  {
+   "claim": "공인된 지구 최저 기온은 남극 보스토크 기지의 -89.2°C (1983년 7월 21일, WMO)",
+   "source": "https://wmo.int/asu-map?map=Temp_020"
+  },
+  {
+   "claim": "남극은 가장 춥고 바람이 세고 건조한 대륙이며, 고원의 연 강수량은 50mm 미만",
+   "source": "https://www.antarctica.gov.au/about-antarctica/weather-and-climate/weather/"
+  },
+  {
+   "claim": "남극 빙상의 평균 두께는 2.16km",
+   "source": "https://www.antarctica.gov.au/about-antarctica/ice-and-atmosphere/ice-sheet/"
+  },
+  {
+   "claim": "황제펭귄 수컷은 -50°C 아래를 견디며, 빽빽한 무리 안쪽은 37.5°C까지 오를 수 있다",
+   "source": "https://physicsworld.com/a/huddling-emperor-penguins-undergo-phase-transition/"
+  },
+  {
+   "claim": "빽빽한 펭귄 무리 안의 기온은 35°C까지 오른다 (Gilbert 등 연구 보도)",
+   "source": "https://www.sciencedaily.com/releases/2007/01/070131103632.htm"
+  },
+  {
+   "claim": "냉장고는 열펌프라 안의 열을 밖으로 옮기며, 문을 열어 두면 방은 오히려 조금 더워진다",
+   "source": "https://van.physics.illinois.edu/ask/listing/1790"
+  },
+  {
+   "claim": "Gilbert 등 2006: 무리 안 최고 37.5°C는 바깥 평균 약 -17°C일 때 측정, 20°C 초과는 무리 시간의 13%",
+   "source": "https://arxiv.org/abs/q-bio/0701051"
+  }
+ ],
+ "scene": {
+  "reuse": [
+   "N01 주인공(ep02/ch3/char)",
+   "N02 실내 바닥·조명 세팅(scene05.js) → 밤 부엌으로 색 조정",
+   "N02 먼지 입자 시스템 → 눈보라 입자로 재사용"
+  ],
+  "shots": [
+   "밤 부엌, 냉장고 불빛만 켜진 로우앵글. 주인공이 문 손잡이를 당김",
+   "문이 열리며 눈보라가 부엌으로 쏟아짐, 선반 대신 끝없는 설원 (리빌)",
+   "온도 HUD: 냉장고 4° / 냉동실 -18° / 남극 -89.2° 숫자가 내려가는 카운터",
+   "주인공 입김, 코끝 서리 (긴판)",
+   "설원 와이드: 눈보라 속, 바닥 쪽에서만 눈이 날림 / '가장 건조한 대륙' 자막",
+   "단면 컷: 발밑 얼음 2,000m 깊이 미니어처 단면 (주인공 크기 대비)",
+   "설원 → 해안 바다얼음(fast ice)으로 바람에 밀려가는 짧은 컷 (황제펭귄 번식지는 해안)",
+   "황제펭귄 무리가 둘러쌈, 위에서 내려다보는 부감 + 열화상 색 오버레이(바깥 파랑, 가운데 주황)",
+   "주인공이 냉장고 문틀로 기어 나옴, 부엌 쪽으로 카메라 반전",
+   "냉장고 뒤편 방열판에서 열기 아지랑이(빨간 화살표: 안→밖), 부엌 온도계 살짝 올라감",
+   "끝: 손이 냉장고 문을 닫음, 불빛 꺼짐"
+  ]
+ }
+}
