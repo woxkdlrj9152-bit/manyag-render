@@ -10,7 +10,7 @@
  "end_en": "Tonight, keep<br>the fridge door shut.",
  "lines": [
   {
-   "ko": "새벽에 물을 마시려고, 냉장고 문을 엽니다.",
+   "ko": "새벽, 물을 마시러 냉장고 문을 엽니다.",
    "en": "It's the middle of the night. You open the fridge for some water."
   },
   {
@@ -85,7 +85,7 @@
    "long_only": true
   },
   {
-   "ko": "냉장고는 차가움을 만드는 기계가 아닙니다.",
+   "ko": "냉장고는 차가움을 만들지 않습니다.",
    "en": "A fridge doesn't make cold."
   },
   {
@@ -93,7 +93,7 @@
    "en": "It just moves heat from the inside to the outside."
   },
   {
-   "ko": "그래서 문을 열어 두면, 부엌은 오히려 조금 더워집니다.",
+   "ko": "문을 열어 두면, 부엌은 오히려 조금 더워집니다.",
    "en": "So leave the door open, and your kitchen actually gets a little warmer."
   }
  ],
