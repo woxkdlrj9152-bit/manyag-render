@@ -1,0 +1,30 @@
+{
+ "hook": "What if you opened your fridge<br>and found Antarctica?",
+ "endq": "Tonight, keep<br>the fridge door shut.",
+ "sub": [
+  "It's the middle of the night. You open the fridge for some water.",
+  "A blizzard blasts out. Inside your fridge is Antarctica.",
+  "But the coldest air temperature ever recorded in Antarctica is minus 89.2°C.",
+  "That's over 70 degrees colder than your freezer.",
+  "Blizzard or not, Antarctica is the driest continent on Earth.",
+  "The ice under your feet is over 2 kilometers thick on average.",
+  "Then a crowd of emperor penguins closes in around you.",
+  "Outside, it can drop below minus 50. Deep inside a tight huddle, it can top 30°C.",
+  "A fridge doesn't make cold.",
+  "It just moves heat from the inside to the outside.",
+  "So leave the door open, and your kitchen actually gets a little warmer."
+ ],
+ "tts": [
+  "It's the middle of the night. You open the fridge for some water.",
+  "A blizzard blasts out. Inside your fridge is Antarctica.",
+  "But the coldest air temperature ever recorded in Antarctica is minus eighty-nine point two.",
+  "That's over seventy degrees colder than your freezer.",
+  "Blizzard or not, Antarctica is the driest continent on Earth.",
+  "The ice under your feet is over two kilometers thick on average.",
+  "Then a crowd of emperor penguins closes in around you.",
+  "Outside, it can drop below minus fifty. Deep inside a tight huddle, it can top thirty degrees.",
+  "A fridge doesn't make cold.",
+  "It just moves heat from the inside to the outside.",
+  "So leave the door open, and your kitchen actually gets a little warmer."
+ ]
+}

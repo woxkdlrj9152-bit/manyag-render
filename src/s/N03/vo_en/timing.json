@@ -1,0 +1,79 @@
+[
+ {
+  "i": 0,
+  "text": "It's the middle of the night. You open the fridge for some water.",
+  "start": 0.15,
+  "end": 2.854,
+  "tempo": 1.08
+ },
+ {
+  "i": 1,
+  "text": "A blizzard blasts out. Inside your fridge is Antarctica.",
+  "start": 3.327,
+  "end": 6.133,
+  "tempo": 1.08
+ },
+ {
+  "i": 2,
+  "text": "But the coldest air temperature ever recorded in Antarctica is minus 89.2°C.",
+  "start": 6.658,
+  "end": 10.986,
+  "tempo": 1.081
+ },
+ {
+  "i": 3,
+  "text": "That's over 70 degrees colder than your freezer.",
+  "start": 11.196,
+  "end": 13.61,
+  "tempo": 1.08
+ },
+ {
+  "i": 4,
+  "text": "Blizzard or not, Antarctica is the driest continent on Earth.",
+  "start": 13.992,
+  "end": 16.879,
+  "tempo": 1.08
+ },
+ {
+  "i": 5,
+  "text": "The ice under your feet is over 2 kilometers thick on average.",
+  "start": 19.141,
+  "end": 21.991,
+  "tempo": 1.08
+ },
+ {
+  "i": 6,
+  "text": "Then a crowd of emperor penguins closes in around you.",
+  "start": 22.673,
+  "end": 25.163,
+  "tempo": 1.08
+ },
+ {
+  "i": 7,
+  "text": "Outside, it can drop below minus 50. Deep inside a tight huddle, it can top 30°C.",
+  "start": 26.042,
+  "end": 31.216,
+  "tempo": 1.08
+ },
+ {
+  "i": 8,
+  "text": "A fridge doesn't make cold.",
+  "start": 32.321,
+  "end": 33.568,
+  "tempo": 1.08
+ },
+ {
+  "i": 9,
+  "text": "It just moves heat from the inside to the outside.",
+  "start": 35.307,
+  "end": 37.854,
+  "tempo": 1.08
+ },
+ {
+  "i": 10,
+  "text": "So leave the door open, and your kitchen actually gets a little warmer.",
+  "start": 38.191,
+  "end": 41.113,
+  "tempo": 1.08
+ }
+]
