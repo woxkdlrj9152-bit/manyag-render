@@ -1,0 +1,173 @@
+{
+ "id": "N04",
+ "status": "팩트체크 반영, 녹음 전",
+ "format": "황당 소설",
+ "title_ko": "만약 세탁기에 빠졌는데 심해로 나온다면?",
+ "title_en": "What If Your Washing Machine Dropped You Into the Deep Sea?",
+ "hook_ko": "만약 세탁기에 빠졌는데<br>심해로 나온다면?",
+ "hook_en": "What if your washing machine<br>spun you into the deep sea?",
+ "end_ko": "빨간 양말이 까맣게 보이면,<br>너무 깊이 온 겁니다.",
+ "end_en": "If your red sock looks black,<br>you've gone too deep.",
+ "lines": [
+  {
+   "ko": "빨래를 꺼내다, 세탁기 속으로 빠집니다.",
+   "en": "Reaching for the laundry, you fall into the washing machine."
+  },
+  {
+   "ko": "탈수가 시작되고, 소용돌이가 당신을 아래로 끌어내립니다.",
+   "en": "The spin cycle starts, and a whirlpool drags you down.",
+   "long_only": true
+  },
+  {
+   "ko": "눈을 떠 보니, 여기는 바닷속입니다.",
+   "en": "You open your eyes. You're in the ocean."
+  },
+  {
+   "ko": "10미터 내려갈 때마다, 물의 압력이 1기압씩 늘어납니다.",
+   "ko_tts": "십 미터 내려갈 때마다, 물의 압력이 일 기압씩 늘어납니다.",
+   "en": "Every 10 meters down, the pressure goes up by one atmosphere.",
+   "en_tts": "Every ten meters down, the pressure goes up by one atmosphere."
+  },
+  {
+   "ko": "겨우 10미터에서, 벌써 바다 위의 두 배입니다.",
+   "ko_tts": "겨우 십 미터에서, 벌써 바다 위의 두 배입니다.",
+   "en": "At just 10 meters, it's already double the pressure at the surface.",
+   "en_tts": "At just ten meters, it's already double the pressure at the surface.",
+   "long_only": true
+  },
+  {
+   "ko": "같이 빨려 들어온 빨간 양말이, 점점 검게 보입니다.",
+   "en": "The red sock that got sucked in with you starts to look black."
+  },
+  {
+   "ko": "물은 빨간빛을 가장 먼저 걸러 냅니다.",
+   "en": "Water filters out red light first."
+  },
+  {
+   "ko": "그래서 깊은 바다의 빨간 동물들은, 까맣게 보입니다.",
+   "en": "That's why red deep-sea animals look black.",
+   "long_only": true
+  },
+  {
+   "ko": "200미터 아래로는, 햇빛이 거의 닿지 않습니다.",
+   "ko_tts": "이백 미터 아래로는, 햇빛이 거의 닿지 않습니다.",
+   "en": "Below 200 meters, almost no sunlight gets through.",
+   "en_tts": "Below two hundred meters, almost no sunlight gets through.",
+   "long_only": true
+  },
+  {
+   "ko": "1,000미터 아래는, 햇빛이 전혀 없는 어둠입니다.",
+   "ko_tts": "천 미터 아래는, 햇빛이 전혀 없는 어둠입니다.",
+   "en": "Below 1,000 meters, there's no sunlight at all.",
+   "en_tts": "Below a thousand meters, there's no sunlight at all."
+  },
+  {
+   "ko": "그때, 어둠 속에서 작은 불빛들이 깜빡입니다.",
+   "en": "Then, tiny lights start blinking in the dark."
+  },
+  {
+   "ko": "수심 4천 미터 가까이 살핀 한 조사에선, 동물 넷 중 셋이 스스로 빛을 낼 수 있었습니다.",
+   "ko_tts": "수심 사천 미터 가까이 살핀 한 조사에선, 동물 넷 중 셋이 스스로 빛을 낼 수 있었습니다.",
+   "en": "One survey down to almost 4,000 meters found three out of four animals could make their own light.",
+   "en_tts": "One survey down to almost four thousand meters found three out of four animals could make their own light."
+  },
+  {
+   "ko": "빛으로 먹이를 꾀고, 짝을 찾고, 적을 피합니다.",
+   "en": "They use light to lure food, find mates, and dodge predators.",
+   "long_only": true
+  },
+  {
+   "ko": "가장 깊은 바다, 마리아나 해구까지 끌려갑니다.",
+   "en": "You're dragged all the way to the deepest spot in the ocean: the Mariana Trench."
+  },
+  {
+   "ko": "에베레스트산을 넣어도, 꼭대기까지 물에 잠기는 깊이입니다.",
+   "en": "Drop Mount Everest in, and even its peak would be underwater.",
+   "long_only": true
+  },
+  {
+   "ko": "바닥의 압력은, 바다 위의 천 배가 넘습니다.",
+   "en": "The pressure down here is over 1,000 times what it is at the surface.",
+   "en_tts": "The pressure down here is over a thousand times what it is at the surface."
+  },
+  {
+   "ko": "엄지손톱만 한 넓이를, 1톤 넘는 무게가 누르는 셈입니다.",
+   "ko_tts": "엄지손톱만 한 넓이를, 일 톤 넘는 무게가 누르는 셈입니다.",
+   "en": "That's over a ton pressing on a spot the size of your thumbnail.",
+   "long_only": true
+  },
+  {
+   "ko": "그 순간, 삐 소리와 함께 세탁이 끝납니다.",
+   "en": "Then, beep. The wash is done."
+  },
+  {
+   "ko": "문이 열리고, 당신은 젖은 빨래 위로 굴러떨어집니다.",
+   "en": "The door pops open, and you tumble out onto the wet laundry.",
+   "long_only": true
+  },
+  {
+   "ko": "손에 쥔 양말은, 다시 빨간색입니다.",
+   "en": "And the sock in your hand is red again."
+  }
+ ],
+ "facts": [
+  {
+   "claim": "바닷속에서 10.06m(33피트) 내려갈 때마다 압력이 1기압씩 늘어난다 (NOAA)",
+   "source": "https://oceanservice.noaa.gov/facts/pressure.html"
+  },
+  {
+   "claim": "빨간빛은 깊어질수록 물에 빨리 걸러지고(100m에서는 닿지 않음), 그래서 심해의 빨간 동물은 검게 보인다 (NOAA Ocean Exploration)",
+   "source": "https://oceanexplorer.noaa.gov/facts/red-color.html"
+  },
+  {
+   "claim": "200m 아래로는 의미 있는 빛이 거의 없고, 1,000m 아래(무광층)에는 햇빛이 들지 않는다 (NOAA)",
+   "source": "https://oceanservice.noaa.gov/facts/light_travel.html"
+  },
+  {
+   "claim": "캘리포니아 앞바다 수면~3,900m 관찰에서 동물 개체의 76%가 생물발광 능력을 가졌다 (Martini & Haddock 2017)",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5379559/"
+  },
+  {
+   "claim": "마리아나 해구 바닥 압력은 제곱인치당 8톤 이상, 해수면의 1,000배가 넘는다 / 잠수 기록 약 10,900m (Live Science)",
+   "source": "https://www.livescience.com/23387-mariana-trench.html"
+  },
+  {
+   "claim": "보이는 빛 중 빨강이 가장 먼저 흡수되고, 빨간 물고기는 20m 깊이에서 거의 검게 보인다 (하와이대)",
+   "source": "https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-depths/light-ocean"
+  },
+  {
+   "claim": "심해 생물은 발광으로 먹이를 꾀고, 짝을 찾고, 포식자를 피한다 (NOAA Ocean Today)",
+   "source": "https://oceantoday.noaa.gov/fullmoon-lightinthedeepsea/"
+  },
+  {
+   "claim": "Challenger Deep 깊이 10,994m(±40m), 에베레스트를 넣어도 1마일 넘게 잠긴다 (NOAA NCEI)",
+   "source": "https://www.ncei.noaa.gov/node/239"
+  },
+  {
+   "claim": "해구 바닥 압력 1,086bar(15,750psi) → 1cm²당 약 1.1톤 (UCL)",
+   "source": "https://www.ucl.ac.uk/culture-online/case-studies/2021/apr/how-much-pressure-builds-deepest-point-ocean"
+  }
+ ],
+ "scene": {
+  "reuse": [
+   "N01 주인공(ep02/ch3/char)",
+   "N02 실내 바닥·조명 세팅(scene05.js) → 세탁실로 색 조정",
+   "N02 먼지 입자 시스템 → 물속 기포·발광 입자로 재사용",
+   "N03 온도 HUD 카운터 → 수심·기압 카운터"
+  ],
+  "shots": [
+   "세탁실, 드럼세탁기 앞 로우앵글. 주인공이 빨래 더미(빨간 양말 포함)로 손을 뻗다 드럼 안으로 떨어짐",
+   "탈수 시작: 드럼 안 소용돌이, 카메라 회전하며 아래로 (짧은 컷)",
+   "드럼 바닥이 열리며 푸른 바닷속으로 리빌, 빨간 양말이 옆에서 함께 가라앉음",
+   "HUD: 수심 10m / 2기압 → 숫자가 올라가는 카운터",
+   "색 변화: 화면 전체 채도가 내려가며 빨간 양말이 갈색→검정으로 (주인공 옆 클로즈업)",
+   "긴판: 빨간 심해 새우가 검게 보이는 컷",
+   "수심 200m → 1,000m: 위쪽 빛줄기가 사라지고 완전한 검정",
+   "발광 생물: 어둠 속 파랑·초록 점들이 깜빡이며 주인공 주변을 지나감 (아귀 미끼 불빛 포함)",
+   "마리아나 해구 단면 미니어처: 에베레스트 산 모형을 넣어도 꼭대기가 수면 아래",
+   "해구 바닥, HUD 1,000기압 이상 / 손톱 위 1톤 추 아이콘 (긴판)",
+   "삐 소리, 세탁기 문 열리며 주인공이 젖은 빨래 위로 굴러 나옴 (밝은 세탁실)",
+   "끝: 손에 쥔 양말 클로즈업, 다시 빨간색"
+  ]
+ }
+}
