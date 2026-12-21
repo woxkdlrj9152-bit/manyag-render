@@ -1,0 +1,32 @@
+{
+ "hook": "What if your washing machine<br>spun you into the deep sea?",
+ "endq": "If your red sock looks black,<br>you've gone too deep.",
+ "sub": [
+  "Reaching for the laundry, you fall into the washing machine.",
+  "You open your eyes. You're in the ocean.",
+  "Every 10 meters down, the pressure goes up by one atmosphere.",
+  "The red sock that got sucked in with you starts to look black.",
+  "Water filters out red light first.",
+  "Below 1,000 meters, there's no sunlight at all.",
+  "Then, tiny lights start blinking in the dark.",
+  "One survey down to almost 4,000 meters found three out of four animals could make their own light.",
+  "You're dragged all the way to the deepest spot in the ocean: the Mariana Trench.",
+  "The pressure down here is over 1,000 times what it is at the surface.",
+  "Then, beep. The wash is done.",
+  "And the sock in your hand is red again."
+ ],
+ "tts": [
+  "Reaching for the laundry, you fall into the washing machine.",
+  "You open your eyes. You're in the ocean.",
+  "Every ten meters down, the pressure goes up by one atmosphere.",
+  "The red sock that got sucked in with you starts to look black.",
+  "Water filters out red light first.",
+  "Below a thousand meters, there's no sunlight at all.",
+  "Then, tiny lights start blinking in the dark.",
+  "One survey down to almost four thousand meters found three out of four animals could make their own light.",
+  "You're dragged all the way to the deepest spot in the ocean: the Mariana Trench.",
+  "The pressure down here is over a thousand times what it is at the surface.",
+  "Then, beep. The wash is done.",
+  "And the sock in your hand is red again."
+ ]
+}
