@@ -23,64 +23,64 @@
  {
   "i": 3,
   "text": "The red sock that got sucked in with you starts to look black.",
-  "start": 9.414,
-  "end": 12.041,
+  "start": 9.113,
+  "end": 11.74,
   "tempo": 1.08
  },
  {
   "i": 4,
   "text": "Water filters out red light first.",
-  "start": 13.195,
-  "end": 14.964,
+  "start": 12.893,
+  "end": 14.662,
   "tempo": 1.08
  },
  {
   "i": 5,
   "text": "Below 1,000 meters, no sunlight at all.",
-  "start": 16.212,
-  "end": 18.418,
+  "start": 15.91,
+  "end": 18.116,
   "tempo": 1.08
  },
  {
   "i": 6,
   "text": "Then, tiny lights start blinking in the dark.",
-  "start": 18.928,
-  "end": 21.265,
+  "start": 18.626,
+  "end": 20.963,
   "tempo": 1.08
  },
  {
   "i": 7,
   "text": "One survey down to almost 4,000 meters found three out of four animals could make their own light.",
-  "start": 22.498,
-  "end": 27.227,
+  "start": 22.196,
+  "end": 26.925,
   "tempo": 1.08
  },
  {
   "i": 8,
   "text": "You're dragged all the way to the deepest spot in the ocean: the Mariana Trench.",
-  "start": 28.364,
-  "end": 31.668,
+  "start": 27.931,
+  "end": 31.232,
   "tempo": 1.179
  },
  {
   "i": 9,
   "text": "The pressure down here is over 1,000 times what it is at the surface.",
-  "start": 31.874,
-  "end": 34.992,
+  "start": 31.44,
+  "end": 34.56,
   "tempo": 1.228
  },
  {
   "i": 10,
   "text": "Then, beep. The wash is done.",
-  "start": 35.175,
-  "end": 36.715,
+  "start": 34.742,
+  "end": 36.282,
   "tempo": 1.08
  },
  {
   "i": 11,
   "text": "And the sock in your hand is red again.",
-  "start": 38.573,
-  "end": 40.306,
+  "start": 38.14,
+  "end": 39.873,
   "tempo": 1.08
  }
 ]
