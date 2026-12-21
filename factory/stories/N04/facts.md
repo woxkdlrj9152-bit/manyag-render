@@ -47,3 +47,11 @@
    - 발광은 먹이 꾀기·짝 찾기·포식자 방어에 쓰인다 → https://oceantoday.noaa.gov/fullmoon-lightinthedeepsea/ (보조: https://oceanservice.noaa.gov/facts/biolum.html)
    - Challenger Deep 10,994m ±40m, 에베레스트를 넣어도 1마일 넘게 물이 남는다 → https://www.ncei.noaa.gov/node/239
    - 마리아나 해구 바닥 1,086bar(15,750psi) ≈ 1cm²당 약 1.1톤 → https://www.ucl.ac.uk/culture-online/case-studies/2021/apr/how-much-pressure-builds-deepest-point-ocean
+
+## 팩트체크 뒤 문구 조정 (작성자, 2026-12-21)
+뜻은 그대로 두고 길이·발음 때문에만 고쳤다.
+- L4: "물의 압력이 1기압씩" → "압력이 1기압씩"(녹음은 "한 기압"). 받아쓰기에서 "일 기압씩"이 "일기합식"으로 들림.
+- L10: "햇빛이 전혀 없는 어둠입니다" → "햇빛이 없습니다". NOAA "Sunlight does not penetrate to these depths"와 같은 범위.
+- L12: "한 조사에선 … 스스로 빛을 낼 수" → "조사에선 … 빛을 낼 수". 수심·조사 한정은 유지.
+- L20: "손에 쥔" → "손에 든" ("주인"으로 들림).
+- 짧은판 실측 42.8초 → 상한 42초를 넘어 위 수정으로 줄임.

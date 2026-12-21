@@ -23,8 +23,8 @@
    "en": "You open your eyes. You're in the ocean."
   },
   {
-   "ko": "10미터 내려갈 때마다, 물의 압력이 1기압씩 늘어납니다.",
-   "ko_tts": "십 미터 내려갈 때마다, 물의 압력이 일 기압씩 늘어납니다.",
+   "ko": "10미터 내려갈 때마다, 압력이 1기압씩 늘어납니다.",
+   "ko_tts": "십 미터 내려갈 때마다, 압력이 한 기압씩 늘어납니다.",
    "en": "Every 10 meters down, the pressure goes up by one atmosphere.",
    "en_tts": "Every ten meters down, the pressure goes up by one atmosphere."
   },
@@ -56,18 +56,18 @@
    "long_only": true
   },
   {
-   "ko": "1,000미터 아래는, 햇빛이 전혀 없는 어둠입니다.",
-   "ko_tts": "천 미터 아래는, 햇빛이 전혀 없는 어둠입니다.",
-   "en": "Below 1,000 meters, there's no sunlight at all.",
-   "en_tts": "Below a thousand meters, there's no sunlight at all."
+   "ko": "1,000미터 아래로는, 햇빛이 없습니다.",
+   "ko_tts": "천 미터 아래로는, 햇빛이 없습니다.",
+   "en": "Below 1,000 meters, no sunlight at all.",
+   "en_tts": "Below a thousand meters, no sunlight at all."
   },
   {
    "ko": "그때, 어둠 속에서 작은 불빛들이 깜빡입니다.",
    "en": "Then, tiny lights start blinking in the dark."
   },
   {
-   "ko": "수심 4천 미터 가까이 살핀 한 조사에선, 동물 넷 중 셋이 스스로 빛을 낼 수 있었습니다.",
-   "ko_tts": "수심 사천 미터 가까이 살핀 한 조사에선, 동물 넷 중 셋이 스스로 빛을 낼 수 있었습니다.",
+   "ko": "수심 4천 미터 가까이 살핀 조사에선, 동물 넷 중 셋이 빛을 낼 수 있었습니다.",
+   "ko_tts": "수심 사천 미터 가까이 살핀 조사에선, 동물 넷 중 셋이 빛을 낼 수 있었습니다.",
    "en": "One survey down to almost 4,000 meters found three out of four animals could make their own light.",
    "en_tts": "One survey down to almost four thousand meters found three out of four animals could make their own light."
   },
@@ -106,7 +106,7 @@
    "long_only": true
   },
   {
-   "ko": "손에 쥔 양말은, 다시 빨간색입니다.",
+   "ko": "손에 든 양말은, 다시 빨간색입니다.",
    "en": "And the sock in your hand is red again."
   }
  ],
