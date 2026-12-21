@@ -23,8 +23,8 @@
    "en": "You open your eyes. You're in the ocean."
   },
   {
-   "ko": "10미터 내려갈 때마다, 압력이 1기압씩 늘어납니다.",
-   "ko_tts": "십 미터 내려갈 때마다, 압력이 한 기압씩 늘어납니다.",
+   "ko": "10미터 내려갈 때마다, 압력이 1기압 늘어납니다.",
+   "ko_tts": "십 미터 내려갈 때마다, 압력이 한 기압 늘어납니다.",
    "en": "Every 10 meters down, the pressure goes up by one atmosphere.",
    "en_tts": "Every ten meters down, the pressure goes up by one atmosphere."
   },
@@ -66,8 +66,8 @@
    "en": "Then, tiny lights start blinking in the dark."
   },
   {
-   "ko": "수심 4천 미터 가까이 살핀 조사에선, 동물 넷 중 셋이 빛을 낼 수 있었습니다.",
-   "ko_tts": "수심 사천 미터 가까이 살핀 조사에선, 동물 넷 중 셋이 빛을 낼 수 있었습니다.",
+   "ko": "수심 4천 미터 가까이 살핀 조사에선, 동물의 4분의 3이 빛을 낼 수 있었습니다.",
+   "ko_tts": "수심 사천 미터 가까이 살핀 조사에선, 동물의 사분의 삼이 빛을 낼 수 있었습니다.",
    "en": "One survey down to almost 4,000 meters found three out of four animals could make their own light.",
    "en_tts": "One survey down to almost four thousand meters found three out of four animals could make their own light."
   },
