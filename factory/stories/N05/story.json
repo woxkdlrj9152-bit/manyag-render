@@ -18,15 +18,15 @@
    "en": "And in that instant, you shrink to the size of an ant."
   },
   {
-   "ko": "새집은 땅속, 잎꾼개미 굴입니다.",
+   "ko": "새집은 땅속, 가위개미 굴입니다.",
    "en": "Your new home is underground. A leafcutter ant colony."
   },
   {
-   "ko": "문 앞 개미가, 더듬이로 당신을 톡톡 칩니다.",
+   "ko": "개미가 더듬이로, 당신을 톡톡 칩니다.",
    "en": "An ant at the door taps you with its antennae."
   },
   {
-   "ko": "개미는 몸 냄새로, 같은 집 식구인지 알아봅니다.",
+   "ko": "개미는 몸 냄새로, 식구인지 알아봅니다.",
    "en": "Ants smell each other's bodies to tell who belongs to the nest."
   },
   {
@@ -35,7 +35,7 @@
    "long_only": true
   },
   {
-   "ko": "일개미들이 당신을 짐처럼 들어 옮깁니다.",
+   "ko": "일개미들이 당신을 짐처럼 옮깁니다.",
    "en": "So the workers just pick you up and haul you off like luggage."
   },
   {
@@ -54,31 +54,31 @@
    "en": "At the end of the hallway, there's a fungus farm."
   },
   {
-   "ko": "잎꾼개미는 잎을 먹으려고 자르는 게 아닙니다.",
+   "ko": "가위개미는 잎을 먹으려고 자르는 게 아닙니다.",
    "en": "Leafcutter ants don't cut leaves to eat them."
   },
   {
-   "ko": "잘라 온 잎으로 버섯을 키우고, 그 버섯을 먹습니다.",
+   "ko": "잎으로 버섯을 키워서, 그 버섯을 먹습니다.",
    "en": "They feed the leaves to a fungus, and eat the fungus."
   },
   {
-   "ko": "개미의 첫 농사는, 공룡이 사라진 6,600만 년 전입니다.",
-   "ko_tts": "개미의 첫 농사는, 공룡이 사라진 육천육백만 년 전입니다.",
+   "ko": "개미는 공룡이 사라진 6,600만 년 전부터 농사를 지었습니다.",
+   "ko_tts": "개미는 공룡이 사라진 육천육백만 년 전부터 농사를 지었습니다.",
    "en": "Ants first started farming 66 million years ago, when the dinosaurs died out.",
    "en_tts": "Ants first started farming sixty-six million years ago, when the dinosaurs died out."
   },
   {
-   "ko": "이웃은 거의 다 암컷입니다. 일개미는 전부 암컷이거든요.",
+   "ko": "새 이웃은 거의 다 암컷입니다. 일개미는 전부 암컷이거든요.",
    "en": "Almost all your neighbors are female. Every worker ant is.",
    "long_only": true
   },
   {
-   "ko": "수개미는 짝짓기를 하고 나면, 곧 죽습니다.",
+   "ko": "수컷 개미는 짝짓기를 하고 나면, 곧 죽습니다.",
    "en": "Male ants die soon after they mate.",
    "long_only": true
   },
   {
-   "ko": "맨 안쪽 방에는, 여왕개미가 삽니다.",
+   "ko": "가장 안쪽 방에는, 여왕개미가 삽니다.",
    "en": "In the deepest room lives the queen.",
    "long_only": true
   },
@@ -121,7 +121,7 @@
    "source": "https://askdruniverse.wsu.edu/2017/07/20/how_ants_are_strong/"
   },
   {
-   "claim": "잎꾼개미는 잎을 직접 먹지 않고, 잎을 버섯(균)의 먹이로 주고 그 균을 먹는다 (Smithsonian)",
+   "claim": "가위개미(잎꾼개미)는 잎을 직접 먹으려고 자르지 않고, 잎을 버섯(균)의 먹이로 주고 그 균을 먹는다 (Smithsonian)",
    "source": "https://www.smithsonianmag.com/smithsonian-institution/were-ants-worlds-first-farmers-180959840/"
   },
   {
