@@ -1,0 +1,174 @@
+{
+ "id": "N05",
+ "status": "팩트체크 반영, 녹음 대기",
+ "format": "황당 소설",
+ "title_ko": "만약 개미만 해져서 개미 굴로 이사 간다면?",
+ "title_en": "What If You Shrank and Moved Into an Ant Colony?",
+ "hook_ko": "만약 개미만 해져서<br>개미 굴로 이사 간다면?",
+ "hook_en": "What if you shrank to ant size<br>and moved into an ant colony?",
+ "end_ko": "이 동네 인구는,<br>2경입니다.",
+ "end_en": "Population of your new neighborhood:<br>20 quadrillion.",
+ "lines": [
+  {
+   "ko": "이삿짐을 들고, 새집 문을 엽니다.",
+   "en": "Moving box in hand, you open the door to your new home."
+  },
+  {
+   "ko": "그 순간, 몸이 개미만큼 작아집니다.",
+   "en": "And in that instant, you shrink to the size of an ant."
+  },
+  {
+   "ko": "새집은 땅속, 잎꾼개미 굴입니다.",
+   "en": "Your new home is underground. A leafcutter ant colony."
+  },
+  {
+   "ko": "문 앞 개미가, 더듬이로 당신을 톡톡 칩니다.",
+   "en": "An ant at the door taps you with its antennae."
+  },
+  {
+   "ko": "개미는 몸 냄새로, 같은 집 식구인지 알아봅니다.",
+   "en": "Ants smell each other's bodies to tell who belongs to the nest."
+  },
+  {
+   "ko": "당신 몸에선, 이 집 냄새가 나지 않습니다.",
+   "en": "You don't smell like this nest.",
+   "long_only": true
+  },
+  {
+   "ko": "일개미들이 당신을 짐처럼 들어 옮깁니다.",
+   "en": "So the workers just pick you up and haul you off like luggage."
+  },
+  {
+   "ko": "제 몸무게의 20배까지 나르는 개미도 있습니다.",
+   "ko_tts": "제 몸무게의 스무 배까지 나르는 개미도 있습니다.",
+   "en": "Some ants can carry up to 20 times their own weight.",
+   "en_tts": "Some ants can carry up to twenty times their own weight."
+  },
+  {
+   "ko": "작은 동물일수록, 몸무게에 비해 힘이 세거든요.",
+   "en": "Smaller animals are stronger for their weight.",
+   "long_only": true
+  },
+  {
+   "ko": "복도 끝에는, 버섯 농장이 있습니다.",
+   "en": "At the end of the hallway, there's a fungus farm."
+  },
+  {
+   "ko": "잎꾼개미는 잎을 먹으려고 자르는 게 아닙니다.",
+   "en": "Leafcutter ants don't cut leaves to eat them."
+  },
+  {
+   "ko": "잘라 온 잎으로 버섯을 키우고, 그 버섯을 먹습니다.",
+   "en": "They feed the leaves to a fungus, and eat the fungus."
+  },
+  {
+   "ko": "개미의 첫 농사는, 공룡이 사라진 6,600만 년 전입니다.",
+   "ko_tts": "개미의 첫 농사는, 공룡이 사라진 육천육백만 년 전입니다.",
+   "en": "Ants first started farming 66 million years ago, when the dinosaurs died out.",
+   "en_tts": "Ants first started farming sixty-six million years ago, when the dinosaurs died out."
+  },
+  {
+   "ko": "이웃은 거의 다 암컷입니다. 일개미는 전부 암컷이거든요.",
+   "en": "Almost all your neighbors are female. Every worker ant is.",
+   "long_only": true
+  },
+  {
+   "ko": "수개미는 짝짓기를 하고 나면, 곧 죽습니다.",
+   "en": "Male ants die soon after they mate.",
+   "long_only": true
+  },
+  {
+   "ko": "맨 안쪽 방에는, 여왕개미가 삽니다.",
+   "en": "In the deepest room lives the queen.",
+   "long_only": true
+  },
+  {
+   "ko": "사육장에선, 30년 가까이 산 여왕개미도 있었습니다.",
+   "ko_tts": "사육장에선, 삼십 년 가까이 산 여왕개미도 있었습니다.",
+   "en": "In captivity, one queen lived close to 30 years.",
+   "en_tts": "In captivity, one queen lived close to thirty years.",
+   "long_only": true
+  },
+  {
+   "ko": "굴 밖으로 나와, 동네를 둘러봅니다.",
+   "en": "You climb out and look around the neighborhood.",
+   "long_only": true
+  },
+  {
+   "ko": "지구에 사는 개미는, 약 2경 마리.",
+   "ko_tts": "지구에 사는 개미는, 약 이경 마리.",
+   "en": "There are about 20 quadrillion ants on Earth.",
+   "en_tts": "There are about twenty quadrillion ants on Earth."
+  },
+  {
+   "ko": "모두 합친 무게는, 사람 전체의 약 5분의 1입니다.",
+   "ko_tts": "모두 합친 무게는, 사람 전체의 약 오분의 일입니다.",
+   "en": "Together, they weigh about a fifth as much as all humans."
+  },
+  {
+   "ko": "야생 새와 포유류를 모두 합친 것보다도 무겁습니다.",
+   "en": "That's more than all wild birds and mammals combined.",
+   "long_only": true
+  }
+ ],
+ "facts": [
+  {
+   "claim": "개미는 더듬이 감각기로 몸 표면(큐티클) 탄화수소 냄새를 맡아 같은 둥지 개미와 침입자를 구별한다 (UC Riverside)",
+   "source": "https://www.universityofcalifornia.edu/news/among-ants-nose-knows"
+  },
+  {
+   "claim": "한 종의 개미는 제 몸무게의 20배까지 나른다 / 근력은 표면적, 몸무게는 부피에 비례해 작은 동물이 상대적으로 세다 (WSU Ask Dr. Universe)",
+   "source": "https://askdruniverse.wsu.edu/2017/07/20/how_ants_are_strong/"
+  },
+  {
+   "claim": "잎꾼개미는 잎을 직접 먹지 않고, 잎을 버섯(균)의 먹이로 주고 그 균을 먹는다 (Smithsonian)",
+   "source": "https://www.smithsonianmag.com/smithsonian-institution/were-ants-worlds-first-farmers-180959840/"
+  },
+  {
+   "claim": "개미의 균 농사는 6,600만 년 전 소행성 충돌 무렵 처음 시작됐고, 잎꾼개미의 고등 농업은 약 2,700만 년 전 (Smithsonian 2024 보도자료)",
+   "source": "https://si.edu/es/newsdesk/releases/ant-agriculture-began-66-million-years-ago-aftermath-asteroid-doomed-dinosaurs"
+  },
+  {
+   "claim": "일개미는 모두 암컷, 수개미는 짝짓기 뒤 곧 죽는다 / 사육 환경 여왕개미는 30년까지 산다 (Animal Diversity Web)",
+   "source": "https://animaldiversity.org/accounts/Formicidae/"
+  },
+  {
+   "claim": "지구의 개미 약 2경(20×10^15) 마리, 건조 탄소 12메가톤으로 사람 바이오매스의 약 20%, 야생 조류+포유류 합보다 많다 (PNAS 2022) — 비교 기준은 건조 탄소",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634"
+  },
+  {
+   "claim": "잎꾼개미 일개미는 잎을 자르며 즙을 일부 마시지만, 잎은 균 정원의 먹이로 쓴다",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6174977"
+  },
+  {
+   "claim": "사육 여왕개미 최장 기록: 검은정원개미(Lasius niger) 28¾년 (플로리다대 곤충 기록집)",
+   "source": "https://entnemdept.ufl.edu/walker/ufbir/files/pdf/UFBIR_Chapter34.pdf"
+  },
+  {
+   "claim": "잎꾼개미(Atta cephalotes) 최대 드는 힘은 몸무게의 약 8.8배 — 20배는 다른 종 수치",
+   "source": "https://par.nsf.gov/biblio/10231559-large-ants-don-carry-fair-share-maximal-load-carrying-performance-leaf-cutter-ants-atta-cephalotes"
+  }
+ ],
+ "scene": {
+  "reuse": [
+   "N01 주인공(ep02/ch3/char) — 개미 크기 축척",
+   "N01 작아짐 연출(스케일 다운 트윈)",
+   "N02 먼지 입자 시스템 → 흙먼지·포자 입자",
+   "N03 HUD 카운터 → 몸무게 배수·개미 수 카운터"
+  ],
+  "shots": [
+   "새집 현관, 상자를 든 주인공 로우앵글 → 문을 열자 순식간에 작아짐(풀숲이 거대해짐)",
+   "땅속 단면 미니어처: 방과 통로가 이어진 개미 굴 리빌",
+   "문 앞 개미 클로즈업, 더듬이가 주인공을 톡톡 (냄새 입자 시각화)",
+   "긴판: 주인공 주변 냄새 색이 다르게 표시됨",
+   "일개미 여럿이 주인공을 짐처럼 들고 통로를 달림 (코믹). HUD '20배'는 '어떤 개미' 표기로, 잎꾼개미 수치처럼 보이지 않게",
+   "통로 끝 버섯 농장: 잎 조각을 나르는 행렬, 하얀 균 정원",
+   "잎→균→개미 순환 화살표 3단",
+   "HUD 연대 카운터 '처음 농사 6,600만 년 전', 실루엣 공룡이 사라지는 짧은 인서트",
+   "일개미들 줄지어 있음, '모두 암컷' 자막",
+   "긴판: 맨 안쪽 방 여왕개미(크게), 주변 알",
+   "굴 밖으로 나와 줌아웃: 땅 위 수많은 개미 굴 입구",
+   "끝: 지구 위에 개미 점들이 퍼지는 와이드, HUD 2경"
+  ]
+ }
+}
