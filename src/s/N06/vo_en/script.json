@@ -1,0 +1,34 @@
+{
+ "hook": "What if every elevator stop<br>opened onto a different planet?",
+ "endq": "Only one floor<br>where you can breathe.",
+ "sub": [
+  "On your way home, you press your floor in the elevator.",
+  "The doors open onto a red desert. This is Mars.",
+  "Your steps feel light. On Mars, you weigh less than 40 percent of your Earth weight.",
+  "The doors close. Next floor: Venus.",
+  "The ground is hot enough to melt lead.",
+  "The air presses down over 90 times harder than on Earth.",
+  "You hit the button fast. Jupiter.",
+  "But outside the doors, there's no ground to step on.",
+  "Jupiter is made mostly of gas. It has no solid surface.",
+  "Next floor: Saturn.",
+  "Saturn is less dense than water.",
+  "You press the button for the ground floor.",
+  "The doors open onto a familiar hallway."
+ ],
+ "tts": [
+  "On your way home, you press your floor in the elevator.",
+  "The doors open onto a red desert. This is Mars.",
+  "Your steps feel light. On Mars, you weigh less than forty percent of your Earth weight.",
+  "The doors close. Next floor: Venus.",
+  "The ground is hot enough to melt lead.",
+  "The air presses down over ninety times harder than on Earth.",
+  "You hit the button fast. Jupiter.",
+  "But outside the doors, there's no ground to step on.",
+  "Jupiter is made mostly of gas. It has no solid surface.",
+  "Next floor: Saturn.",
+  "Saturn is less dense than water.",
+  "You press the button for the ground floor.",
+  "The doors open onto a familiar hallway."
+ ]
+}

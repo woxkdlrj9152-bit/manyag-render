@@ -1,0 +1,93 @@
+[
+ {
+  "i": 0,
+  "text": "On your way home, you press your floor in the elevator.",
+  "start": 0.15,
+  "end": 2.435,
+  "tempo": 1.08
+ },
+ {
+  "i": 1,
+  "text": "The doors open onto a red desert. This is Mars.",
+  "start": 3.828,
+  "end": 6.508,
+  "tempo": 1.08
+ },
+ {
+  "i": 2,
+  "text": "Your steps feel light. On Mars, you weigh less than 40 percent of your Earth weight.",
+  "start": 7.579,
+  "end": 11.711,
+  "tempo": 1.08
+ },
+ {
+  "i": 3,
+  "text": "The doors close. Next floor: Venus.",
+  "start": 12.602,
+  "end": 14.727,
+  "tempo": 1.08
+ },
+ {
+  "i": 4,
+  "text": "The ground is hot enough to melt lead.",
+  "start": 15.25,
+  "end": 16.984,
+  "tempo": 1.08
+ },
+ {
+  "i": 5,
+  "text": "The air presses down over 90 times harder than on Earth.",
+  "start": 17.796,
+  "end": 20.43,
+  "tempo": 1.08
+ },
+ {
+  "i": 6,
+  "text": "You hit the button fast. Jupiter.",
+  "start": 21.088,
+  "end": 22.897,
+  "tempo": 1.08
+ },
+ {
+  "i": 7,
+  "text": "But outside the doors, there's no ground to step on.",
+  "start": 24.196,
+  "end": 26.61,
+  "tempo": 1.08
+ },
+ {
+  "i": 8,
+  "text": "Jupiter is made mostly of gas. It has no solid surface.",
+  "start": 26.873,
+  "end": 29.942,
+  "tempo": 1.08
+ },
+ {
+  "i": 9,
+  "text": "Next floor: Saturn.",
+  "start": 31.288,
+  "end": 32.543,
+  "tempo": 1.08
+ },
+ {
+  "i": 10,
+  "text": "Saturn is less dense than water.",
+  "start": 33.309,
+  "end": 34.852,
+  "tempo": 1.08
+ },
+ {
+  "i": 11,
+  "text": "You press the button for the ground floor.",
+  "start": 35.796,
+  "end": 37.503,
+  "tempo": 1.08
+ },
+ {
+  "i": 12,
+  "text": "The doors open onto a familiar hallway.",
+  "start": 38.33,
+  "end": 40.266,
+  "tempo": 1.08
+ }
+]
