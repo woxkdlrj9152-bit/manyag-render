@@ -1,0 +1,166 @@
+{
+ "id": "N06",
+ "status": "대본 작성, 팩트체크 반영, 녹음 대기",
+ "format": "황당 소설",
+ "title_ko": "만약 엘리베이터 버튼을 누를 때마다 다른 행성에 도착한다면?",
+ "title_en": "What If Every Elevator Floor Opened Onto a Different Planet?",
+ "hook_ko": "만약 엘리베이터 문이 열릴 때마다<br>다른 행성이라면?",
+ "hook_en": "What if every elevator stop<br>opened onto a different planet?",
+ "end_ko": "숨 쉴 수 있는 층은,<br>여기 하나뿐입니다.",
+ "end_en": "Only one floor<br>where you can breathe.",
+ "lines": [
+  {
+   "ko": "퇴근길, 엘리베이터에서 집 층 버튼을 누릅니다.",
+   "en": "On your way home, you press your floor in the elevator."
+  },
+  {
+   "ko": "문이 열리자, 붉은 사막이 펼쳐집니다. 화성입니다.",
+   "en": "The doors open onto a red desert. This is Mars."
+  },
+  {
+   "ko": "발걸음이 가볍습니다. 화성에선 지구 몸무게의 40%도 안 됩니다.",
+   "ko_tts": "발걸음이 가볍습니다. 화성에선 지구 몸무게의 사십 퍼센트도 안 됩니다.",
+   "en": "Your steps feel light. On Mars, you weigh less than 40 percent of your Earth weight.",
+   "en_tts": "Your steps feel light. On Mars, you weigh less than forty percent of your Earth weight."
+  },
+  {
+   "ko": "화성의 노을은, 해 주변이 파랗게 물듭니다.",
+   "en": "On Mars, the sky around the setting sun turns blue.",
+   "long_only": true
+  },
+  {
+   "ko": "문이 닫히고, 다음 층. 금성입니다.",
+   "en": "The doors close. Next floor: Venus."
+  },
+  {
+   "ko": "땅은 납이 녹을 만큼 뜨겁습니다.",
+   "en": "The ground is hot enough to melt lead."
+  },
+  {
+   "ko": "공기는 지구보다 90배 넘게 무겁게 누릅니다.",
+   "ko_tts": "공기는 지구보다 구십 배 넘게 무겁게 누릅니다.",
+   "en": "The air presses down over 90 times harder than on Earth.",
+   "en_tts": "The air presses down over ninety times harder than on Earth."
+  },
+  {
+   "ko": "이곳에선 한 바퀴 도는 데, 일 년보다 오래 걸립니다.",
+   "en": "Here, one spin takes longer than a whole year.",
+   "long_only": true
+  },
+  {
+   "ko": "서둘러 버튼을 누릅니다. 목성입니다.",
+   "en": "You hit the button fast. Jupiter."
+  },
+  {
+   "ko": "그런데 문밖에, 디딜 땅이 없습니다.",
+   "en": "But outside the doors, there's no ground to step on."
+  },
+  {
+   "ko": "목성은 거의 기체로 된 행성이라, 단단한 땅이 없습니다.",
+   "en": "Jupiter is made mostly of gas. It has no solid surface."
+  },
+  {
+   "ko": "저 멀리 붉은 점은, 지구보다 큰 폭풍입니다.",
+   "en": "That red spot in the distance is a storm bigger than Earth.",
+   "long_only": true
+  },
+  {
+   "ko": "다음 층은, 토성입니다.",
+   "en": "Next floor: Saturn."
+  },
+  {
+   "ko": "토성은 물보다 밀도가 낮습니다.",
+   "en": "Saturn is less dense than water."
+  },
+  {
+   "ko": "아주 큰 욕조가 있다면, 둥둥 뜰 겁니다.",
+   "en": "Give it a big enough bathtub, and it would float.",
+   "long_only": true
+  },
+  {
+   "ko": "고리는 대부분, 얼음 조각입니다.",
+   "en": "Its rings are mostly chunks of ice.",
+   "long_only": true
+  },
+  {
+   "ko": "마지막 층, 해왕성. 바람이 지구의 소리보다 빠르게 붑니다.",
+   "en": "Last floor: Neptune. The wind outruns the speed of sound on Earth.",
+   "long_only": true
+  },
+  {
+   "ko": "해왕성의 일 년은, 지구 시간으로 165년입니다.",
+   "ko_tts": "해왕성의 일 년은, 지구 시간으로 백육십오 년입니다.",
+   "en": "One year on Neptune lasts 165 Earth years.",
+   "en_tts": "One year on Neptune lasts one hundred sixty-five Earth years.",
+   "long_only": true
+  },
+  {
+   "ko": "당신은 1층 버튼을 누릅니다.",
+   "ko_tts": "당신은 일 층 버튼을 누릅니다.",
+   "en": "You press the button for the ground floor."
+  },
+  {
+   "ko": "문이 열리고, 익숙한 복도가 보입니다.",
+   "en": "The doors open onto a familiar hallway."
+  }
+ ],
+ "facts": [
+  {
+   "claim": "화성 표면 중력은 지구의 약 38% (JPL)",
+   "source": "https://www.jpl.nasa.gov/news/press_kits/insight/launch/facts/mars-at-a-glance"
+  },
+  {
+   "claim": "화성 노을은 해 주변 하늘이 파랗고 나머지는 노랑~주황 (JPL Curiosity)",
+   "source": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/"
+  },
+  {
+   "claim": "금성 표면 약 467°C, 표면 기압 지구의 약 93배, 자전 243일 > 공전 225일 (태양일은 117일) (NASA)",
+   "source": "https://science.nasa.gov/venus/facts"
+  },
+  {
+   "claim": "납 녹는점 327.46°C (RSC)",
+   "source": "https://periodic-table.rsc.org/element/82"
+  },
+  {
+   "claim": "목성은 주로 수소·헬륨 기체로 되어 진짜 표면이 없다 (NASA)",
+   "source": "https://science.nasa.gov/jupiter/facts/"
+  },
+  {
+   "claim": "대적점은 줄고 있지만 2024년 기준 지구를 삼킬 만큼 크다 (NASA Hubble)",
+   "source": "https://science.nasa.gov/missions/hubble/nasas-hubble-watches-jupiters-great-red-spot-behave-like-a-stress-ball/"
+  },
+  {
+   "claim": "토성 평균 밀도는 물보다 낮아 큰 욕조가 있다면 뜬다 / 고리는 거의 물 얼음 (NASA)",
+   "source": "https://science.nasa.gov/saturn/facts"
+  },
+  {
+   "claim": "해왕성 바람은 초음속, 1년은 지구 약 165년 (NASA)",
+   "source": "https://science.nasa.gov/neptune/facts"
+  },
+  {
+   "claim": "해왕성 바람은 지구 공기 속 음속의 약 1.5배 (NASA SVS) — 대본은 '지구의 소리' 기준",
+   "source": "https://svs.gsfc.nasa.gov/11349"
+  }
+ ],
+ "scene": {
+  "reuse": [
+   "N01 주인공(ep02/ch3/char)",
+   "N03·N04 HUD 카운터 → 층수·몸무게%·온도·기압 표시",
+   "N02 우주 배경·입자(먼지→모래폭풍·얼음 조각)",
+   "공통 엘리베이터 세트 1개(문·버튼 패널·층 표시등)를 만들어 매 층 문만 열고 바깥 미니어처만 바꿈"
+  ],
+  "shots": [
+   "엘리베이터 안 로우앵글, 주인공이 층 버튼 누름 — 층 표시등이 숫자 대신 행성 기호로 바뀜",
+   "문 열림: 붉은 화성 사막 미니어처, 주인공이 통통 뛰듯 걸음 (HUD 몸무게 38%)",
+   "긴판: 화성 노을, 해 주변이 파란 하늘",
+   "금성: 노란 짙은 구름, 바닥 열기 아지랑이, 문틀 옆 납 덩어리가 녹아내리는 인서트 (HUD 약 467°C / 기압 90배+)",
+   "긴판: 금성 '자전 243일 vs 공전 225일' 비교 막대",
+   "목성: 문밖이 구름 바다, 주인공이 발끝을 내밀었다 빼는 코믹 컷",
+   "긴판: 멀리 대적점, 옆에 지구 크기 비교 원(대적점 긴 축이 지구의 약 1.3배, 두 배로 그리지 않음)",
+   "토성: 거대한 욕조에 토성이 둥둥 뜨는 상상 인서트(긴판), 고리 클로즈업 얼음 조각",
+   "긴판: 해왕성, 푸른 행성·바람 줄무늬가 화면을 가로지름",
+   "1층 버튼 클로즈업 → 문 열리면 평범한 아파트 복도, 주인공 안도",
+   "끝 카드: 층 표시등 '1 지구'"
+  ]
+ }
+}
