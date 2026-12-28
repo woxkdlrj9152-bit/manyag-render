@@ -36,58 +36,58 @@
  },
  {
   "i": 5,
-  "text": "The air presses down over 90 times harder than on Earth.",
-  "start": 17.796,
-  "end": 20.43,
+  "text": "The air pushes down over 90 times harder than on Earth.",
+  "start": 18.183,
+  "end": 20.693,
   "tempo": 1.08
  },
  {
   "i": 6,
   "text": "You hit the button fast. Jupiter.",
-  "start": 21.088,
-  "end": 22.897,
+  "start": 21.475,
+  "end": 23.284,
   "tempo": 1.08
  },
  {
   "i": 7,
   "text": "But outside the doors, there's no ground to step on.",
-  "start": 24.196,
-  "end": 26.61,
+  "start": 24.583,
+  "end": 26.997,
   "tempo": 1.08
  },
  {
   "i": 8,
   "text": "Jupiter is made mostly of gas. It has no solid surface.",
-  "start": 26.873,
-  "end": 29.942,
+  "start": 27.26,
+  "end": 30.329,
   "tempo": 1.08
  },
  {
   "i": 9,
   "text": "Next floor: Saturn.",
-  "start": 31.288,
-  "end": 32.543,
+  "start": 31.675,
+  "end": 32.93,
   "tempo": 1.08
  },
  {
   "i": 10,
   "text": "Saturn is less dense than water.",
-  "start": 33.309,
-  "end": 34.852,
+  "start": 33.696,
+  "end": 35.239,
   "tempo": 1.08
  },
  {
   "i": 11,
   "text": "You press the button for the ground floor.",
-  "start": 35.796,
-  "end": 37.503,
+  "start": 36.183,
+  "end": 37.89,
   "tempo": 1.08
  },
  {
   "i": 12,
   "text": "The doors open onto a familiar hallway.",
-  "start": 38.33,
-  "end": 40.266,
+  "start": 38.717,
+  "end": 40.653,
   "tempo": 1.08
  }
 ]
