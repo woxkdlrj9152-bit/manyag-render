@@ -33,14 +33,14 @@
    "en": "The doors close. Next floor: Venus."
   },
   {
-   "ko": "땅은 납이 녹을 만큼 뜨겁습니다.",
+   "ko": "땅은 납덩이도 녹일 만큼 뜨겁습니다.",
    "en": "The ground is hot enough to melt lead."
   },
   {
    "ko": "공기는 지구보다 90배 넘게 무겁게 누릅니다.",
    "ko_tts": "공기는 지구보다 구십 배 넘게 무겁게 누릅니다.",
-   "en": "The air presses down over 90 times harder than on Earth.",
-   "en_tts": "The air presses down over ninety times harder than on Earth."
+   "en": "The air pushes down over 90 times harder than on Earth.",
+   "en_tts": "The air pushes down over ninety times harder than on Earth."
   },
   {
    "ko": "이곳에선 한 바퀴 도는 데, 일 년보다 오래 걸립니다.",
@@ -83,7 +83,7 @@
    "long_only": true
   },
   {
-   "ko": "마지막 층, 해왕성. 바람이 지구의 소리보다 빠르게 붑니다.",
+   "ko": "마지막 층, 해왕성. 바람이 지구의 소리보다 빠릅니다.",
    "en": "Last floor: Neptune. The wind outruns the speed of sound on Earth.",
    "long_only": true
   },
