@@ -44,36 +44,36 @@
  {
   "i": 6,
   "text": "Blue light from the sky fills it in. It's slightly blue.",
-  "start": 22.525,
-  "end": 25.24,
+  "start": 22.275,
+  "end": 24.99,
   "tempo": 1.08
  },
  {
   "i": 7,
   "text": "It slips into the shade of a tree, and disappears.",
-  "start": 26.021,
-  "end": 28.483,
+  "start": 25.889,
+  "end": 28.351,
   "tempo": 1.08
  },
  {
   "i": 8,
   "text": "At sunset, it comes back. Several times taller than you.",
-  "start": 29.129,
-  "end": 31.881,
+  "start": 28.997,
+  "end": 31.749,
   "tempo": 1.08
  },
  {
   "i": 9,
   "text": "The Sun goes down. Your shadow is gone.",
-  "start": 33.736,
-  "end": 35.894,
+  "start": 33.529,
+  "end": 35.687,
   "tempo": 1.08
  },
  {
   "i": 10,
   "text": "Next morning, the Sun rises. Your shadow is back at your feet.",
-  "start": 36.651,
-  "end": 39.671,
+  "start": 36.444,
+  "end": 39.464,
   "tempo": 1.08
  }
 ]
