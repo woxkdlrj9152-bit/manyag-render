@@ -1,0 +1,147 @@
+{
+ "id": "N07",
+ "status": "팩트체크 반영, 녹음 대기",
+ "format": "황당 소설",
+ "title_ko": "만약 내 그림자가 따로 걸어 다닌다면?",
+ "title_en": "What If Your Shadow Walked Away Without You?",
+ "hook_ko": "만약 내 그림자가<br>따로 걸어 다닌다면?",
+ "hook_en": "What if your shadow<br>walked away without you?",
+ "end_ko": "빛이 있는 한,<br>그림자는 돌아옵니다.",
+ "end_en": "As long as there's light,<br>your shadow comes back.",
+ "lines": [
+  {
+   "ko": "현관을 나서는데, 그림자가 따라오지 않습니다.",
+   "en": "You step out the door. Your shadow doesn't follow."
+  },
+  {
+   "ko": "그림자가 혼자, 골목으로 걸어갑니다.",
+   "en": "It's walking down the alley. Alone."
+  },
+  {
+   "ko": "뛰어가서 붙잡아 봐도, 손에 아무것도 잡히지 않습니다.",
+   "en": "You run after it and grab. Nothing in your hand.",
+   "long_only": true
+  },
+  {
+   "ko": "그림자는 물체가 아닙니다. 빛이 가려진 자리일 뿐입니다.",
+   "en": "A shadow isn't a thing. It's just a spot where light is blocked."
+  },
+  {
+   "ko": "물체가 아니니, 무게도 없습니다.",
+   "en": "It isn't a thing, so it weighs nothing.",
+   "long_only": true
+  },
+  {
+   "ko": "아주 멀리 비친 그림자는, 빛보다 빨리 움직일 수도 있습니다.",
+   "en": "Cast far enough away, a shadow can even move faster than light."
+  },
+  {
+   "ko": "실제로 무언가가 날아가는 건 아닙니다.",
+   "en": "Nothing is actually flying that fast.",
+   "long_only": true
+  },
+  {
+   "ko": "일식 때 달의 그림자는, 여객기보다 빠르게 지구 위를 지나갑니다.",
+   "en": "During an eclipse, the Moon's shadow crosses Earth faster than a passenger jet."
+  },
+  {
+   "ko": "그림자가 담벼락 앞에 멈춥니다. 그런데 새까맣지 않습니다.",
+   "en": "It stops by a wall. And it isn't black."
+  },
+  {
+   "ko": "파란 하늘빛이 비쳐서, 살짝 푸르스름합니다.",
+   "en": "Blue light from the sky fills it in. It's slightly blue."
+  },
+  {
+   "ko": "그림자 끝이 흐릿한 데도 이유가 있습니다.",
+   "en": "Its edges are blurry for a reason, too.",
+   "long_only": true
+  },
+  {
+   "ko": "해는 점이 아니라 둥근 원이라, 가장자리에 빛이 조금 새어 듭니다.",
+   "en": "The Sun isn't a dot. It's a disk, so some light sneaks in at the edges.",
+   "long_only": true
+  },
+  {
+   "ko": "그림자가 나무 그늘로 들어가자, 사라집니다.",
+   "en": "It slips into the shade of a tree, and disappears."
+  },
+  {
+   "ko": "그늘 안은 이미 빛이 가려져 있으니까요.",
+   "en": "In the shade, the light is already blocked.",
+   "long_only": true
+  },
+  {
+   "ko": "해 질 녘, 그림자가 다시 나옵니다. 키보다 몇 배나 길게요.",
+   "en": "At sunset, it comes back. Several times taller than you."
+  },
+  {
+   "ko": "해가 낮을수록 빛이 비스듬히 와서, 그림자가 길게 늘어납니다.",
+   "en": "The lower the Sun, the more the light slants, and the longer the shadow.",
+   "long_only": true
+  },
+  {
+   "ko": "해가 지자, 그림자는 완전히 사라집니다.",
+   "en": "The Sun goes down. Your shadow is gone."
+  },
+  {
+   "ko": "막을 햇빛이 없으면, 그림자도 없으니까요.",
+   "en": "No sunlight to block, no shadow.",
+   "long_only": true
+  },
+  {
+   "ko": "다음 날 아침, 그림자는 다시 당신 발끝에 붙어 있습니다.",
+   "en": "Next morning, the Sun rises. Your shadow is back at your feet."
+  }
+ ],
+ "facts": [
+  {
+   "claim": "그림자는 물질이 아니라 빛이 막혀 덜 밝은 영역이다",
+   "source": "https://van.physics.illinois.edu/ask/listing/2004"
+  },
+  {
+   "claim": "그림자 무늬는 정보를 옮기지 않으므로, 먼 표면에 비친 그림자는 빛보다 빠르게 움직일 수 있다(실제로 무언가가 날아가는 것은 아님)",
+   "source": "https://www.iflscience.com/shadows-can-move-across-a-surface-faster-than-the-speed-of-light-75112",
+   "source_extra": "https://van.physics.illinois.edu/ask/listing/2004"
+  },
+  {
+   "claim": "2024년 개기일식 때 달의 그림자는 가장 느린 구간에서도 시속 약 2,519km(1,565마일)로, 여객기 순항(약 830~900km/h)보다 빠르다. 초음속 콩코드는 1973년 그림자를 거의 따라잡았으므로 '비행기'가 아니라 '여객기'로 쓴다",
+   "source": "https://www.space.com/how-fast-will-total-solar-eclipse-2024-travel",
+   "source_extra": "https://pilotinstitute.com/how-fast-do-airplanes-fly/ , https://www.livescience.com/space/the-sun/longest-eclipse-ever-how-scientists-rode-the-supersonic-concorde-jet-to-see-a-74-minute-totality"
+  },
+  {
+   "claim": "맑은 날 햇빛이 가려진 그림자는 파란 하늘빛(산란광)으로 밝혀져 푸르스름하다",
+   "source": "https://wtamu.edu/~cbaird/sq/2014/02/10/why-doesnt-the-outside-world-appear-blue-even-though-so-much-light-comes-from-the-blue-sky/"
+  },
+  {
+   "claim": "광원이 점이 아니라 크기가 있으면 본그림자 둘레에 일부만 가려진 반그림자가 생겨 가장자리가 흐려진다",
+   "source": "https://van.physics.illinois.edu/ask/listing/2068"
+  },
+  {
+   "claim": "해가 낮을수록(해 질 녘·겨울) 빛이 비스듬히 들어와 그림자가 길어진다",
+   "source": "https://www.cbsnews.com/pittsburgh/news/hey-ray-long-winter-shadows",
+   "source_extra": "https://www.sciencing.com/determine-length-shadow-8767657"
+  }
+ ],
+ "scene": {
+  "reuse": [
+   "N01 주인공(ep02/ch3/char)",
+   "N03 HUD",
+   "골목·담벼락·나무는 미니어처 키트 재사용"
+  ],
+  "shots": [
+   "아침 현관, 틸트시프트 탑뷰: 주인공은 앞으로 걷는데 바닥 그림자는 제자리",
+   "그림자(납작한 실루엣 메시)가 바닥에서 일어나지 않고 바닥을 따라 골목으로 미끄러짐",
+   "주인공이 손을 뻗어 바닥을 짚음, 손끝 빈 바닥 (긴판)",
+   "HUD: '그림자 = 빛이 가려진 자리' 도식 (해 → 사람 → 바닥 빈 자리)",
+   "먼 벽 위 그림자가 휙 지나가는 화살표 + HUD '빛보다 빠를 수도'",
+   "지구 미니어처 위를 지나가는 달 그림자 원, 옆에 작은 여객기 비교",
+   "담벼락 앞 그림자 클로즈업: 색을 검정이 아니라 짙은 남청색으로",
+   "가장자리 확대: 본그림자 + 흐린 반그림자 띠 (긴판)",
+   "나무 그늘 속으로 그림자가 들어가 합쳐짐 (그늘과 같은 색이 되게)",
+   "해 질 녘 주황 조명, 그림자가 길게 늘어남 (키의 4~6배)",
+   "해 지고 어둠, 그림자 없음 (가로등은 꺼진 상태로 두기)",
+   "끝: 아침 해, 주인공 발끝에 그림자가 다시 붙음, 와이드"
+  ]
+ }
+}
