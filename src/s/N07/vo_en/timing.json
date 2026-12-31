@@ -1,0 +1,79 @@
+[
+ {
+  "i": 0,
+  "text": "You step out the door. Your shadow doesn't follow.",
+  "start": 0.15,
+  "end": 2.433,
+  "tempo": 1.08
+ },
+ {
+  "i": 1,
+  "text": "It's walking down the alley. Alone.",
+  "start": 3.392,
+  "end": 5.25,
+  "tempo": 1.08
+ },
+ {
+  "i": 2,
+  "text": "A shadow isn't a thing. It's just a spot where light is blocked.",
+  "start": 5.935,
+  "end": 9.043,
+  "tempo": 1.08
+ },
+ {
+  "i": 3,
+  "text": "Cast far enough away, a shadow can even move faster than light.",
+  "start": 9.809,
+  "end": 12.823,
+  "tempo": 1.08
+ },
+ {
+  "i": 4,
+  "text": "During an eclipse, the Moon's shadow crosses Earth faster than a passenger jet.",
+  "start": 14.067,
+  "end": 17.861,
+  "tempo": 1.08
+ },
+ {
+  "i": 5,
+  "text": "It stops by a wall. And it isn't black.",
+  "start": 18.506,
+  "end": 20.364,
+  "tempo": 1.08
+ },
+ {
+  "i": 6,
+  "text": "Blue light from the sky fills it in. It's slightly blue.",
+  "start": 22.525,
+  "end": 25.24,
+  "tempo": 1.08
+ },
+ {
+  "i": 7,
+  "text": "It slips into the shade of a tree, and disappears.",
+  "start": 26.021,
+  "end": 28.483,
+  "tempo": 1.08
+ },
+ {
+  "i": 8,
+  "text": "At sunset, it comes back. Several times taller than you.",
+  "start": 29.129,
+  "end": 31.881,
+  "tempo": 1.08
+ },
+ {
+  "i": 9,
+  "text": "The Sun goes down. Your shadow is gone.",
+  "start": 33.736,
+  "end": 35.894,
+  "tempo": 1.08
+ },
+ {
+  "i": 10,
+  "text": "Next morning, the Sun rises. Your shadow is back at your feet.",
+  "start": 36.651,
+  "end": 39.671,
+  "tempo": 1.08
+ }
+]
